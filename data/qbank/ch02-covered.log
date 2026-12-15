@@ -1,0 +1,237 @@
+# Chapter 2 QBank Coverage Plan & Anti-Duplication Log
+# Target: 200 hard/very_hard conceptual MCQs in 10 batches of 20
+# Mandatory Distribution: 60 clinical (6/batch), 60 experimental (6/batch), 50 conceptual (5/batch), 30 data_analysis (3/batch)
+
+## 10-Subtopic Coverage Blueprint
+- Batch 01 (q001-q020): Overview, Blood Counts, CD Nomenclature & Neutrophils (PMNs) [pp. 13-16, Table 2.1, Table 2.2, Fig. 2.1A]
+- Batch 02 (q021-q040): Monocytes, Macrophage Ontogeny & Tissue-Resident Functions [pp. 15-19, Table 2.2, Fig. 2.2A/B, Fig. 2.3]
+- Batch 03 (q041-q060): Macrophage Activation, CD47-SIRPa, M1/M2 & Granulocytes (Mast/Baso/Eos) [pp. 18-20, Fig. 2.1B-D, Fig. 2.4]
+- Batch 04 (q061-q080): Dendritic Cells (cDC1, cDC2, pDC, Langerhans, Mo-DC) & FDC Contrast [pp. 20-23, Fig. 2.5, Fig. 2.6, Table 2.3]
+- Batch 05 (q081-q100): Lymphocyte Classes, B/T Subsets, Innate-Like T Cells (NKT/gd/MAIT) & NK/ILCs [pp. 22-25, 30, Table 2.4, Fig. 2.7]
+- Batch 06 (q101-q120): Lymphocyte Development, Naive/Effector/Memory Stages, Plasma Cells & Plasmablasts [pp. 25-30, Fig. 2.8-2.12, Table 2.5]
+- Batch 07 (q121-q140): Bone Marrow, Hematopoiesis, HSC Niches & Hematopoietic Cytokines [pp. 30-32, Fig. 2.13, Table 2.6]
+- Batch 08 (q141-q160): Thymus Architecture, Selection Epithelium (cTECs/MTECs/Mimetic), DiGeorge & Nude Mouse [pp. 32-34, Fig. 2.14]
+- Batch 09 (q161-q180): Lymphatic System, Lymph Nodes, Chemokine Segregation & FRC Conduits [pp. 34-38, Fig. 2.15-2.18]
+- Batch 10 (q181-q200): Spleen (Red/White Pulp, PALS, Marginal Zone, Asplenia) & Cutaneous/Mucosal (MALT) [pp. 39-41, Fig. 2.19]
+
+## Covered Concepts Log
+
+### Batch 01 (q001-q020) — Covered:
+- q001: CBC normal lymphocyte count vs SLO adaptive expansion (2% blood rule)
+- q002: Chemotherapy neutropenia, G-CSF, neutrophil markers CD11b/CD18/CD15/CD66b
+- q003: NETs extrusion (MPO+Elastase+chromatin) causing bystander endothelial damage
+- q004: CD18 deficiency (LAD-1) disrupting neutrophil recruitment step despite leukocytosis
+- q005: Azurophilic (MPO, defensins, cathelicidins) vs Specific (lysozyme, collagenase, elastase) granules
+- q006: CD nomenclature dual role (diagnostic markers on all cells + therapeutic targets like CD20)
+- q007: Actinomycin D transcription block (PMN preformed ROS/degranulation spared vs MΦ iNOS/cytokine blocked)
+- q008: Non-BM immune cells (keratinocytes, intestinal epithelium, endothelial cells, FRCs)
+- q009: BrdU in situ proliferation (MΦ divide at inflamed sites vs PMN terminal 1-2d)
+- q010: Anti-G-CSF depletion & absence of tissue-resident neutrophils in healthy tissue
+- q011: Azure A staining for azurophilic granules vs neutral specific granules
+- q012: Opsonization boost + Cytochalasin D actin inhibition of PMN phagocytosis & degranulation
+- q013: Three fundamental challenges of host defense (rapid response, rare naive clones, distant effector delivery)
+- q014: Table 2.2 PMN-specific effectors (degranulation, NETs) vs MΦ (NO, pyroptosis, cytokines)
+- q015: Myeloid vs Lymphoid lineage basis (CLP origin of NK/ILCs despite innate role)
+- q016: Phagocytes in adaptive effector phase (humoral opsonization + Th macrophage activation)
+- q017: PMN (>10^11/d, no tissue-resident pool) vs MΦ (long-lived tissue-resident pool)
+- q018: Table 2.1 CBC data analysis (absolute neutropenia + relative vs absolute lymphocytosis)
+- q019: Synovial exudate FACS + biochemical profile distinguishing PMN vs inflammatory MΦ
+- q020: Fig. 2.1A morphology (14 μm, 4-lobed PMN) matched to kinetic ROS vs NO curve
+
+### Batch 02 (q021-q040) — Covered:
+- q021: Alveolar macrophage fetal liver ontogeny & pulmonary surfactant catabolism
+- q022: Efferocytosis failure causing secondary necrosis & sterile inflammation
+- q023: Inflammasome & Caspase-1 driven Pyroptosis in infected macrophages
+- q024: Nonclassical monocytes (5-10%) patrolling luminal endothelium & scavenging microparticles
+- q025: Macrophage-driven angiogenesis & collagen fibrosis in post-MI tissue repair
+- q026: Organ-specific homeostatic roles (Microglia synaptic pruning, Gut LP stem cell support)
+- q027: M-CSF (CSF1/CD115) knockout depleting postnatal blood monocytes & inflammatory MΦ
+- q028: 3-color embryonic fate mapping (Brain=YS, Liver=FL, Gut=BM)
+- q029: Selective depletion of SCS & MZ macrophages impairing B-cell/FDC antigen handoff
+- q030: Parabiosis chimerism confirming local self-renewal of Microglia & Alveolar MΦ
+- q031: Macrophage MHC-II deletion impairing tissue effector CD4+ restimulation while sparing innate uptake
+- q032: Resident macrophage sentinel cytokine signaling activating vascular endothelium
+- q033: Monocyte universal markers (human MHC-II/CD11b/CD86 vs mouse CD115/CD11b/CD64) & morphology
+- q034: Steady-state low-rate monocyte supplementation varying across organs
+- q035: Immunologic contrast between silent Efferocytosis vs pro-inflammatory Pyroptosis
+- q036: Why inflammatory sites are dominated by BM monocytes even in FL-resident organs
+- q037: Anatomic mapping of named tissue-resident macrophages (Fig. 2.2A)
+- q038: Fig. 2.2B quantitative curve interpretation across embryo/birth/2mo/adult
+- q039: Fig. 2.3 light/EM transition from bean-shaped monocyte to vacuolated activated macrophage
+- q040: Intravital microscopy + FACS counts distinguishing 92% Classical vs 8% Nonclassical monocytes
+
+### Batch 03 (q041-q060) — Covered:
+- q041: Tumor CD47 overexpression evading phagocytosis via SIRPα (anti-CD47 checkpoint therapy)
+- q042: TB granuloma Epithelioid cells & Multinucleated giant cells from fused activated MΦ
+- q043: Anaphylaxis perivascular skin Mast cells (SCF/c-KIT dependent, histamine/acidic proteoglycans, FcεRI)
+- q044: Eosinophilic asthma anti-IL-5 therapy (IL-5 + GM-CSF + IL-3 maturation triad)
+- q045: X-linked CD40L deficiency impairing adaptive T-cell macrophage activation (Fig. 2.4)
+- q046: Helminth intestinal infection eosinophil basic proteins damaging both parasite & host mucosa
+- q047: CD47-/- RBCs cleared in both WT & SIRPα-/- mice (inhibitory checkpoint logic)
+- q048: c-KIT mutant selective loss of tissue Mast cells while distinct-progenitor Basophils remain
+- q049: IgE-deficient mouse Mast cells acting as IgE-independent innate tissue sentinels
+- q050: In vitro M1 (LPS+IFN-γ microbicidal) vs M2 (alternative tissue repair) polarization
+- q051: FcγR & complement receptor blockade selectively impairing opsonized uptake while sparing TLR sensing
+- q052: Eosinophil activation redundancy via FcαR/FcγR & TLRs despite IL-5R blockade
+- q053: Abbas 11e nuance: transcriptional spectrum beyond binary M1/M2 & unclear monocyte-subset link
+- q054: Why Basophil role in host defense/allergy remains uncertain (<1% blood, low tissue numbers)
+- q055: Chemical staining basis: Eosinophil basic proteins (acidic Eosin red) vs Mast acidic proteoglycans (basic blue)
+- q056: Steady-state tissue localization contrast across Mast (tissue only), Baso (blood only), Eos (blood + mucosa)
+- q057: Convergence of innate (LPS + NK IFN-γ) & adaptive (CD40L + T IFN-γ) MΦ transcriptional activation (Fig. 2.4)
+- q058: Fig. 2.1B-D micrograph identification (perivascular mast vs blue blood baso vs red bilobed eos)
+- q059: Phagocytic index data assay dissecting FcR 'eat me' vs CD47-SIRPα 'don't eat me' balance
+- q060: Fig. 2.4 receptor-to-function mapping (FcγR, TLR, TIM4, SIRPα)
+
+### Batch 04 (q061-q080) — Covered:
+- q061: Langerhans cell histiocytosis (Birbeck granules, CD207/CD1a/EPCAM, embryonic YS/FL origin)
+- q062: BPDCN / pDC phenotype (CD123, BDCA-2/CD303, BDCA-4/CD304, TLR7/9 high, Type I IFN, blood-borne virus to spleen)
+- q063: SLE anti-BDCA-2 (CD303) therapy & E2-2/IRF4/IRF8 transcription factor control of pDCs
+- q064: Cancer vaccine cross-presentation via human cDC1 (CD11c, BDCA-3/CD141, CLEC9A, XCR1+, IL-12)
+- q065: FDC sarcoma vs hematopoietic DC contrast (stromal FRC-precursor origin, no T-cell MHC-II presentation)
+- q066: IRF4 defect impairing cDC2 (BDCA-1/CD1c+, IL-6/IL-23, CD4+ priming)
+- q067: FLT3L knockout depleting cDC1, cDC2, pDCs & B-cell progenitors
+- q068: Batf3-/- selective loss of cDC1 cross-presentation & IL-12/Th1 while preserving cDC2 CD4+ priming
+- q069: E2-2 knockout ablating pDCs & early antiviral Type I IFN / splenic blood-borne viral priming
+- q070: CCR2-/- blocking inflammatory Monocyte-Derived DCs while sparing BM pre-cDC derived cDCs
+- q071: Langerhans cell dual role: skin infection CD4+ activation vs steady-state self-tolerance
+- q072: BM chimera showing GFP+ replacement of splenic cDCs vs host retention of embryonic Langerhans cells
+- q073: cDC2 (most numerous, CD4+) vs cDC1 (cross-presentation to CD8+ AND can present to CD4+)
+- q074: pDC distribution exception (blood & small numbers in lymphoid organs, not widespread in epithelia)
+- q075: cDC developmental sequence (BM HSC -> common monocyte/cDC precursor -> BM pre-cDC -> peripheral maturation)
+- q076: Table 2.3 footnote universal DC properties (all MHC-II+, unactivated DCs maintain self-tolerance)
+- q077: Abbas 11e nuance on Mo-DCs (innate inflammatory cytokines; role in adaptive immunity unclear)
+- q078: Single-cell TF & surface marker clustering across 4 human DC subsets (Table 2.3)
+- q079: Fig. 2.5E lymph node immunofluorescence (DCs in T-cell zone via CCR7 adjacent to green B follicles)
+- q080: TLR7/9 vs bacterial cytokine assay separating pDC (Type I IFN), cDC1 (IL-12), and cDC2 (IL-6/IL-23)
+
+### Batch 05 (q081-q100) — Covered:
+- q081: Hepatic MAIT cells (~50% liver, 5% blood, CD3+ CD8+ majority, αβ TCR for bacterial riboflavin metabolites)
+- q082: Regulatory T cells (CD3+ CD4+ CD25+ FOXP3+, αβ TCR for self/foreign MHC-II, 1-2% blood vs 10% LN & spleen)
+- q083: Human Marginal Zone B cells (CD19+ IgMhigh CD23- CD27high CD21high; rarer Notch-dependent vs abundant Notch-independent IgM+ memory)
+- q084: Inverted blood CD4:CD8 ratio (normal ~2:1) impairing B-cell activation, MΦ activation & inflammation
+- q085: NK cells (CLP -> NK/ILC precursor, no diverse TCR, blood + lymphoid, CTL-like cytotoxicity & IFN-γ)
+- q086: Cytokine-secreting ILCs (rare in blood, enriched in mucosal lung/intestines, mirror 3 CD4+ Th subsets)
+- q087: Classical adoptive transfer proving lymphocytes are unique mediators of specific adaptive immunity
+- q088: Notch blockade in human MZ B development selectively sparing Notch-independent IgM+ memory subset
+- q089: CD1 knockout selectively impairing NKT cells (glycolipid-CD1, CD3+ CD56+ CD16+)
+- q090: Riboflavin-deficient gut bacteria selectively impairing MAIT cell activation
+- q091: Genetic ablation of shared NK/ILC precursor deleting NK, ILC1/2/3 & LTi (LT/TNF SLO organogenesis)
+- q092: Somatic DNA recombination block sparing NK/ILC while eliminating B/T including NKT/MAIT/γδ T
+- q093: Total adult lymphocyte ~5×10^11 distribution (65% SLO, 15% MALT, 10% BM, 4% skin, 2% blood) & Bursa/BM etymology
+- q094: Three-way B-subset comparison (Follicular vs MZ vs B-1, including mice vs human B-1 nuance)
+- q095: Morphologic uniformity on blood smear & innate-like T cells (NKT/MAIT/γδ) paralleling B-1 limited diversity
+- q096: NKT (CD3+ αβ TCR, glycolipid-CD1) vs NK (CD3-, no TCR, ILC lineage) critical distinction
+- q097: NK vs ILC1/2/3 vs LTi developmental unity and functional/anatomic divergence
+- q098: Fig. 2.7 CD4 vs CD8 flow plot analysis (2:1 ratio, ~0% DP in blood, lower-left NK/ILC/γδ T)
+- q099: Table 2.4 four-population FACS phenotyping (MZ B, Follicular B, Treg, NKT)
+- q100: Table 2.4 quantitative tissue enrichment matrix (Follicular B 40-45% spleen, Treg 10% LN/spleen, MAIT 50% liver)
+
+### Batch 06 (q101-q120) — Covered:
+- q101: Lymphodepletion in leukemia T-cell therapy exploiting Homeostatic Proliferation (weak self-Ag + IL-7)
+- q102: Circulating proliferating Plasmablasts peaking within 1 wk (CD19+, lower CD20, IgM/IgG/IgA, transit to BM/mucosa)
+- q103: Persistence of vaccine Ab after anti-CD20 via Long-lived Plasma cells (BM/mucosa, no proliferation, no blood, ≥50% mRNA, thousands Ab/sec)
+- q104: Elderly immunity compensating post-pubertal thymic involution via Memory T expansion (<5% newborn -> ≥50% adult, Fig. 2.12)
+- q105: Naive lymphocyte survival cytokine pairing (IL-7/CD127 for T cells vs BAFF for Naive B cells)
+- q106: Plasma cell morphology & biology (eccentric cartwheel nucleus, dense RER, perinuclear Golgi, no membrane BCR/Ag responsiveness, Fig. 2.11)
+- q107: Radiation-induced BM chimera (γ-irradiation kills radiosensitive lymphocytes/precursors; donor HSC reconstitution)
+- q108: Inducible BCR/TCR deletion in mature naive lymphocytes (death in 2-3 wk vs 1-3 mo; tonic BCR vs weak self-Ag TCR)
+- q109: Lymphopenic vs lymphoreplete adoptive T transfer demonstrating Homeostatic Proliferation
+- q110: Transcription factors & stable epigenetics (KLF2 for Naive T; T-BET/GATA3/RORγT for Th1/Th2/Th17; histone methylation/acetylation)
+- q111: Metabolic switch: Resting Naive/Memory (G0, 8-10 μm, OXPHOS & FAO) vs Activated Lymphoblasts (G1, 10-12 μm, Aerobic glycolysis & TCA intermediates)
+- q112: Mature T exit from thymus vs immature B exit from BM completing maturation in Spleen (Fig. 2.8)
+- q113: Activation sequence (new protein synthesis first -> clonal expansion >50,000-fold T & up to 5,000-fold B in 1 wk + concurrent differentiation)
+- q114: Resting lymphocyte unity (Naive + Memory) vs functional/phenotypic/migratory divergence
+- q115: Human-only CD45RA/CD45RO caveat (interconversion documented) & CD127/CD25/CD44 discrimination
+- q116: Direct comparative biology of Plasmablasts vs Plasma cells
+- q117: Effector T fate (short-lived, migrate to infected tissues, some Th remain in SLOs to help B cells via CD40L/cytokines; 'effector' convention)
+- q118: Table 2.5 T-cell FACS matrix (Naive vs Effector vs Memory: CD25, CD62L, CD127, CD44, CCR7, CD45)
+- q119: Fig. 2.10 & Fig. 2.11 TEM identification (Small lymphocyte vs Lymphoblast vs Plasma cell)
+- q120: Fig. 2.12 age-kinetics + Table 2.5 B-cell panel (CXCR5, CD27, class-switched IgG/IgA/IgE, Effector function=None on Memory B)
+
+### Batch 07 (q121-q140) — Covered:
+- q121: Adult BM biopsy sites (flat bones by puberty: sternum, vertebrae, iliac bones, ribs vs whole skeleton at birth)
+- q122: Extramedullary hematopoiesis in Liver and Spleen during BM compromise or exceptional demand
+- q123: HSC transplant sorting (CD34+ c-KIT+ Lin-, multipotent & self-renewing)
+- q124: Emergency hematopoiesis via cytokines from antigen-stimulated T cells & microbe/cytokine-activated MΦ
+- q125: Clinical contrast of G-CSF (19 kD, committed granulocyte) vs GM-CSF (18-22 kD, myeloid progenitors + mature MΦ activation)
+- q126: Bone marrow dual archive (HSCs + early B maturation AND migrated Long-lived Plasma cells & Memory T cells)
+- q127: HSC Asymmetric division preserving self-renewal while producing differentiating daughter
+- q128: Nonhematopoietic BM stromal niche ablation disrupting contact-dependent signals & SCF/IL-7/FLT3L
+- q129: CFU assay contrasting the two 'All'-lineage cytokines: SCF (BM stroma -> HSCs) vs IL-3 (T cells -> immature progenitors)
+- q130: BM red marrow ultrastructure (spongelike reticular framework, blood-filled sinusoids with discontinuous basement membrane)
+- q131: Embryonic hematopoiesis timeline (Yolk sac & para-aortic mesenchyme -> Fetal liver mo 3-4 -> BM)
+- q132: FLT3L (30 kD -> cDCs, pDCs, B cells) vs IL-7 (25 kD -> immature lymphoid progenitors -> T cells) blockade
+- q133: Two shared functions of Primary Lymphoid Organs (growth factors/maturation signals + self-antigen presentation for selection)
+- q134: Abbas 11e progenitor branching (Common myeloid-lymphoid vs myeloid-megakaryocyte-erythroid; Mast progenitors exit BM)
+- q135: Origin of 'Colony-Stimulating Factors' name & steady-state vs inflammatory dual production
+- q136: Three maturation-outside-BM exceptions (T cells -> Thymus; Immature B -> Spleen; Mast/pre-cDC -> Peripheral tissues)
+- q137: Table 2.6 biochemical/source uniqueness: M-CSF (70-90 kD dimer / 40-kD subunits) & IL-3 (T-cell-only principal source)
+- q138: Fig. 2.13 differentiation bar (cKIT+ Sca-1+ LIN- -> lineage-independent GFRs -> lineage-specific GFRs + division -> lineage markers)
+- q139: Blinded Table 2.6 biochemical & functional cytokine matching (M-CSF, GM-CSF, FLT3L, IL-3)
+- q140: Developmental hematopoiesis dataset across fetal mo 1-2, mo 3-4, birth, and age 20 + extramedullary reactivation
+
+### Batch 08 (q141-q160) — Covered:
+- q141: DiGeorge syndrome (chromosomal deletion eliminating thymus development genes -> T-cell deficiency; intact BM HSCs/early B)
+- q142: Physiological post-pubertal thymic involution on adult chest CT compensated by Memory T accumulation
+- q143: cTEC defect disrupting cortical IL-7 production and early thymocyte self-antigen presentation
+- q144: Medullary MTEC & Mimetic cells transcriptionally mimicking peripheral tissue types for central self-tolerance
+- q145: Gross thymus anatomy (bilobed, anterior mediastinum, fibrous septa/trabeculae, lymphatics draining to mediastinal LNs)
+- q146: DiGeorge (absent thymic epithelium, normal HSCs) vs HSC-intrinsic SCID response to BM transplantation
+- q147: Nude mouse reciprocal BM transplant (epithelial differentiation defect of thymus & hair follicles, not HSC intrinsic)
+- q148: cTEC-specific IL-7 conditional deletion arresting early cortical thymocyte development
+- q149: Selective Mimetic cell ablation causing peripheral organ-specific autoimmunity despite preserved cortical output
+- q150: GFP BM precursor tracking: enter via blood -> cortex maturation -> medulla migration -> ONLY mature T cells exit
+- q151: Foreign skin microbe drains to LN (SLO) not thymus (Primary lymphoid organ with efferent drainage to mediastinal LNs)
+- q152: Neonatal vs adult thymectomy demonstrating establishment of peripheral T pool & post-pubertal involution compensation
+- q153: Dual cellular origins inside thymus (BM-derived thymocytes/MΦ/DCs vs ectodermal Branchial pouch cTECs/MTECs)
+- q154: Spatial & functional contrast between cTECs (cortex, IL-7, maturation) vs MTECs (medulla only, deletion, Mimetic, Hassall)
+- q155: Hassall's corpuscles (medulla only, pink tightly packed keratinized whorls, remnants of MTECs, function poorly understood)
+- q156: Histologic dark cortex (dense immature thymocytes) vs pale medulla (sparser mature T + MΦ/DC/MTEC/Hassall, Fig. 2.14A)
+- q157: Comprehensive Primary Lymphoid Organ contrast: Bone Marrow vs Thymus
+- q158: Fig. 2.14A-C microscopy & schematic interpretation (fibrous trabeculae, blue thymocytes, pink Hassall's corpuscle)
+- q159: Thymic spatial transcriptomics clustering (cTECs vs MTEC Mimetic cells vs BM-derived medullary DCs/MΦ)
+- q160: 4-strain knockout matrix integrating Nude mouse, LTα-/-, IL-7-/-, and WT phenotypes
+
+### Batch 09 (q161-q180) — Covered:
+- q161: Lymphatic obstruction lymphedema, ~2 L/day lymph return, Thoracic duct (left jugular-subclavian -> SVC) vs Right lymphatic duct
+- q162: Viral infection paracortex shift from steady-state ~70% CD4+ helper T cells toward marked CD8+ increase
+- q163: Primary (naive B) vs Secondary follicles with Germinal centers (Dark zone proliferating Centroblasts vs Light zone selected Centrocytes)
+- q164: Fetal LTi cells & membrane Lymphotoxin (LTα1β2) deficiency causing LN/gut SLT agenesis & disorganized splenic white pulp
+- q165: Blind-ended lymphatic capillary mechanics (overlapping endo, no tight junctions/continuous BM, elastin fibers pull open in swelling, one-way valves)
+- q166: CCR7 deficiency impairing both Naive T entry via HEVs (T-zone FRC CCL19/21) & Tissue DC lymphatic entry/migration (lymphatic endo CCL21)
+- q167: CXCR5-/- (lacks B follicles in LN & spleen) vs CCR7-/- (lacks T-cell zones) knockout comparison
+- q168: Two-step Naive B LN entry via HEVs (low CCR7 into paracortex first -> rapid CXCR5-dependent migration into CXCL13 follicles)
+- q169: SCS floor barrier + dual-size antigen transport (High-MW/microbes -> SCS MΦ to B cells vs Low-MW soluble -> FRC conduits to resident cortical DCs)
+- q170: Conduit delivery supports initial T responses to some low-MW Ag, but larger/sustained T responses require migratory tissue DCs
+- q171: T-zone Podoplanin+ FRC ablation collapsing conduit ECM scaffold, CCL19/21 tracks, T/DC migration & Low-MW antigen delivery
+- q172: Chemokine (8-10 kD) dual action: concentration-gradient chemotaxis + increasing Integrin affinity for leukocyte extravasation across HEVs
+- q173: ~500 human LNs connected in series (efferent of one node serves as afferent of next; SCS -> medullary sinus -> efferent)
+- q174: 4 LN FRC subtypes (Marginal reticular, Perivascular reticular, T-zone FRCs, B-zone FRCs) + FDC derivation from FRC precursor
+- q175: Purpose of steady-state B/T segregation (match with FDC/DC, keep apart) vs post-Ag chemokine receptor shift for T-B interaction
+- q176: Dual LN entry pathways: blood/HEVs for Naive T & B vs afferent lymphatics/SCS for Tissue DCs, microbes & soluble antigens
+- q177: FRC conduit microanatomy (0.2-3 μm, parallel collagen bundles + fibrillin microfibers + laminin BM sleeve; SCS to medullary sinus AND HEVs)
+- q178: Fig. 2.15B regional lymphatic drainage trap (Right arm/head -> Right lymphatic duct vs Right leg & Left arm -> Thoracic duct)
+- q179: Fig. 2.17B (red B follicles, blue paracortex T, red paracortex DCs) & Fig. 2.18C (red Laminin BM surrounding green Collagen fibrils)
+- q180: Multi-step LN kinetic & knockout dataset integrating FRC conduits, SCS macrophages, tissue DCs & LTα/β deficiency
+
+### Batch 10 (q181-q200) — Covered:
+- q181: Splenectomy/asplenia (~150g LUQ) susceptibility to encapsulated bacteria (Pneumococci/Meningococci) via dual loss of Ab opsonization & phagocytic clearance
+- q182: Red pulp blood-filled vascular sinusoids lined by macrophages clearing senescent/opsonized RBCs & immune complexes -> splenic vein -> portal circulation
+- q183: Splenic white pulp adaptive response to blood-borne antigens via central artery branches -> marginal sinus -> circulating DCs & MZ MΦ -> MZ B cells
+- q184: Splenic vascular hilum anatomy (single splenic artery + protective fibrous trabeculae; splenic vein -> portal circulation)
+- q185: Cutaneous & Mucosal immune systems (MALT) tolerating dense physiological commensal microbiota
+- q186: Congenital asplenia triad: immature B final maturation failure + Red pulp blood filtration failure + White pulp blood-borne adaptive failure
+- q187: Lymphotoxin signaling blockade on splenic stromal FRCs collapsing CXCL13 & CCL19/21 production and disorganizing white pulp
+- q188: IV antigen tracking & MZ macrophage depletion confirming marginal sinus -> MZ MΦ -> MZ B handoff
+- q189: Splenic white pulp chemokine axes (CCL19/21-CCR7 for PALS with FRC conduits; CXCL13-CXCR5 for splenic follicles)
+- q190: Human vs mouse splenic white pulp species nuance (human has inner & outer marginal zones + perifollicular zone)
+- q191: Splenectomy (impairs IV blood-borne responses) vs afferent lymphatic ligation (impairs SC lymph-borne LN responses)
+- q192: MALT (GI + bronchial mucosa, ~15% lymphocytes) & skin (~4%) tripartite coordination against ingested/inhaled pathogens while sparing commensals
+- q193: Structural-functional homology table: LN (Paracortex/Follicles/SCS/Afferent lymph) vs Spleen (PALS/Follicles/Marginal sinus/Blood)
+- q194: Concentric white pulp layering: Central artery -> PALS -> B-cell follicles (between PALS & marginal sinus) -> Marginal zone -> Red pulp
+- q195: Dual splenic arterial branching (Red pulp vascular sinusoids vs White pulp central arteries -> marginal sinus) & white nodule appearance
+- q196: Tripartite epithelial barrier structure (LNs + nonencapsulated lymphoid structures + diffusely distributed cells) & MALT definition
+- q197: Chapter 2 Summary synthesis: Primary vs Secondary & Encapsulated (LN/Spleen) vs Nonencapsulated (MALT/cutaneous)
+- q198: Fig. 2.19B-C microscopy & human immunofluorescence (light blue B follicle, dark blue T PALS, surrounded by Red pulp sinusoids)
+- q199: 4-organ comparative lymphoid matrix (Spleen, Lymph node, Thymus, Bone marrow across 5 diagnostic features)
+- q200: 4-model SLO integration matrix (Splenectomy, CCR7-/-, CXCR5-/-, LTα/β-/-)

@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" width="1040" height="660" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <!-- Clean Paper Canvas -->
+  <rect x="0" y="0" width="1040" height="660" rx="14" fill="#ffffff"/>
+
+  <!-- Calm Editorial Title Header -->
+  <text x="28" y="34" fill="#1f2328" font-size="17" font-weight="700">
+    Hematopoiesis &amp; Immune Cell Lineages
+  </text>
+  <text x="28" y="54" fill="#57606a" font-size="11.5" font-weight="500">
+    Cytokine Drivers &amp; Key Surface CD Markers (Abbas 11e, Ch. 2 — Click any node to inspect)
+  </text>
+  <line x1="28" y1="66" x2="1012" y2="66" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Soft Zone Containers -->
+  <rect x="24" y="82" width="198" height="556" rx="12" fill="#f7fbfe" stroke="#cfe5f5" stroke-width="1.2"/>
+  <text x="123" y="106" text-anchor="middle" fill="#0c5c8a" font-size="12.5" font-weight="700">1. Bone Marrow Niche</text>
+
+  <rect x="238" y="82" width="778" height="334" rx="12" fill="#fffcf5" stroke="#f0debc" stroke-width="1.2"/>
+  <text x="627" y="106" text-anchor="middle" fill="#8f5414" font-size="12.5" font-weight="700">2A. Myeloid Lineage (Early Progenitor with Myeloid Potential)</text>
+
+  <rect x="238" y="430" width="778" height="208" rx="12" fill="#f8f9fe" stroke="#d5dcf5" stroke-width="1.2"/>
+  <text x="627" y="454" text-anchor="middle" fill="#3730a3" font-size="12.5" font-weight="700">2B. Lymphoid Lineage (Common Lymphoid Progenitor — CLP)</text>
+
+  <!-- HSC Node -->
+  <g transform="translate(123, 290)">
+    <path d="M -28 -44 C -48 -84, 48 -84, 28 -44" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+    <text x="0" y="-78" text-anchor="middle" fill="#0c5c8a" font-size="11" font-weight="600">Self-Renewal</text>
+    <circle cx="0" cy="0" r="44" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">HSC</text>
+    <text x="0" y="14" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="600">Multipotent</text>
+  </g>
+
+  <!-- Clickable HSC Markers & Niche Cytokines -->
+  <g data-node="cd34" class="interactive-node">
+    <rect x="40" y="352" width="76" height="26" rx="13" fill="#0284c7"/>
+    <text x="78" y="369" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">CD34+</text>
+  </g>
+  <g data-node="c-kit" class="interactive-node">
+    <rect x="124" y="352" width="80" height="26" rx="13" fill="#0284c7"/>
+    <text x="164" y="369" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">c-KIT+</text>
+  </g>
+  <text x="123" y="398" text-anchor="middle" fill="#0c4a6e" font-size="10.8" font-weight="600">Lin− (Sca-1+ in mouse)</text>
+
+  <g data-node="scf" class="interactive-node">
+    <rect x="40" y="420" width="166" height="30" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="123" y="439" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700">SCF (c-KIT Ligand)</text>
+  </g>
+  <g data-node="il-3" class="interactive-node">
+    <rect x="40" y="462" width="166" height="30" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="123" y="481" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700">IL-3 (Pan-Progenitor)</text>
+  </g>
+  <text x="123" y="518" text-anchor="middle" fill="#57606a" font-size="10.5">Stromal cells &amp; macrophages</text>
+  <text x="123" y="534" text-anchor="middle" fill="#57606a" font-size="10.5">maintain HSC niches</text>
+
+  <!-- Main Branch Connectors HSC -> Myeloid & CLP -->
+  <path d="M 167 290 C 214 290, 212 248, 260 248" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <path d="M 167 290 C 214 290, 212 536, 260 536" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+
+  <!-- Myeloid Progenitor -->
+  <rect x="262" y="216" width="136" height="64" rx="10" fill="#d97706" stroke="#b45309" stroke-width="1.6"/>
+  <text x="330" y="244" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Myeloid Progenitor</text>
+  <text x="330" y="262" text-anchor="middle" fill="#fef3c7" font-size="10.5">(GMP / CMP / MEP)</text>
+
+  <!-- Myeloid Branch Arrows -->
+  <path d="M 398 248 C 428 248, 424 138, 462 138" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <path d="M 398 248 C 428 248, 428 194, 462 194" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <path d="M 398 248 L 462 250" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <path d="M 398 248 C 428 248, 428 308, 462 308" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <path d="M 398 248 C 428 248, 424 366, 462 366" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- Row 1: Neutrophils -->
+  <g data-node="g-csf" class="interactive-node">
+    <rect x="466" y="124" width="88" height="28" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+    <text x="510" y="142" text-anchor="middle" fill="#c2410c" font-size="11.5" font-weight="700">G-CSF</text>
+  </g>
+  <g data-node="gm-csf" class="interactive-node">
+    <rect x="562" y="124" width="88" height="28" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+    <text x="606" y="142" text-anchor="middle" fill="#c2410c" font-size="11.5" font-weight="700">GM-CSF</text>
+  </g>
+  <line x1="652" y1="138" x2="684" y2="138" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="688" y="116" width="310" height="46" rx="9" fill="#ffffff" stroke="#e2a856" stroke-width="1.4"/>
+  <text x="702" y="135" fill="#1f2328" font-size="12.5" font-weight="700">Neutrophil (PMN)</text>
+  <text x="702" y="152" fill="#57606a" font-size="10.2">1–2d tissue; ROS, NETs, specific &amp; azurophilic</text>
+  <g data-node="cd11b" class="interactive-node">
+    <rect x="932" y="121" width="56" height="22" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+    <text x="960" y="136" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">CD11b+</text>
+  </g>
+
+  <!-- Row 2: Monocytes / Macrophages -->
+  <g data-node="m-csf" class="interactive-node">
+    <rect x="466" y="180" width="184" height="28" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+    <text x="558" y="198" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700">M-CSF (CSF1) / GM-CSF</text>
+  </g>
+  <line x1="652" y1="194" x2="684" y2="194" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="688" y="172" width="310" height="46" rx="9" fill="#ffffff" stroke="#34a87d" stroke-width="1.4"/>
+  <text x="702" y="191" fill="#1f2328" font-size="12.5" font-weight="700">Monocyte → Macrophage</text>
+  <text x="702" y="208" fill="#57606a" font-size="10.2">Inflammatory (BM); Resident (Yolk sac / FL)</text>
+  <g data-node="cd14" class="interactive-node">
+    <rect x="936" y="177" width="52" height="22" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1"/>
+    <text x="962" y="192" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">CD14+</text>
+  </g>
+
+  <!-- Row 3: Dendritic Cells -->
+  <g data-node="flt3l" class="interactive-node">
+    <rect x="466" y="236" width="184" height="28" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+    <text x="558" y="254" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700">FLT3L (Essential for DCs)</text>
+  </g>
+  <line x1="652" y1="250" x2="684" y2="250" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="688" y="228" width="310" height="46" rx="9" fill="#ffffff" stroke="#14b8a6" stroke-width="1.4"/>
+  <text x="702" y="247" fill="#1f2328" font-size="12.5" font-weight="700">Dendritic Cells (cDC1, cDC2, pDC)</text>
+  <text x="702" y="264" fill="#57606a" font-size="10.2">cDC1: Cross-pres. (IL-12) | pDC: Type I IFN</text>
+  <g data-node="cd11c" class="interactive-node">
+    <rect x="932" y="233" width="56" height="22" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1"/>
+    <text x="960" y="248" text-anchor="middle" fill="#115e59" font-size="10.5" font-weight="700">CD11c+</text>
+  </g>
+
+  <!-- Row 4: Eosinophils -->
+  <g data-node="il-5" class="interactive-node">
+    <rect x="466" y="294" width="184" height="28" rx="14" fill="#fdf2f8" stroke="#be185d" stroke-width="1.3"/>
+    <text x="558" y="312" text-anchor="middle" fill="#9d174d" font-size="11.5" font-weight="700">IL-5 (+ GM-CSF, IL-3)</text>
+  </g>
+  <line x1="652" y1="308" x2="684" y2="308" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="688" y="286" width="310" height="46" rx="9" fill="#ffffff" stroke="#db5a92" stroke-width="1.4"/>
+  <text x="702" y="305" fill="#1f2328" font-size="12.5" font-weight="700">Eosinophil</text>
+  <text x="702" y="322" fill="#57606a" font-size="10.2">Basic red granules (eosin+); Anti-helminth &amp; allergy</text>
+
+  <!-- Row 5: Mast Cells & Basophils -->
+  <g data-node="scf" class="interactive-node">
+    <rect x="466" y="352" width="184" height="28" rx="14" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.3"/>
+    <text x="558" y="370" text-anchor="middle" fill="#6b21a8" font-size="11.5" font-weight="700">SCF → Tissue Maturation</text>
+  </g>
+  <line x1="652" y1="366" x2="684" y2="366" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="688" y="344" width="310" height="46" rx="9" fill="#ffffff" stroke="#a855f7" stroke-width="1.4"/>
+  <text x="702" y="363" fill="#1f2328" font-size="12.5" font-weight="700">Mast Cell (Tissue) &amp; Basophil</text>
+  <text x="702" y="380" fill="#57606a" font-size="10.2">Histamine, proteoglycans; IgE-triggered</text>
+  <g data-node="fceri" class="interactive-node">
+    <rect x="934" y="349" width="54" height="22" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1"/>
+    <text x="961" y="364" text-anchor="middle" fill="#6b21a8" font-size="10.5" font-weight="700">FcεRI+</text>
+  </g>
+
+  <!-- CLP Node -->
+  <rect x="262" y="504" width="136" height="64" rx="10" fill="#4f46e5" stroke="#3730a3" stroke-width="1.6"/>
+  <text x="330" y="532" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Common Lymphoid</text>
+  <text x="330" y="550" text-anchor="middle" fill="#e0e7ff" font-size="11">Progenitor (CLP)</text>
+
+  <!-- Lymphoid Branch Arrows -->
+  <path d="M 398 536 C 428 536, 428 486, 462 486" fill="none" stroke="#4338ca" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <path d="M 398 536 L 462 544" fill="none" stroke="#4338ca" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <path d="M 398 536 C 428 536, 428 602, 462 602" fill="none" stroke="#4338ca" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+
+  <!-- Row L1: T Lymphocytes -->
+  <g data-node="il-7" class="interactive-node">
+    <rect x="466" y="472" width="184" height="28" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.3"/>
+    <text x="558" y="490" text-anchor="middle" fill="#3730a3" font-size="11.5" font-weight="700">IL-7 (Thymus Maturation)</text>
+  </g>
+  <line x1="652" y1="486" x2="684" y2="486" stroke="#4338ca" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <rect x="688" y="464" width="310" height="46" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="702" y="483" fill="#1f2328" font-size="12.5" font-weight="700">T Lymphocytes (Th, CTL, Treg)</text>
+  <text x="702" y="500" fill="#57606a" font-size="10.2">Mature in Thymus; αβ/γδ TCR, NKT, MAIT</text>
+  <g data-node="cd3" class="interactive-node">
+    <rect x="892" y="469" width="44" height="22" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1"/>
+    <text x="914" y="484" text-anchor="middle" fill="#312e81" font-size="10" font-weight="700">CD3+</text>
+  </g>
+  <g data-node="cd4" class="interactive-node">
+    <rect x="942" y="469" width="46" height="22" rx="6" fill="#e0e7ff" stroke="#4338ca" stroke-width="1"/>
+    <text x="965" y="484" text-anchor="middle" fill="#312e81" font-size="10" font-weight="700">CD4/8</text>
+  </g>
+
+  <!-- Row L2: B Lymphocytes -->
+  <g data-node="baff" class="interactive-node">
+    <rect x="466" y="530" width="184" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="558" y="548" text-anchor="middle" fill="#1d4ed8" font-size="11.2" font-weight="700">FLT3L (BM) → BAFF (Spleen)</text>
+  </g>
+  <line x1="652" y1="544" x2="684" y2="544" stroke="#4338ca" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <rect x="688" y="522" width="310" height="46" rx="9" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="702" y="541" fill="#1f2328" font-size="12.5" font-weight="700">B Lymphocytes (FO, MZ, B-1)</text>
+  <text x="702" y="558" fill="#57606a" font-size="10.2">Partial BM → Finish in Spleen → Plasma cells</text>
+  <g data-node="cd19" class="interactive-node">
+    <rect x="934" y="527" width="54" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+    <text x="961" y="542" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">CD19+</text>
+  </g>
+
+  <!-- Row L3: NK & ILCs -->
+  <g data-node="lt-a1b2" class="interactive-node">
+    <rect x="466" y="588" width="184" height="28" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+    <text x="558" y="606" text-anchor="middle" fill="#0e7490" font-size="11.2" font-weight="700">LTi (ILC) → LTα1β2 &amp; TNF</text>
+  </g>
+  <line x1="652" y1="602" x2="684" y2="602" stroke="#4338ca" stroke-width="1.6" marker-end="url(#arr-indigo)"/>
+  <rect x="688" y="580" width="310" height="46" rx="9" fill="#ffffff" stroke="#06b6d4" stroke-width="1.4"/>
+  <text x="702" y="599" fill="#1f2328" font-size="12.5" font-weight="700">NK Cells &amp; ILCs (No TCR/BCR)</text>
+  <text x="702" y="616" fill="#57606a" font-size="10.2">NK: CTL-like (IFN-γ) | ILC1/2/3: Mucosal Th-like</text>
+  <g data-node="cd56" class="interactive-node">
+    <rect x="934" y="585" width="54" height="22" rx="6" fill="#cffafe" stroke="#0e7490" stroke-width="1"/>
+    <text x="961" y="600" text-anchor="middle" fill="#164e63" font-size="10.5" font-weight="700">CD56+</text>
+  </g>
+</svg>
