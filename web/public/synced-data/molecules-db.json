@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "scf",
+    "name": "SCF (Stem Cell Factor / c-KIT Ligand)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Bone marrow stromal cells"
+    ],
+    "target_cells": [
+      "Hematopoietic stem cells (HSCs)",
+      "Mast cell progenitors",
+      "Mature mast cells"
+    ],
+    "key_function": "سایتوکاین ۲۴ کیلودالتونی ضروری برای بقا و تکثیر HSCها و تکامل تمام رده‌های خونی؛ برای تکامل، بقا و بلوغ Mast cells از پیش‌سازهای مغز استخوان کاملاً حیاتی است (اتصال به گیرنده c-KIT / CD117).",
+    "clinical_note": "جهش‌های از دست دادن عملکرد در c-KIT یا SCF موجب نقص شدید در Mast cells و اختلال در هماتوپوئز می‌شود؛ جهش‌های فعال‌کننده c-KIT در ماستوسیتوز سیستمیک و GIST دیده می‌شوند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "g-csf",
+    "name": "G-CSF (Granulocyte Colony-Stimulating Factor / CSF3)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Macrophages",
+      "Fibroblasts",
+      "Endothelial cells"
+    ],
+    "target_cells": [
+      "Committed granulocyte progenitors (CFU-G)"
+    ],
+    "key_function": "سایتوکاین ۱۹ کیلودالتونی محرک اصلی تمایز، تکثیر و بلوغ Neutrophils از پیش‌سازهای متعهد گرانولوسیتی در مغز استخوان (تولید روزانه بیش از 10^11 نوتروفیل).",
+    "clinical_note": "فرم نوترکیب G-CSF (فیلگراستیم / پگ‌فیلگراستیم) به‌طور گسترده برای درمان نوتروپنی ناشی از شیمی‌درمانی و موبیلیزاسیون HSCها جهت پیوند مغز استخوان استفاده می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "gm-csf",
+    "name": "GM-CSF (Granulocyte-Macrophage CSF / CSF2)",
+    "category": "Cytokine",
+    "source_cells": [
+      "T cells",
+      "Macrophages",
+      "Endothelial cells",
+      "Fibroblasts"
+    ],
+    "target_cells": [
+      "Immature and committed myeloid progenitors",
+      "Mature macrophages",
+      "Eosinophil progenitors"
+    ],
+    "key_function": "سایتوکاین ۱۸ تا ۲۲ کیلودالتونی محرک تولید گرانولوسیت‌ها (نوتروفیل‌ها و ائوزینوفیل‌ها) و مونوسیت‌ها در مغز استخوان و فعال‌سازی ماکروفاژهای بالغ (گیرنده: CD116/βc).",
+    "clinical_note": "آنتی‌بادی‌های خودایمنی علیه GM-CSF یا نقص گیرنده آن موجب اختلال عملکرد Alveolar macrophages در کاتابولیسم سورفاکتانت و بروز Pulmonary Alveolar Proteinosis می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "m-csf",
+    "name": "M-CSF (Monocyte/Macrophage CSF / CSF1)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Macrophages",
+      "Endothelial cells",
+      "Bone marrow stromal cells",
+      "Fibroblasts"
+    ],
+    "target_cells": [
+      "Committed monocytic progenitors (CFU-M)",
+      "Monocytes",
+      "Macrophages"
+    ],
+    "key_function": "دایمر ۷۰ تا ۹۰ کیلودالتونی (زیرواحدهای ۴۰ کیلودالتونی) که عامل اصلی تمایز و بقای رده مونوسیت-ماکروفاژ پس از تولد از طریق گیرنده M-CSFR (CD115) است.",
+    "clinical_note": "نقص M-CSF یا گیرنده آن (CD115) منجر به کاهش شدید مونوسیت‌ها، بسیاری از ماکروفاژهای بافتی و استئوکلاست‌ها (استئوپتروز) می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-3",
+    "name": "IL-3 (Interleukin-3)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Activated T cells"
+    ],
+    "target_cells": [
+      "Immature hematopoietic progenitors",
+      "Eosinophil and basophil precursors"
+    ],
+    "key_function": "سایتوکاین ۲۰ تا ۲۶ کیلودالتونی محرک تکثیر و تمایز پیش‌سازهای نابالغ تمام رده‌های خونی (به‌ویژه کمک به بلوغ Eosinophils همراه با GM-CSF و IL-5) از طریق گیرنده CD123/βc.",
+    "clinical_note": "زیرواحد آلفای گیرنده IL-3 همان CD123 است که مارکر کلیدی تشخیص Plasmacytoid DCs (pDCs) در انسان محسوب می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-5",
+    "name": "IL-5 (Interleukin-5)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Th2 CD4+ T cells",
+      "ILC2",
+      "Mast cells"
+    ],
+    "target_cells": [
+      "Eosinophil precursors",
+      "Mature eosinophils"
+    ],
+    "key_function": "سایتوکاین اصلی تحریک بلوغ، بقا و فعال‌سازی Eosinophils از پیش‌سازهای میلوئیدی (همراه با GM-CSF و IL-3) از طریق گیرنده CD125/βc برای دفاع ضدکرم‌های انگلی.",
+    "clinical_note": "آنتی‌بادی‌های مونوکلونال ضد IL-5 (مپولیزوماب) و ضد IL-5Rα (بنرالیزوماب) در درمان آسم ائوزینوفیلیک شدید کاربرد بالینی دارند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-7",
+    "name": "IL-7 (Interleukin-7)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Bone marrow stromal cells",
+      "Thymic cortical epithelial cells",
+      "Fibroblasts",
+      "FRCs"
+    ],
+    "target_cells": [
+      "Immature lymphoid progenitors",
+      "Naive T cells",
+      "Memory T cells"
+    ],
+    "key_function": "سایتوکاین ۲۵ کیلودالتونی حیاتی برای بلوغ اولیه T cells در قشر تیموس، بقای طولانی‌مدت Naive و Memory T cells و پیشبرد Homeostatic proliferation از طریق گیرنده CD127/γc.",
+    "clinical_note": "جهش در ژن زنجیره α گیرنده IL-7 (CD127) باعث نوعی SCID اتوزومال مغلوب با فنوتیپ T-B+NK+ (فقدان اختصاصی T cells) در انسان می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "flt3l",
+    "name": "FLT3L (FLT-3 Ligand)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Bone marrow stromal cells"
+    ],
+    "target_cells": [
+      "HSCs",
+      "Common DC progenitors",
+      "B-cell progenitors"
+    ],
+    "key_function": "سایتوکاین ۳۰ کیلودالتونی که عامل مشترک و ضروری برای تکامل تمام زیرگروه‌های Dendritic cells (شامل cDC1، cDC2 و pDCs) و همچنین پیش‌سازهای B cell است.",
+    "clinical_note": "تزریق FLT3L در پژوهش‌های ایمونوتراپی باعث افزایش شدید جمعیت cDCها و pDCها و تقویت ارائه آنتی‌ژن به T cells می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "baff",
+    "name": "BAFF (B Cell-Activating Factor / CD257 / TNFSF13B)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Follicular dendritic cells (FDCs)",
+      "Stromal cells",
+      "Myeloid cells"
+    ],
+    "target_cells": [
+      "Naive mature B cells",
+      "Transitional B cells"
+    ],
+    "key_function": "سایتوکاین خانواده TNF که همراه با سیگنال پایه BCR، برای بقا و حفظ جمعیت Naive B cells در اندام‌های لنفاوی ثانویه (از طریق گیرنده BAFF-R / TACI / BCMA) ضروری است.",
+    "clinical_note": "افزایش بیش از حد BAFF با بقای لنفوسیت‌های B خودواکنش‌گر در لوپوس (SLE) مرتبط است؛ داروی Belimumab (آنتی‌بادی ضد BAFF) در درمان SLE به کار می‌رود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-2",
+    "name": "IL-2 (Interleukin-2)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Activated CD4+ T cells",
+      "Activated CD8+ T cells"
+    ],
+    "target_cells": [
+      "Activated T cells",
+      "Regulatory T cells (Treg)",
+      "NK cells"
+    ],
+    "key_function": "فاکتور رشد کلیدی T cells پس از فعال‌سازی آنتی‌ژنی؛ به گیرنده با میل ترکیبی بالا شامل CD25 (IL-2Rα)، CD122 (IL-2Rβ) و CD132 (γc) متصل شده و تکثیر کلونال و بقای Treg را هدایت می‌کند.",
+    "clinical_note": "نقص CD25 یا IL-2 باعث نقص عملکرد Treg و بروز خودایمنی شدید سیستمیک می‌شود؛ آنتی‌بادی ضد CD25 (باسیلیگزیماب) برای پیشگیری از رد پیوند استفاده می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-6",
+    "name": "IL-6 (Interleukin-6)",
+    "category": "Cytokine",
+    "source_cells": [
+      "cDC2",
+      "Macrophages",
+      "Endothelial cells"
+    ],
+    "target_cells": [
+      "T cells",
+      "B cells",
+      "Hepatocytes"
+    ],
+    "key_function": "سایتوکاین پیش‌التهابی مهم تولیدشده توسط cDC2 و ماکروفاژها که در التهاب، القای پروتئین‌های فاز حاد و تمایز سلول‌های Th17 و پلاسماسل‌ها نقش دارد (گیرنده: CD126/gp130).",
+    "clinical_note": "آنتی‌بادی ضد گیرنده IL-6 (توسیلیزوماب) در درمان آرتریت روماتوئید و سندرم رهایش سایتوکاین (CRS) پس از CAR-T therapy مؤثر است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-12",
+    "name": "IL-12 (Interleukin-12; p35/p40)",
+    "category": "Cytokine",
+    "source_cells": [
+      "cDC1",
+      "Macrophages"
+    ],
+    "target_cells": [
+      "Naive CD4+ T cells",
+      "NK cells"
+    ],
+    "key_function": "سایتوکاین هترودایمر (IL-12A/p35 + IL-12B/p40) تولیدشده به‌ویژه توسط cDC1 که تمایز پاسخ‌های Th1 و تولید IFN-γ توسط NK cells و T cells را القا می‌کند.",
+    "clinical_note": "نقص ژنتیکی در زیرواحد p40 یا گیرنده IL-12Rβ1 (CD212) موجب حساسیت شدید به عفونت‌های مایکوباکتریال منتشر (MSMD) می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "il-23",
+    "name": "IL-23 (Interleukin-23; p19/p40)",
+    "category": "Cytokine",
+    "source_cells": [
+      "cDC2",
+      "Macrophages"
+    ],
+    "target_cells": [
+      "Th17 cells",
+      "ILC3"
+    ],
+    "key_function": "سایتوکاین هترودایمر (p19 + p40) تولیدشده توسط cDC2 و ماکروفاژها که در حفظ، تثبیت و تکثیر پاسخ‌های التهابی Th17 (با فاکتور رونویسی RORγT) نقش کلیدی دارد.",
+    "clinical_note": "مهارکننده‌های زیرواحد p19 (مانند گوسلکوماب) یا p40 مشترک IL-12/IL-23 (اوستکینوماب) در درمان پسوریازیس و IBD استفاده می‌شوند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "ifn-type1",
+    "name": "Type I IFNs (IFN-α / IFN-β)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Plasmacytoid dendritic cells (pDCs)",
+      "Virus-infected cells"
+    ],
+    "target_cells": [
+      "All nucleated cells",
+      "NK cells",
+      "T cells"
+    ],
+    "key_function": "سایتوکاین‌های اصلی ضدویروسی ایمنی ذاتی که به‌میزان بسیار بالا توسط pDCs (در پاسخ به فعال‌سازی TLR7/TLR9) تولید شده و حالت ضدویروسی سلولی و priming لنفوسیت‌های T ضدویروسی را القا می‌کنند (گیرنده: IFNAR1/CD118).",
+    "clinical_note": "تولید مزمن و غیرتنظیمی Type I IFN توسط pDCs در پاتوژنز لوپوس اریتماتوز سیستمیک (SLE) نقش محوری دارد؛ آنیفرولوماب (ضد IFNAR1) برای درمان SLE تأیید شده است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "ifn-gamma",
+    "name": "IFN-γ (Interferon-gamma / Type II IFN)",
+    "category": "Cytokine",
+    "source_cells": [
+      "NK cells",
+      "Th1 CD4+ T cells",
+      "CD8+ CTLs",
+      "ILC1"
+    ],
+    "target_cells": [
+      "Macrophages",
+      "B cells",
+      "Endothelial cells"
+    ],
+    "key_function": "قوی‌ترین سایتوکاین فعال‌کننده کلاسیک ماکروفاژها (M1 activation) جهت القای iNOS، تولید ROS و افزایش کشتار میکروب‌های داخل‌سلولی (گیرنده: CD119/IFNGR2).",
+    "clinical_note": "نقص در گیرنده IFN-γ موجب عفونت‌های شدید و کشنده با مایکوباکتری‌های غیرتوبرکلوزی و واکسن BCG می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "tnf",
+    "name": "TNF (Tumor Necrosis Factor / TNF-α / TNFSF2)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Macrophages",
+      "Lymphoid tissue-inducer (LTi) cells",
+      "T cells",
+      "Mast cells"
+    ],
+    "target_cells": [
+      "Endothelial cells",
+      "Stromal cells",
+      "Neutrophils"
+    ],
+    "key_function": "سایتوکاین پیش‌التهابی کلیدی که فراخوانی لکوسیت‌ها به بافت عفونی را تقویت کرده و همراه با Lymphotoxin توسط LTi cells در تکامل اندام‌های لنفاوی ثانویه نقش دارد (گیرنده‌ها: CD120a/TNFR1 و CD120b/TNFR2).",
+    "clinical_note": "مهارکننده‌های TNF (اینفلیکسیماب، آدالیموماب، اتانرسپت) درمان استاندارد آرتریت روماتوئید و بیماری کرون هستند، اما ریسک فعال‌سازی مجدد سل نهفته را افزایش می‌دهند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "lt-a1b2",
+    "name": "Lymphotoxin-α1β2 (LTα1β2 / Membrane Lymphotoxin)",
+    "category": "Cytokine",
+    "source_cells": [
+      "Lymphoid tissue-inducer (LTi) cells (ILC subset)",
+      "Activated B and T cells"
+    ],
+    "target_cells": [
+      "Lymphoid stromal cells (FRCs, FDCs)"
+    ],
+    "key_function": "هتروترایمر غشایی (یک زنجیره α و دو زنجیره β) که به گیرنده LTβR (TNFRSF3) روی سلول‌های استرومال متصل شده و ترشح کموکاین‌های سازمان‌دهنده (CXCL13، CCL19، CCL21) و شکل‌گیری گره‌های لنفاوی، MALT و پالپ سفید طحال را هدایت می‌کند.",
+    "clinical_note": "موش‌های فاقد زنجیره α یا β لنفوتوکسین، فاقد گره‌های لنفاوی و بافت‌های لنفاوی ثانویه روده هستند و معماری پالپ سفید طحال آن‌ها به‌هم‌ریخته است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "ccl19",
+    "name": "CCL19 (ELC / MIP-3β)",
+    "category": "Chemokine",
+    "source_cells": [
+      "T-cell zone FRCs (Lymph node paracortex & splenic PALS)"
+    ],
+    "target_cells": [
+      "Naive T cells",
+      "Activated mature DCs",
+      "Naive B cells (transiently)"
+    ],
+    "key_function": "کموکاین هومئوستاتیک متصل‌شونده به CCR7 که روی سطح FRC conduits عرضه شده و مهاجرت و استقرار Naive T cells و DCهای بالغ را در ناحیه T-cell zone هدایت می‌کند.",
+    "clinical_note": "اختلال در محور CCL19/CCL21-CCR7 مانع هم‌مکانی (colocalization) DCهای حامل آنتی‌ژن با Naive T cells شده و شروع ایمنی تطبیقی را مختل می‌کند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "ccl21",
+    "name": "CCL21 (SLC / 6Ckine)",
+    "category": "Chemokine",
+    "source_cells": [
+      "T-cell zone FRCs",
+      "Lymphatic endothelial cells",
+      "HEV endothelium"
+    ],
+    "target_cells": [
+      "Naive T cells",
+      "Activated mature DCs"
+    ],
+    "key_function": "کموکاین کلیدی متصل‌شونده به CCR7؛ تولید آن توسط سلول‌های اندوتلیال لنفاوی ورود DCهای بافتی به عروق لنفاوی آوران را هدایت می‌کند و عرضه آن روی HEV و FRC باعث ورود و استقرار Naive T cells در پاراکورتکس و PALS می‌شود.",
+    "clinical_note": "نقص بیان CCL21/CCL19 (مانند جهش plt در موش) موجب ناتوانی در تشکیل نواحی سازمان‌یافته T-cell در گره‌های لنفاوی و طحال می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "ccr7",
+    "name": "CCR7 (CD197)",
+    "category": "Receptor",
+    "source_cells": [
+      "Naive T cells",
+      "Central memory T cells",
+      "Activated mature DCs",
+      "Naive B cells (low)"
+    ],
+    "target_cells": [
+      "Ligands: CCL19, CCL21"
+    ],
+    "key_function": "گیرنده کموکاینی هدایت‌کننده ورود Naive T cells از طریق HEV به پاراکورتکس گره لنفاوی (و PALS طحال) و ورود DCهای فعال‌شده از بافت محیطی به عروق لنفاوی و ناحیه T.",
+    "clinical_note": "موش‌های Knockout ژن CCR7 فاقد نواحی سازمان‌یافته T-cell در گره‌های لنفاوی و طحال هستند و پاسخ T-cell به آنتی‌ژن‌های محیطی در آن‌ها به‌شدت مختل است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cxcl13",
+    "name": "CXCL13 (BLC / BCA-1)",
+    "category": "Chemokine",
+    "source_cells": [
+      "Follicular dendritic cells (FDCs)",
+      "B-cell zone FRCs"
+    ],
+    "target_cells": [
+      "Naive B cells",
+      "T follicular helper (Tfh) cells"
+    ],
+    "key_function": "کموکاین اختصاصی فولیکول‌های B (متصل‌شونده به CXCR5) که لنفوسیت‌های B بکر را از پاراکورتکس به درون فولیکول‌های قشری گره لنفاوی و فولیکول‌های پالپ سفید طحال فرامی‌خواند.",
+    "clinical_note": "تولید CXCL13 توسط FDCها وابسته به سیگنالینگ Lymphotoxin-α1β2 است و برای حفظ تفکیک آناتومیک B cells در فولیکول‌ها ضروری می‌باشد.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cxcr5",
+    "name": "CXCR5 (CD185)",
+    "category": "Receptor",
+    "source_cells": [
+      "Naive B cells",
+      "T follicular helper (Tfh) cells"
+    ],
+    "target_cells": [
+      "Ligand: CXCL13"
+    ],
+    "key_function": "گیرنده کموکاینی بیان‌شده در سطح بالا روی Naive B cells که در پاسخ به CXCL13، مهاجرت و استقرار دقیق لنفوسیت‌های B را درون فولیکول‌های گره لنفاوی و طحال تضمین می‌کند.",
+    "clinical_note": "موش‌های Knockout ژن CXCR5 فاقد فولیکول‌های حاوی B cell در گره‌های لنفاوی و طحال هستند و تشکیل Germinal center در آن‌ها مختل می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "ccr2",
+    "name": "CCR2 (CD192)",
+    "category": "Receptor",
+    "source_cells": [
+      "Classical (inflammatory) monocytes",
+      "Monocyte-derived DCs"
+    ],
+    "target_cells": [
+      "Ligand: CCL2 (MCP-1)"
+    ],
+    "key_function": "گیرنده کموکاینی مشخصه مونوسیت‌های کلاسیک و Monocyte-derived DCs که خروج مونوسیت‌ها از مغز استخوان و فراخوانی سریع آن‌ها به کانون‌های التهاب بافتی را میانجی‌گری می‌کند.",
+    "clinical_note": "بیان همزمان CD11c، CD11b، CD14 و CCR2 به تمایز Monocyte-derived DCs از cDCهای کلاسیک در بافت‌های ملتهب کمک می‌کند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "xcr1",
+    "name": "XCR1",
+    "category": "Receptor",
+    "source_cells": [
+      "cDC1 (Cross-presenting conventional DCs)"
+    ],
+    "target_cells": [
+      "Ligand: XCL1 (produced by CD8+ T cells and NK cells)"
+    ],
+    "key_function": "گیرنده کموکاینی اختصاصی زیرگروه cDC1 انسانی و موشی که به تعامل هدفمند cDC1 با CD8+ T cells برای Cross-presentation کمک می‌کند.",
+    "clinical_note": "بیان همزمان XCR1+، CLEC9A و BDCA-3 (CD141) دقیق‌ترین امضای فنوتیپی برای شناسایی cDC1 تخصصی در Cross-presentation است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd34",
+    "name": "CD34",
+    "category": "CD Marker",
+    "source_cells": [
+      "Hematopoietic stem cells (HSCs)",
+      "Early hematopoietic progenitors",
+      "HEV endothelial cells"
+    ],
+    "target_cells": [
+      "Adhesion ligand for L-selectin (on HEVs)"
+    ],
+    "key_function": "سیالوموسین ۱۰۵ تا ۱۲۰ کیلودالتونی و مارکر استاندارد شناسایی و جداسازی HSCهای مغز استخوان (همراه با c-KIT+ و فقدان مارکرهای رده‌ای Lin-).",
+    "clinical_note": "شمارش سلول‌های CD34+ در خون محیطی یا مغز استخوان معیار اصلی تعیین کفایت پیوند سلول‌های بنیادی خونساز (HSCT) در کلینیک است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "c-kit",
+    "name": "c-KIT (CD117 / SCF Receptor)",
+    "category": "Receptor",
+    "source_cells": [
+      "Hematopoietic stem cells (HSCs)",
+      "Mast cell precursors",
+      "Mature mast cells"
+    ],
+    "target_cells": [
+      "Ligand: SCF (Stem Cell Factor)"
+    ],
+    "key_function": "گیرنده تیروزین‌کینازی SCF که روی HSCها (c-KIT+, Sca-1+, Lin- در موش) و در تمام مراحل تکامل و بلوغ Mast cells بیان می‌شود.",
+    "clinical_note": "مهارکننده‌های تیروزین‌کیناز مانند ایماتینیب که c-KIT را هدف می‌گیرند، می‌توانند بر جمعیت ماست‌سل‌ها و تومورهای وابسته به c-KIT اثر بگذارند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd3",
+    "name": "CD3 Complex (CD3γ, CD3δ, CD3ε)",
+    "category": "CD Marker",
+    "source_cells": [
+      "All mature T lymphocytes (CD4+, CD8+, Treg, γδ T, NKT, MAIT)"
+    ],
+    "target_cells": [
+      "Intracellular TCR signaling (ITAM motifs)"
+    ],
+    "key_function": "کمپلکس پروتئینی خانواده ایمونوگلوبولین متصل به TCR که حاوی موتیف‌های ITAM در دم سیتوپلاسمی بوده و انتقال پیام فعال‌سازی TCR و شناسایی تمام رده‌های T cells (Pan-T marker) را بر عهده دارد.",
+    "clinical_note": "جهش در زنجیره‌های CD3δ یا CD3ε موجب SCID با فقدان T cells می‌شود؛ آنتی‌بادی‌های ضد CD3 (مانند تپلیزوماب) در تعدیل خودایمنی و دیابت نوع ۱ استفاده می‌شوند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd4",
+    "name": "CD4",
+    "category": "CD Marker",
+    "source_cells": [
+      "Helper T lymphocytes (Th)",
+      "Regulatory T cells (Treg)",
+      "Thymocytes"
+    ],
+    "target_cells": [
+      "MHC Class II molecules on APCs"
+    ],
+    "key_function": "گلیکوپروتئین ۵۵ کیلودالتونی خانواده Ig که به‌عنوان کمک‌گیرنده (Coreceptor) به MHC Class II متصل شده و مشخصه لنفوسیت‌های T کمک‌کننده و Treg (حدود دو سوم Tهای خون؛ نسبت CD4:CD8 ≈ 2:1) است.",
+    "clinical_note": "CD4 گیرنده اصلی ویروس HIV است و کاهش پیشرونده تعداد سلول‌های CD4+ T شاخص کلیدی پیشرفت به سمت AIDS می‌باشد.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd8",
+    "name": "CD8 (CD8αβ / CD8αα)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Cytotoxic T lymphocytes (CTLs)",
+      "Majority of MAIT cells",
+      "Thymocytes"
+    ],
+    "target_cells": [
+      "MHC Class I molecules on nucleated cells"
+    ],
+    "key_function": "هترودایمر (CD8αβ) خانواده Ig که به‌عنوان کمک‌گیرنده به MHC Class I متصل شده و مشخصه لنفوسیت‌های T کشنده (CTLs) متخصص در انهدام سلول‌های آلوده به ویروس و توموری است.",
+    "clinical_note": "در جریان عفونت‌های حاد ویروسی، نسبت CD4+:CD8+ در پاراکورتکس گره لنفاوی و خون می‌تواند به نفع افزایش شدید CD8+ T cells تغییر کند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd11b",
+    "name": "CD11b (MAC-1 / CR3 α-chain)",
+    "category": "Adhesion Molecule",
+    "source_cells": [
+      "Neutrophils",
+      "Monocytes",
+      "Macrophages",
+      "Langerhans cells",
+      "Monocyte-derived DCs"
+    ],
+    "target_cells": [
+      "ICAM-1 on endothelium",
+      "iC3b opsonin on microbes"
+    ],
+    "key_function": "زنجیره α اینتگرین ۱۶۵ کیلودالتونی که با CD18 دایمر MAC-1 (CR3) را ساخته و هم در چسبندگی لکوسیت‌ها و هم به‌عنوان گیرنده اپسونین کمپلمان (iC3b) در فاگوسیتوز نقش دارد.",
+    "clinical_note": "مارکر کلیدی مشترک فاگوسیت‌های میلوئیدی (نوتروفیل‌ها و مونوسیت/ماکروفاژها) و DCهای مشتق از مونوسیت در فلوسیتومتری است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd11c",
+    "name": "CD11c (CR4 α-chain / p150,95)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Conventional DCs (cDC1, cDC2)",
+      "Monocyte-derived DCs",
+      "Macrophages (subset)"
+    ],
+    "target_cells": [
+      "iC3b opsonin",
+      "Endothelial ligands"
+    ],
+    "key_function": "زنجیره α اینتگرین β2 (همراه با CD18) که مهم‌ترین مارکر سطحی مشترک برای شناسایی سلول‌های دندریتیک (به‌ویژه cDC1، cDC2 و MoDCs) محسوب می‌شود.",
+    "clinical_note": "همراه با بیان بالای MHC Class II برای جداسازی و شناسایی Dendritic cells در بافت‌های لنفاوی و محیطی استفاده می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd14",
+    "name": "CD14",
+    "category": "CD Marker",
+    "source_cells": [
+      "Classical monocytes",
+      "Macrophages",
+      "Monocyte-derived DCs"
+    ],
+    "target_cells": [
+      "Bacterial LPS (lipopolysaccharide) -> delivers to TLR4"
+    ],
+    "key_function": "پروتئین ۵۳ کیلودالتونی متصل به غشا با لنگر GPI که کمک‌گیرنده شناسایی LPS باکتریایی و مارکر شاخص مونوسیت‌ها و ماکروفاژهای انسانی است.",
+    "clinical_note": "سطح بیان CD14 همراه با CD16 برای افتراق مونوسیت‌های کلاسیک (CD14high CD16-) از غیرکلاسیک (CD14low CD16+) در فلوسیتومتری انسانی کاربرد دارد.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd16",
+    "name": "CD16 (FcγRIII)",
+    "category": "Receptor",
+    "source_cells": [
+      "NK cells",
+      "NKT cells",
+      "Macrophages",
+      "Nonclassical monocytes",
+      "Neutrophils"
+    ],
+    "target_cells": [
+      "Fc region of IgG antibodies"
+    ],
+    "key_function": "گیرنده Fc برای IgG با میل ترکیبی پایین که روی ماکروفاژها فاگوسیتوز میکروب‌های اپسونیزه‌شده با IgG و روی NK cells سمیت سلولی وابسته به آنتی‌بادی (ADCC) را میانجی‌گری می‌کند.",
+    "clinical_note": "همراه با CD56 مارکر استاندارد شناسایی NK cells و NKT cells است و در پاکسازی گلبول‌های قرمز یا میکروب‌های پوشیده از IgG در طحال نقش دارد.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd18",
+    "name": "CD18 (β2 Integrin Chain)",
+    "category": "Adhesion Molecule",
+    "source_cells": [
+      "Neutrophils",
+      "Monocytes",
+      "Macrophages",
+      "Lymphocytes",
+      "DCs"
+    ],
+    "target_cells": [
+      "Partners with CD11a, CD11b, CD11c to bind ICAMs/iC3b"
+    ],
+    "key_function": "زنجیره بتای مشترک ۹۵ کیلودالتونی اینتگرین‌های β2 (LFA-1, MAC-1, CR4) که برای مهاجرت نوتروفیل‌ها و سایر لکوسیت‌ها به بافت‌های عفونی ضروری است.",
+    "clinical_note": "جهش در ژن CD18 عامل بیماری نقص چسبندگی لکوسیت نوع ۱ (LAD-1) است که با عفونت‌های باکتریایی راجعه بدون تشکیل چرک و تأخیر در افتادن بند ناف مشخص می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd19",
+    "name": "CD19",
+    "category": "CD Marker",
+    "source_cells": [
+      "Follicular B cells",
+      "Marginal zone B cells",
+      "Plasmablasts",
+      "Pre-B cells"
+    ],
+    "target_cells": [
+      "Forms B-cell coreceptor complex with CD21 and CD81"
+    ],
+    "key_function": "پروتئین ۹۵ کیلودالتونی خانواده Ig و مارکر اختصاصی تقریباً تمام مراحل رده B (از Pre-B تا Plasmablast) که جزئی از کمپلکس کمک‌گیرنده BCR است.",
+    "clinical_note": "CD19 هدف اصلی درمان‌های CAR-T cell (مانند تیساژنلکلئوسل) در لوکمی لنفوبلاستیک حاد B (B-ALL) و لنفوم‌های سلول B است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd20",
+    "name": "CD20 (MS4A1)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Naive B cells",
+      "Memory B cells",
+      "Plasmablasts (lower levels)"
+    ],
+    "target_cells": [
+      "B-cell membrane calcium channel/signaling regulator"
+    ],
+    "key_function": "پروتئین چهارگذره غشایی (۳۳ تا ۳۷ کیلودالتون) که روی B cells بالغ و حافظه بیان بالا دارد، اما در Plasmablasts کاهش یافته و روی Plasma cells بالغ ناپدید می‌شود.",
+    "clinical_note": "آنتی‌بادی‌های ضد CD20 (ریتوكسیماب، اوکرلیزوماب) سلول‌های B بالغ را حذف می‌کنند اما چون Plasma cells طولانی‌عمر فاقد CD20 هستند، تیتر آنتی‌بادی‌های قبلی سرم فوراً افت نمی‌کند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd21",
+    "name": "CD21 (CR2 / Complement Receptor 2)",
+    "category": "Receptor",
+    "source_cells": [
+      "Marginal zone B cells (CD21high)",
+      "Follicular B cells",
+      "Follicular dendritic cells (FDCs)"
+    ],
+    "target_cells": [
+      "C3d / iC3b complement fragments",
+      "EBV (Epstein-Barr Virus)"
+    ],
+    "key_function": "گیرنده ۱۴۵ کیلودالتونی قطعه C3d کمپلمان و جزئی از کمک‌گیرنده B cell (همراه CD19)؛ بیان بسیار بالای آن (CD21high) همراه با CD23- مارکر کلیدی Marginal zone B cells است.",
+    "clinical_note": "CD21 گیرنده اختصاصی ورود ویروس اپشتین-بار (EBV) به لنفوسیت‌های B انسانی است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd23",
+    "name": "CD23 (FcεRII)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Follicular B cells (CD23+)",
+      "Activated B cells",
+      "FDCs"
+    ],
+    "target_cells": [
+      "IgE (low-affinity Fc receptor)"
+    ],
+    "key_function": "لکتین نوع C (۴۵ کیلودالتون)؛ بیان مثبت آن روی Follicular B cells (CD23+) در مقابل منفی بودن آن روی Marginal zone B cells (CD23-) یک معیار کلیدی تفکیک این دو زیرگروه است.",
+    "clinical_note": "بررسی همزمان CD23 و CD21 در فلوسیتومتری، تفکیک زیرگروه‌های B cell طحالی و تشخیص برخی بدخیمی‌های B (مثل CLL که CD23+ است) را ممکن می‌سازد.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd25",
+    "name": "CD25 (IL-2Rα)",
+    "category": "Receptor",
+    "source_cells": [
+      "Regulatory T cells (constitutively high)",
+      "Recently activated CD4+ and CD8+ effector T cells"
+    ],
+    "target_cells": [
+      "IL-2 (forms high-affinity trimeric receptor with CD122/CD132)"
+    ],
+    "key_function": "زنجیره آلفای ۵۵ کیلودالتونی گیرنده IL-2؛ در Naive و Memory T cells پایین است اما پس از فعال‌سازی T cell به‌طور گذرا بالا می‌رود و روی Tregها به‌طور دائم در سطح بالا بیان می‌شود.",
+    "clinical_note": "فنوتیپ کلاسیک Tregهای انسانی CD3+ CD4+ CD25+ FOXP3+ (و CD127low) است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd27",
+    "name": "CD27 (TNFRSF7)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Memory B cells (high)",
+      "Marginal zone B cells (high)",
+      "B-1 cells",
+      "T cells"
+    ],
+    "target_cells": [
+      "Ligand: CD70 (TNFSF7)"
+    ],
+    "key_function": "گیرنده خانواده TNFRSF که در انسان مارکر اصلی شناسایی Memory B cells (CD27high در مقابل Naive B cells که CD27low هستند) و سلول‌های B فعال‌شده است.",
+    "clinical_note": "کاهش شدید Memory B cells با فنوتیپ CD27+ switched در بیماران مبتلا به Common Variable Immunodeficiency (CVID) با افزایش ریسک عفونت‌ها و عوارض بالینی همراه است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd40",
+    "name": "CD40 (TNFRSF5)",
+    "category": "Receptor",
+    "source_cells": [
+      "B lymphocytes",
+      "Macrophages",
+      "Dendritic cells"
+    ],
+    "target_cells": [
+      "Ligand: CD40L (CD154) on helper T cells"
+    ],
+    "key_function": "هومودایمر ۴۴ تا ۴۸ کیلودالتونی خانواده TNFRSF روی APCها و B cells؛ درگیری آن با CD40L برای فعال‌سازی ماکروفاژها، بلوغ DCها و تعویض ایزوتایپ (Class switching) لنفوسیت‌های B حیاتی است.",
+    "clinical_note": "نقص اتوزومال مغلوب CD40 موجب سندرم Hyper-IgM با اختلال شدید ایمنی هومورال و سلولی می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd40l",
+    "name": "CD40L (CD154 / TNFSF5)",
+    "category": "Costimulatory",
+    "source_cells": [
+      "Activated CD4+ helper T lymphocytes"
+    ],
+    "target_cells": [
+      "CD40 on B cells, macrophages, and DCs"
+    ],
+    "key_function": "هوموترایمر غشایی (زیرواحدهای ۳۲ تا ۳۹ کیلودالتونی) که بر سطح Tهای کمک‌کننده فعال‌شده بیان شده و همراه با سایتوکاین‌ها (مثل IFN-γ) موجب فعال‌سازی ماکروفاژها و B cells می‌شود.",
+    "clinical_note": "جهش در ژن CD40L روی کروموزوم X عامل X-linked Hyper-IgM Syndrome است که با عفونت‌های فرصت‌طلب (مانند Pneumocystis) و عدم تولید IgG/IgA/IgE تظاهر می‌یابد.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd44",
+    "name": "CD44",
+    "category": "Adhesion Molecule",
+    "source_cells": [
+      "Activated/Effector T cells (high)",
+      "Memory T cells (high)",
+      "Naive T cells (low)"
+    ],
+    "target_cells": [
+      "Hyaluronate in extracellular matrix"
+    ],
+    "key_function": "گلیکوپروتئین چسبندگی (۸۰ تا >۱۰۰ کیلودالتون) که سطح آن پس از فعال‌سازی Naive T cells افزایش یافته و در هر دو جمعیت Effector و Memory T cells بالا باقی می‌ماند تا مهاجرت و ماندگاری در بافت‌های ملتهب را تسهیل کند.",
+    "clinical_note": "بیان CD44high یکی از قابل‌اعتمادترین معیارهای فلوسیتومتری برای افتراق T cells تجربه‌دیده (Effector/Memory) از Naive T cells (CD44low) است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd45",
+    "name": "CD45 (CD45RA / CD45RO — Leukocyte Common Antigen)",
+    "category": "CD Marker",
+    "source_cells": [
+      "All nucleated hematopoietic cells (CD45RA on human naive T; CD45RO on effector/memory T)"
+    ],
+    "target_cells": [
+      "Tyrosine phosphatase regulating TCR/BCR signaling"
+    ],
+    "key_function": "تیروزین فسفاتاز غشایی با ایزوفرم‌های حاصل از پیرایش متناوب؛ در انسان بیشتر Naive T cells ایزوفرم CD45RA و بیشتر Effector و Memory T cells ایزوفرم CD45RO بیان می‌کنند (هرچند تبدیل متقابل بین آن‌ها نیز ممکن است).",
+    "clinical_note": "بیان CD45 مارکر تفکیک سلول‌های خونساز (لکوسیت‌ها) از سلول‌های استرومال/اپیتلیال در پاتولوژی و فلوسیتومتری است؛ نقص CD45 موجب نوعی SCID شدید می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd47",
+    "name": "CD47 (Integrin-Associated Protein — 'Don't Eat Me' Signal)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Healthy host cells",
+      "Normal erythrocytes",
+      "Tumor cells (overexpressed)"
+    ],
+    "target_cells": [
+      "SIRPα (CD172a) inhibitory receptor on macrophages"
+    ],
+    "key_function": "پروتئین غشایی ۴۷ تا ۵۲ کیلودالتونی خانواده Ig که روی سلول‌های سالم میزبان بیان شده و با اتصال به گیرنده مهاری SIRPα روی ماکروفاژها سیگنال «مرا نخور» (Don't eat me) ارسال می‌کند و از فاگوسیتوز سلول‌های سالم جلوگیری می‌نماید.",
+    "clinical_note": "کاهش بیان CD47 روی گلبول‌های قرمز پیر موجب فاگوسیتوز آن‌ها توسط ماکروفاژهای پالپ قرمز طحال می‌شود؛ بسیاری از تومورها برای فرار از ایمنی CD47 را بیش‌بیان می‌کنند و آنتی‌بادی‌های بلوکه‌کننده CD47 در ایمونوتراپی سرطان بررسی می‌شوند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "sirpa",
+    "name": "SIRPα (CD172a — Signal Regulatory Protein α)",
+    "category": "Receptor",
+    "source_cells": [
+      "Macrophages",
+      "Dendritic cells",
+      "Neutrophils"
+    ],
+    "target_cells": [
+      "Ligand: CD47 on healthy host cells"
+    ],
+    "key_function": "گیرنده مهاری غشایی روی ماکروفاژها که با شناسایی CD47 روی سلول‌های سالم میزبان پیام‌های مهاری تولید کرده و از فاگوسیتوز نابجای سلول‌های خودی جلوگیری می‌کند.",
+    "clinical_note": "اختلال در محور CD47-SIRPα باعث افزایش فاگوسیتوز سلول‌های هدف (از جمله سلول‌های سرطانی اپسونیزه‌شده) توسط ماکروفاژها می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd56",
+    "name": "CD56 (NCAM)",
+    "category": "CD Marker",
+    "source_cells": [
+      "NK cells",
+      "NKT cells"
+    ],
+    "target_cells": [
+      "Homotypic cell adhesion molecule"
+    ],
+    "key_function": "مولکول چسبندگی سطحی که همراه با CD16 مارکر اصلی شناسایی سلول‌های NK (CD3- CD56+ CD16+) و NKT (CD3+ CD56+) در خون محیطی و طحال است.",
+    "clinical_note": "برای افتراق NK cells از NKT cells در فلوسیتومتری، ارزیابی همزمان CD3 ضروری است (NKها فاقد CD3 و TCR هستند ولی NKTها CD3+ و دارای αβ TCR محدود هستند).",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd62l",
+    "name": "CD62L (L-Selectin)",
+    "category": "Adhesion Molecule",
+    "source_cells": [
+      "Naive T and B lymphocytes (high)",
+      "Central memory T cells",
+      "Monocytes",
+      "Neutrophils"
+    ],
+    "target_cells": [
+      "Sialylated glycans (PNAd / CD34) on High Endothelial Venules (HEVs)"
+    ],
+    "key_function": "سلکتین ۷۴ تا ۹۵ کیلودالتونی با بیان بالا روی Naive lymphocytes که چسبندگی اولیه و غلتیدن آن‌ها روی HEVهای گره‌های لنفاوی را میانجی‌گری می‌کند (در Effector T cells کاهش می‌یابد).",
+    "clinical_note": "کاهش بیان CD62L و CCR7 پس از فعال‌سازی T cell باعث می‌شود سلول‌های Effector به جای بازگشت به گره‌های لنفاوی، به سمت بافت‌های ملتهب محیطی مهاجرت کنند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd64",
+    "name": "CD64 (FcγRI)",
+    "category": "Receptor",
+    "source_cells": [
+      "Macrophages",
+      "Monocytes",
+      "Activated neutrophils"
+    ],
+    "target_cells": [
+      "Fc region of IgG antibodies (high affinity)"
+    ],
+    "key_function": "گیرنده ۷۲ کیلودالتونی خانواده Ig با میل ترکیبی بالا برای ناحیه Fc آنتی‌بادی IgG (همراه با زنجیره γ مشترک FcR) که اپسونیزاسیون و فاگوسیتوز میکروب‌ها و ذرات پوشیده از IgG را به‌شدت تقویت می‌کند.",
+    "clinical_note": "در پالپ قرمز طحال، گیرنده‌های Fc (مانند CD64 و CD16) روی ماکروفاژها در پاکسازی باکتری‌های کپسول‌دار اپسونیزه‌شده و گلبول‌های قرمز پوشیده از اتوآنتی‌بادی نقش حیاتی دارند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd68",
+    "name": "CD68 (Macrosialin)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Tissue macrophages",
+      "Subcapsular sinus macrophages",
+      "Red pulp macrophages",
+      "Kupffer cells"
+    ],
+    "target_cells": [
+      "Lysosomal/endosomal and surface oxidized LDL binding"
+    ],
+    "key_function": "گلیکوپروتئین غشایی/لیزوزومی شاخص تمام جمعیت‌های ماکروفاژ انسانی (ماکروفاژهای التهابی و مقیم بافت) در ایمونوهیستوشیمی و فلوسیتومتری.",
+    "clinical_note": "رنگ‌آمیزی CD68 در پاتولوژی استاندارد طلایی برای شناسایی ارتشاح ماکروفاژها، سلول‌های اپی‌تلیوئید و سلول‌های ژانت چند‌هسته‌ای در گرانولوم‌ها (مانند سل) است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd86",
+    "name": "CD86 (B7-2)",
+    "category": "Costimulatory",
+    "source_cells": [
+      "All human monocytes",
+      "Activated DCs",
+      "Macrophages",
+      "Activated B cells"
+    ],
+    "target_cells": [
+      "CD28 (activating) and CTLA-4 (inhibitory) on T cells"
+    ],
+    "key_function": "مولکول کمک‌تحریکی ۸۰ کیلودالتونی خانواده Ig که روی تمام مونوسیت‌های انسانی و APCهای بالغ بیان شده و سیگنال دوم ضروری فعال‌سازی T cells را فراهم می‌کند.",
+    "clinical_note": "تنظیم افزایشی CD86 روی DCهای مهاجر به گره لنفاوی تضمین می‌کند که ارائه آنتی‌ژن میکروبی منجر به فعال‌سازی (و نه تولرانس) Naive T cells شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd123",
+    "name": "CD123 (IL-3Rα)",
+    "category": "Receptor",
+    "source_cells": [
+      "Plasmacytoid dendritic cells (pDCs)",
+      "Basophils",
+      "Myeloid progenitors"
+    ],
+    "target_cells": [
+      "Ligand: IL-3"
+    ],
+    "key_function": "زنجیره آلفای گیرنده IL-3 که بیان بالای آن (همراه با BDCA-2/CD303 و BDCA-4/CD304 و فقدان CD11c بالا) مارکر کلیدی شناسایی Plasmacytoid DCs انسانی است.",
+    "clinical_note": "نئوپلاسم بلستیک سلول دندریتیک پلاسماسیتوئید (BPDCN) با بیان بالای CD123 مشخص شده و با داروی هدفمند ضد CD123 (تاگراکسوفوسپ) درمان می‌شود.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd127",
+    "name": "CD127 (IL-7Rα)",
+    "category": "Receptor",
+    "source_cells": [
+      "Naive T cells (moderately high)",
+      "Memory T cells (high)",
+      "Lymphoid progenitors",
+      "ILCs"
+    ],
+    "target_cells": [
+      "Ligand: IL-7 (pairs with common γ chain CD132)"
+    ],
+    "key_function": "زنجیره آلفای گیرنده IL-7 که در Naive T cells متوسط تا بالا و در Memory T cells بالا است، اما در Effector T cells کاهش می‌یابد و بقای لنفوسیت‌های استراحت‌کننده را تضمین می‌کند.",
+    "clinical_note": "بیان بالای CD127 در مقابل CD25low به افتراق Memory T cells از Effector و Treg (که CD25high CD127low هستند) کمک می‌کند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd141",
+    "name": "CD141 (BDCA-3) & CLEC9A",
+    "category": "CD Marker",
+    "source_cells": [
+      "Human cDC1 (Cross-presenting dendritic cells)"
+    ],
+    "target_cells": [
+      "CLEC9A binds actin filaments exposed on necrotic cells"
+    ],
+    "key_function": "مارکرهای شاخص زیرگروه cDC1 انسانی (وابسته به IRF8 و BATF3) که در بلع بقایای سلول‌های نکروتیک/آلوده به ویروس، Cross-presentation روی MHC-I به CD8+ T cells و ترشح IL-12 تخصص دارند.",
+    "clinical_note": "توانایی cDC1 در Cross-presentation برای ایجاد پاسخ‌های CTL ضدویروسی و ضدتوموری حیاتی است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd207",
+    "name": "CD207 (Langerin)",
+    "category": "Receptor",
+    "source_cells": [
+      "Epidermal Langerhans cells"
+    ],
+    "target_cells": [
+      "Microbial carbohydrates (mannose-rich glycans)"
+    ],
+    "key_function": "لکتین نوع C (۳۶ کیلودالتون) اختصاصی Langerhans cells اپیدرم که مسئول تشکیل اندامک‌های سیتوپلاسمی شبیه راکت تنیس به نام Birbeck granules و شناسایی کربوهیدرات‌های میکروبی در پوست است.",
+    "clinical_note": "در هیستیوسیتوز سلول لانگرهانس (LCH)، مثبت بودن CD207 (Langerin) و CD1a به همراه مشاهده Birbeck granules در میکروسکوپ الکترونی تشخیص قطعی است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "cd303",
+    "name": "CD303 (BDCA-2 / CLEC4C)",
+    "category": "Receptor",
+    "source_cells": [
+      "Human plasmacytoid dendritic cells (pDCs)"
+    ],
+    "target_cells": [
+      "Microbial carbohydrates"
+    ],
+    "key_function": "گیرنده لکتین نوع C (۲۵ کیلودالتون) که اختصاصی‌ترین مارکر سطحی Plasmacytoid DCs انسانی (همراه با CD304/BDCA-4 و CD123) است و سیگنالینگ آن تولید Type I IFN را تعدیل می‌کند.",
+    "clinical_note": "آنتی‌بادی‌های هدف‌گیرنده BDCA-2 (مانند لیتفیلیماب) برای مهار تولید بیش‌ازحد Type I IFN توسط pDCs در لوپوس جلدی و سیستمیک در حال توسعه و کاربرد بالینی هستند.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "fceri",
+    "name": "FcεRI (High-Affinity IgE Receptor)",
+    "category": "Receptor",
+    "source_cells": [
+      "Mast cells",
+      "Basophils"
+    ],
+    "target_cells": [
+      "Fc region of IgE antibodies"
+    ],
+    "key_function": "گیرنده با میل ترکیبی بسیار بالای IgE روی Mast cells و Basophils؛ اتصال آنتی‌ژن (آلرژن یا آنتی‌ژن کرمی) به IgEهای متصل روی FcεRI موجب دگرانولاسیون فوری (آزادسازی هیستامین) و سنتز مدیاتورهای لیپیدی و سایتوکاین‌ها می‌شود.",
+    "clinical_note": "محور IgE-FcεRI مکانیسم اصلی واکنش‌های ازدیاد حساسیت فوری (آنافیلاکسی و آلرژی) و همچنین بخشی از دفاع ضدکرم‌های انگلی است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "tlr7-tlr9",
+    "name": "TLR7 & TLR9 (Endosomal Toll-Like Receptors)",
+    "category": "Receptor",
+    "source_cells": [
+      "Plasmacytoid DCs (very high levels)",
+      "B cells",
+      "Macrophages"
+    ],
+    "target_cells": [
+      "Viral ssRNA (TLR7) and unmethylated CpG DNA (TLR9)"
+    ],
+    "key_function": "گیرنده‌های اندوزومی شناسایی اسیدهای نوکلئیک ویروسی و میکروبی؛ بیان بسیار بالای آن‌ها در pDCs موجب ترشح انفجاری Type I IFN در مراحل اولیه عفونت‌های ویروسی می‌شود.",
+    "clinical_note": "شناسایی نابجای DNA یا RNA خودی در کمپلکس‌های ایمنی توسط TLR7/TLR9 در pDCs یکی از محرک‌های کلیدی التهاب خودایمنی در SLE است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "podoplanin",
+    "name": "Podoplanin (gp38)",
+    "category": "CD Marker",
+    "source_cells": [
+      "Fibroblastic reticular cells (FRCs)",
+      "Lymphatic endothelial cells"
+    ],
+    "target_cells": [
+      "CLEC-2 on platelets/DCs; stromal reticular scaffold adhesion"
+    ],
+    "key_function": "گلیکوپروتئین غشایی شاخص بیشتر زیرگروه‌های FRC در گره‌های لنفاوی که به چسبندگی FRCها به داربست شبکه‌ای (Reticular scaffold) و حفظ معماری و کشش سیستم FRC conduits کمک می‌کند.",
+    "clinical_note": "بیان Podoplanin+ CD31- مارکر استاندارد جداسازی FRCها از سلول‌های اندوتلیال لنفاوی (Podoplanin+ CD31+) در مطالعات ریزآناتومی گره لنفاوی است.",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "id": "foxp3",
+    "name": "FOXP3 (Forkhead Box P3)",
+    "category": "Transcription Factor",
+    "source_cells": [
+      "CD4+ Regulatory T cells (Treg)"
+    ],
+    "target_cells": [
+      "Master transcriptional regulator of Treg suppressive program"
+    ],
+    "key_function": "فاکتور رونویسی کلیدی و مشخصه اصلی Regulatory T cells (CD3+ CD4+ CD25+ FOXP3+) که برنامه ژنی سرکوب سایر سلول‌های ایمنی و حفظ تحمل به خود (Self-tolerance) را کنترل می‌کند.",
+    "clinical_note": "جهش از دست دادن عملکرد در ژن FOXP3 (روی کروموزوم X) عامل سندرم کشنده IPEX (اختلال تنظیم ایمنی، پلی‌اندوکرینوپاتی و انتروپاتی وابسته به X) است.",
+    "chapters": [
+      2
+    ]
+  }
+]

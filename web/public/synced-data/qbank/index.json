@@ -1,0 +1,27 @@
+[
+  {
+    "chapter": 2,
+    "code": "ch02",
+    "title_fa": "سلول‌ها و بافت‌های سیستم ایمنی",
+    "title_en": "Cells and Tissues of the Immune System",
+    "count": 200,
+    "subtopics": [
+      "Bone Marrow, Hematopoiesis, HSC Niches & Hematopoietic Cytokines",
+      "Dendritic Cells & FDC Contrast",
+      "Lymphatic System, Lymph Nodes, Chemokine Segregation & FRC Conduits",
+      "Lymphocyte Classes, B/T Subsets, Innate-Like T Cells & NK/ILCs",
+      "Lymphocyte Development, Naive/Effector/Memory Stages, Plasma Cells & Plasmablasts",
+      "Macrophage Activation & Mast/Basophil/Eosinophil",
+      "Monocytes & Tissue-Resident Macrophages",
+      "Overview, Blood Counts & Neutrophils",
+      "Spleen (Red/White Pulp, PALS, Marginal Zone, Asplenia) & Cutaneous/Mucosal (MALT)",
+      "Thymus Architecture, Selection Epithelium (cTECs/MTECs/Mimetic), DiGeorge & Nude Mouse"
+    ],
+    "types": {
+      "clinical": 60,
+      "experimental": 60,
+      "conceptual": 50,
+      "data_analysis": 30
+    }
+  }
+]
