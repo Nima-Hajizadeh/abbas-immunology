@@ -16,10 +16,25 @@ import {
   PanelRightOpen,
   PanelRightClose,
   FileDown,
+  Loader2,
+  Check,
+  Dna,
+  Stethoscope,
 } from 'lucide-react';
 import ChapterContentRenderer from '../components/ChapterContentRenderer';
-import { countSearchMatches, extractHeadings, syncedUrl } from '../utils/markdownParser';
+import {
+  countSearchMatches,
+  extractHeadings,
+  formatBidiPlainText,
+  syncedUrl,
+} from '../utils/markdownParser';
 import { getReaderPrefs, saveReaderPrefs, toFa } from '../utils/storage';
+import {
+  PDF_LAYER_META,
+  buildPdfFilename,
+  downloadPdfDirect,
+  formatFileSizeFa,
+} from '../utils/pdfDownload';
 
 const LAYERS = [
   { id: 'full', label: 'جزوه کامل', icon: BookOpen },
@@ -48,6 +63,10 @@ export default function ChapterStudyView({
   focusMode,
   onToggleFocusMode,
   onSelectMolecule,
+  inspectedMolecule,
+  inspectedMoleculeId,
+  onClearMolecule,
+  onOpenPdfCenter,
 }) {
   const [activeLayer, setActiveLayer] = useState('full');
   const [chapterBundle, setChapterBundle] = useState(null);
@@ -61,6 +80,8 @@ export default function ChapterStudyView({
   const [typoOpen, setTypoOpen] = useState(false);
   const [readerPrefs, setReaderPrefs] = useState(getReaderPrefs);
   const [activeHeadingId, setActiveHeadingId] = useState('');
+  const [downloadingKey, setDownloadingKey] = useState(null);
+  const [downloadedKey, setDownloadedKey] = useState(null);
 
   const chapters = manifest?.chapters || [];
 
@@ -133,7 +154,7 @@ export default function ChapterStudyView({
         const el = document.getElementById(h.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 130) {
+          if (rect.top <= 135) {
             current = h.id;
           }
         }
@@ -153,23 +174,47 @@ export default function ChapterStudyView({
     }
   };
 
+  const handleDirectDownload = async (layerKey) => {
+    if (!activeMeta) return;
+    const rel =
+      activeMeta.pdf_paths?.[layerKey] || `pdfs/${activeMeta.code}/${layerKey}.pdf`;
+    const url = syncedUrl(rel);
+    const filename = buildPdfFilename(activeMeta.code, layerKey);
+    setDownloadingKey(layerKey);
+    try {
+      await downloadPdfDirect(url, filename);
+      setDownloadedKey(layerKey);
+      window.setTimeout(() => setDownloadedKey(null), 2400);
+    } catch {
+      // ignore transient network failure; user can retry
+    } finally {
+      setDownloadingKey(null);
+    }
+  };
+
   const readerStyleVars = {
     '--reader-font-size': FONT_SIZE_MAP[readerPrefs.fontSize]?.css || '1.04rem',
     '--reader-line-height': LINE_HEIGHT_MAP[readerPrefs.lineHeight]?.css || '2.0',
   };
 
+  const hasRightPanel = !focusMode && (headings.length > 0 || Boolean(inspectedMoleculeId));
+
   return (
-    <div className="relative">
+    <div className="relative w-full">
       <div
-        className={`grid gap-8 items-start ${
+        className={`grid gap-6 xl:gap-8 items-start w-full ${
           focusMode
             ? 'grid-cols-1'
             : sidebarOpen
-              ? 'grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_210px]'
-              : 'grid-cols-1 xl:grid-cols-[minmax(0,1fr)_210px]'
+              ? hasRightPanel
+                ? 'grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_280px] 2xl:grid-cols-[256px_minmax(0,1fr)_310px]'
+                : 'grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]'
+              : hasRightPanel
+                ? 'grid-cols-1 xl:grid-cols-[minmax(0,1fr)_290px] 2xl:grid-cols-[minmax(0,1fr)_320px]'
+                : 'grid-cols-1'
         }`}
       >
-        {/* Quiet Chapter List Rail (Hidden in Focus Mode or when collapsed) */}
+        {/* Right Sidebar (RTL Start): Quiet Chapter List Rail */}
         {!focusMode && sidebarOpen && (
           <aside className="lg:sticky lg:top-20">
             <div className="lg:border-l lg:border-[var(--border-subtle)] lg:pl-4">
@@ -191,7 +236,11 @@ export default function ChapterStudyView({
                     onClick={() => setMobileListOpen((o) => !o)}
                     className="lg:hidden p-1 rounded text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
                   >
-                    {mobileListOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                    {mobileListOpen ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -208,7 +257,7 @@ export default function ChapterStudyView({
                   />
                 </div>
 
-                <div className="max-h-[68vh] overflow-y-auto space-y-0.5 pl-1">
+                <div className="max-h-[72vh] overflow-y-auto space-y-0.5 pl-1">
                   {filteredChapters.map((ch) => {
                     const isSelected = activeMeta?.chapter === ch.chapter;
                     return (
@@ -221,10 +270,10 @@ export default function ChapterStudyView({
                         }}
                         className={`w-full text-right px-2.5 py-2 rounded-lg transition-colors flex items-baseline gap-2 ${
                           isSelected
-                            ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold'
+                            ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold border border-[var(--border-subtle)]'
                             : ch.processed
-                              ? 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]/60'
-                              : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]/40'
+                              ? 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]/60 border border-transparent'
+                              : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]/40 border border-transparent'
                         }`}
                       >
                         <span className="text-[11px] font-medium opacity-70 w-5 shrink-0">
@@ -235,8 +284,13 @@ export default function ChapterStudyView({
                             {ch.title_fa || ch.title_en}
                           </div>
                           {ch.processed && (
-                            <div className="text-[10px] text-[var(--success)] mt-0.5">
-                              آماده مطالعه
+                            <div className="text-[10px] text-[var(--success)] mt-0.5 flex items-center gap-1.5">
+                              <span>آماده مطالعه</span>
+                              {ch.qbank_count > 0 && (
+                                <span className="text-[var(--text-muted)]">
+                                  · {toFa(ch.qbank_count)} تست
+                                </span>
+                              )}
                             </div>
                           )}
                         </div>
@@ -249,15 +303,15 @@ export default function ChapterStudyView({
           </aside>
         )}
 
-        {/* Centered Calm Reading Column (max-w-[740px]) */}
-        <section className="min-w-0 w-full max-w-[740px] mx-auto">
+        {/* Full-Width Fluid Main Reading Area */}
+        <section className="min-w-0 w-full">
           {/* Minimal Floating Reader Toolbar */}
           <div
             className={`sticky ${
               focusMode ? 'top-3' : 'top-16'
-            } z-20 mb-7 py-2 px-3 rounded-xl bg-[var(--bg-page)]/92 backdrop-blur-md border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2`}
+            } z-20 mb-6 py-2 px-3 sm:px-4 rounded-xl bg-[var(--bg-page)]/94 backdrop-blur-md border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2`}
           >
-            {/* Left/Start Group: Sidebar reopen + 3-layer tabs */}
+            {/* Start Group: Sidebar reopen + 3-layer tabs */}
             <div className="flex items-center gap-1.5 flex-wrap">
               {!focusMode && !sidebarOpen && (
                 <button
@@ -279,7 +333,7 @@ export default function ChapterStudyView({
                       key={layer.id}
                       type="button"
                       onClick={() => setActiveLayer(layer.id)}
-                      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs transition-colors ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs transition-colors ${
                         active
                           ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] font-semibold border border-[var(--border-subtle)]'
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -293,7 +347,7 @@ export default function ChapterStudyView({
               </div>
             </div>
 
-            {/* Right/End Group: Search toggle, Typography prefs, Focus Mode */}
+            {/* End Group: Search, Typography prefs, Theme (in focus), Focus Mode */}
             <div className="flex items-center gap-1 relative">
               <button
                 type="button"
@@ -393,10 +447,16 @@ export default function ChapterStudyView({
                     ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-medium'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                 }`}
-                title={focusMode ? 'خروج از حالت تمرکز' : 'حالت تمرکز (مخفی کردن منوها)'}
+                title={focusMode ? 'خروج از حالت تمرکز' : 'حالت تمرکز (۹۰٪ عرض مانیتور)'}
               >
-                {focusMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-                <span className="hidden sm:inline">{focusMode ? 'خروج از تمرکز' : 'حالت تمرکز'}</span>
+                {focusMode ? (
+                  <Minimize2 className="w-3.5 h-3.5" />
+                ) : (
+                  <Maximize2 className="w-3.5 h-3.5" />
+                )}
+                <span className="hidden sm:inline">
+                  {focusMode ? 'خروج از تمرکز' : 'حالت تمرکز'}
+                </span>
               </button>
             </div>
 
@@ -432,17 +492,35 @@ export default function ChapterStudyView({
             )}
           </div>
 
-          {/* Quiet Editorial Chapter Title Header */}
+          {/* Quiet Editorial Chapter Title Header + Direct PDF Download Bar */}
           {activeMeta && activeMeta.processed && (
-            <header className="mb-8 pb-6 border-b border-[var(--border-subtle)]">
+            <header className="mb-7 pb-5 border-b border-[var(--border-subtle)]">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] mb-2">
-                <span>
-                  فصل {toFa(activeMeta.chapter)} · صفحات کتاب:{' '}
-                  <span dir="ltr">
-                    {activeMeta.book_start_page || activeMeta.pdf_start_page}–
-                    {activeMeta.book_end_page || activeMeta.pdf_end_page}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold text-[var(--accent-text)]">
+                    فصل {toFa(activeMeta.chapter)}
                   </span>
-                </span>
+                  <span>·</span>
+                  <span>
+                    صفحات کتاب:{' '}
+                    <span dir="ltr">
+                      {activeMeta.book_start_page || activeMeta.pdf_start_page}–
+                      {activeMeta.book_end_page || activeMeta.pdf_end_page}
+                    </span>
+                  </span>
+                  {activeMeta.figure_count > 0 && (
+                    <>
+                      <span>·</span>
+                      <span>{toFa(activeMeta.figure_count)} شکل کتاب</span>
+                    </>
+                  )}
+                  {activeMeta.diagram_count > 0 && (
+                    <>
+                      <span>·</span>
+                      <span>{toFa(activeMeta.diagram_count)} دیاگرام کلیکی</span>
+                    </>
+                  )}
+                </div>
                 {activeLayer === 'full' && currentMarkdown.includes(':::case') && (
                   <button
                     type="button"
@@ -453,46 +531,74 @@ export default function ChapterStudyView({
                   </button>
                 )}
               </div>
+
               <h1 className="text-2xl sm:text-[28px] font-bold text-[var(--text-primary)] leading-snug">
                 {activeMeta.title_fa || activeMeta.title_en}
               </h1>
               {activeMeta.title_fa && (
-                <p className="mt-1.5 text-sm text-[var(--text-secondary)] text-right">
+                <p className="mt-1 text-sm text-[var(--text-secondary)] text-right">
                   <span dir="ltr">{activeMeta.title_en}</span>
                 </p>
               )}
 
-              {/* Minimal Chapter PDF Links (Open / Download directly in browser) */}
+              {/* Direct Blob PDF Download Buttons (zero external page opening) */}
               {activeMeta.pdf_outputs &&
                 Object.values(activeMeta.pdf_outputs).some(Boolean) && (
-                  <div className="mt-4 pt-3.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)] ml-1">
-                      <FileDown className="w-3.5 h-3.5" />
-                      <span>نسخه PDF:</span>
-                    </span>
-                    {[
-                      { key: 'full', label: 'جزوه کامل' },
-                      { key: 'quick', label: 'مرور سریع' },
-                      { key: 'exam-sheet', label: 'شب امتحان' },
-                      { key: 'qbank', label: 'دفترچه تست' },
-                    ]
-                      .filter((item) => activeMeta.pdf_outputs[item.key])
-                      .map((item) => {
-                        const rel =
-                          activeMeta.pdf_paths?.[item.key] ||
-                          `pdfs/${activeMeta.code}/${item.key}.pdf`;
-                        return (
-                          <a
-                            key={item.key}
-                            href={syncedUrl(rel)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-                          >
-                            <span>{item.label}</span>
-                          </a>
-                        );
-                      })}
+                  <div className="mt-4 pt-3.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)] ml-1">
+                        <FileDown className="w-3.5 h-3.5" />
+                        <span>دانلود مستقیم PDF:</span>
+                      </span>
+                      {PDF_LAYER_META.filter((item) => activeMeta.pdf_outputs[item.key]).map(
+                        (item) => {
+                          const isBusy = downloadingKey === item.key;
+                          const isDone = downloadedKey === item.key;
+                          const sizeBytes = activeMeta.pdf_sizes?.[item.key] || 0;
+                          return (
+                            <button
+                              key={item.key}
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => handleDirectDownload(item.key)}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-colors ${
+                                isDone
+                                  ? 'border-[var(--success)] bg-[var(--success-bg)] text-[var(--success)] font-medium'
+                                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+                              }`}
+                              title={`دانلود مستقیم ${buildPdfFilename(activeMeta.code, item.key)}`}
+                            >
+                              {isBusy ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : isDone ? (
+                                <Check className="w-3.5 h-3.5" />
+                              ) : (
+                                <FileDown className="w-3.5 h-3.5 opacity-75" />
+                              )}
+                              <span>{item.shortLabel}</span>
+                              {sizeBytes > 0 && (
+                                <span
+                                  className="text-[10px] text-[var(--text-muted)]"
+                                  dir="ltr"
+                                >
+                                  ({formatFileSizeFa(sizeBytes)})
+                                </span>
+                              )}
+                            </button>
+                          );
+                        }
+                      )}
+                    </div>
+
+                    {onOpenPdfCenter && (
+                      <button
+                        type="button"
+                        onClick={onOpenPdfCenter}
+                        className="text-[11px] font-medium text-[var(--accent-text)] hover:underline"
+                      >
+                        مرکز دانلود همه فصل‌ها ←
+                      </button>
+                    )}
                   </div>
                 )}
             </header>
@@ -509,7 +615,7 @@ export default function ChapterStudyView({
                 فهرست کتاب هنوز همگام‌سازی نشده است.
               </div>
             ) : !activeMeta.processed || !currentMarkdown ? (
-              <div className="py-16 max-w-md mx-auto text-center space-y-4">
+              <div className="py-16 max-w-lg mx-auto text-center space-y-4">
                 <h2 className="text-lg font-bold text-[var(--text-primary)]">
                   فصل {toFa(activeMeta.chapter)} هنوز پردازش نشده است
                 </h2>
@@ -532,37 +638,160 @@ export default function ChapterStudyView({
           </article>
         </section>
 
-        {/* Floating Mini TOC (Desktop XL, hidden in Focus Mode) */}
-        {!focusMode && headings.length > 0 && (
-          <aside className="hidden xl:block sticky top-20">
-            <div className="border-r border-[var(--border-subtle)] pr-4">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-muted)] mb-3">
-                <List className="w-3.5 h-3.5" />
-                <span>فهرست این صفحه</span>
-              </div>
-              <nav className="max-h-[70vh] overflow-y-auto space-y-1">
-                {headings.map((h) => {
-                  const isActive = activeHeadingId === h.id;
-                  return (
-                    <button
-                      key={h.id}
-                      type="button"
-                      onClick={() => scrollToHeading(h.id)}
-                      className={`block w-full text-right text-xs leading-5 py-1 transition-colors line-clamp-2 ${
-                        h.level === 3 ? 'pr-3 text-[11px]' : ''
-                      } ${
-                        isActive
-                          ? 'text-[var(--text-primary)] font-semibold'
-                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                      }`}
-                      title={h.title}
+        {/* Left Sticky Panel (RTL End, Desktop XL+): Molecule Inspector + Mini TOC */}
+        {hasRightPanel && (
+          <aside className="hidden xl:block sticky top-20 space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto pl-1">
+            {/* Sticky Molecule Inspector Card when a data-node is clicked */}
+            {inspectedMoleculeId && (
+              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--accent)]/45 overflow-hidden animate-fade-in">
+                <div className="px-4 py-3 bg-[var(--accent-soft)] border-b border-[var(--border-subtle)] flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[var(--accent-text)] mb-0.5">
+                      <Dna className="w-3 h-3" />
+                      <span>کارت مولکول انتخاب‌شده</span>
+                    </div>
+                    <h4
+                      className="text-sm font-bold text-[var(--text-primary)] leading-snug break-words"
+                      dir="ltr"
                     >
-                      {h.title}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
+                      {inspectedMolecule ? inspectedMolecule.name : inspectedMoleculeId}
+                    </h4>
+                    <div className="text-[11px] text-[var(--text-muted)] mt-0.5" dir="ltr">
+                      {inspectedMolecule?.category || 'Molecule'}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClearMolecule}
+                    className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors shrink-0"
+                    title="بستن کارت مولکول"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {!inspectedMolecule ? (
+                  <div className="p-4 text-xs text-[var(--text-secondary)] leading-6">
+                    شناسه <span dir="ltr" className="font-semibold">{inspectedMoleculeId}</span> در دیتابیس ثبت نشده است.
+                  </div>
+                ) : (
+                  <div className="p-4 space-y-3 text-xs">
+                    <div className="space-y-1.5">
+                      <div>
+                        <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                          مبدا:{' '}
+                        </span>
+                        <span className="text-[var(--text-primary)] leading-5" dir="ltr">
+                          {(inspectedMolecule.source_cells || []).join(' · ') || '—'}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                          هدف:{' '}
+                        </span>
+                        <span className="text-[var(--text-primary)] leading-5" dir="ltr">
+                          {(inspectedMolecule.target_cells || []).join(' · ') || '—'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-[var(--border-subtle)]">
+                      <div className="text-[11px] font-semibold text-[var(--text-muted)] mb-1">
+                        عملکرد کلیدی
+                      </div>
+                      <p
+                        className="text-[var(--text-primary)] leading-6"
+                        dangerouslySetInnerHTML={{
+                          __html: formatBidiPlainText(inspectedMolecule.key_function || '—'),
+                        }}
+                      />
+                    </div>
+
+                    {inspectedMolecule.clinical_note && (
+                      <div
+                        style={{
+                          borderRight: '2.5px solid var(--pearl-bar)',
+                          backgroundColor: 'var(--pearl-bg)',
+                        }}
+                        className="py-2.5 px-3 rounded-l-lg space-y-1"
+                      >
+                        <div
+                          style={{ color: 'var(--pearl-bar)' }}
+                          className="flex items-center gap-1 text-[11px] font-semibold"
+                        >
+                          <Stethoscope className="w-3 h-3" />
+                          <span>نکته بالینی</span>
+                        </div>
+                        <p
+                          className="text-[var(--text-primary)] leading-6"
+                          dangerouslySetInnerHTML={{
+                            __html: formatBidiPlainText(inspectedMolecule.clinical_note),
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    {Array.isArray(inspectedMolecule.chapters) &&
+                      inspectedMolecule.chapters.length > 0 && (
+                        <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center flex-wrap gap-1.5">
+                          <span className="text-[11px] text-[var(--text-muted)]">فصل‌ها:</span>
+                          {inspectedMolecule.chapters.map((ch) => (
+                            <button
+                              key={ch}
+                              type="button"
+                              onClick={() => onSelectChapter(Number(ch))}
+                              className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] text-[11px] font-medium"
+                            >
+                              فصل {toFa(ch)}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Mini TOC */}
+            {headings.length > 0 && (
+              <div className="border-r border-[var(--border-subtle)] pr-4">
+                <div className="flex items-center justify-between gap-1.5 text-[11px] font-semibold text-[var(--text-muted)] mb-3">
+                  <span className="flex items-center gap-1.5">
+                    <List className="w-3.5 h-3.5" />
+                    <span>فهرست این صفحه</span>
+                  </span>
+                  {!inspectedMoleculeId && (
+                    <span className="text-[10px] font-normal opacity-80">کلیک روی SVG</span>
+                  )}
+                </div>
+                <nav
+                  className={`${
+                    inspectedMoleculeId ? 'max-h-[34vh]' : 'max-h-[72vh]'
+                  } overflow-y-auto space-y-1`}
+                >
+                  {headings.map((h) => {
+                    const isActive = activeHeadingId === h.id;
+                    return (
+                      <button
+                        key={h.id}
+                        type="button"
+                        onClick={() => scrollToHeading(h.id)}
+                        className={`block w-full text-right text-xs leading-5 py-1 transition-colors line-clamp-2 ${
+                          h.level === 3 ? 'pr-3 text-[11px]' : ''
+                        } ${
+                          isActive
+                            ? 'text-[var(--text-primary)] font-semibold'
+                            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        }`}
+                        title={h.title}
+                      >
+                        {h.title}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            )}
           </aside>
         )}
       </div>

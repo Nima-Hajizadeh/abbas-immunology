@@ -267,12 +267,12 @@
 
 .abbas-prose img {
   display: block;
-  margin: 1.75rem auto 0.6rem auto;
-  border-radius: 0.65rem;
+  margin: 0 auto;
+  border-radius: 0.6rem;
   border: 1px solid var(--border-subtle);
   max-width: 100%;
   height: auto;
-  max-height: 520px;
+  max-height: 540px;
   object-fit: contain;
   background: #FFFFFF;
   padding: 0.5rem;
@@ -282,6 +282,68 @@
 
 .abbas-prose img:hover {
   opacity: 0.95;
+}
+
+/* Wide-Screen Side-by-Side Book Figure Card (stacks cleanly on narrow screens) */
+.abbas-prose .book-figure-card {
+  margin: 1.75rem 0;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.abbas-prose .book-figure-media {
+  background: #FFFFFF;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abbas-prose .book-figure-media img {
+  border: none;
+  padding: 0;
+  border-radius: 0.35rem;
+  max-height: 520px;
+}
+
+.abbas-prose .book-figure-caption {
+  padding: 1rem 1.2rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: right;
+}
+
+.abbas-prose .book-figure-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.abbas-prose .book-figure-caption-text {
+  font-size: 0.84rem;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1180px) {
+  .abbas-prose .book-figure-card {
+    grid-template-columns: minmax(0, 1.85fr) minmax(240px, 1fr);
+    align-items: stretch;
+  }
+
+  .abbas-prose .book-figure-caption {
+    border-top: none;
+    border-right: 1px solid var(--border-subtle);
+    padding: 1.25rem 1.35rem;
+  }
 }
 
 .abbas-prose mark.search-hit {
@@ -304,7 +366,15 @@
 }
 
 /* Interactive SVG Nodes */
+.interactive-svg-stage {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
 .interactive-svg-stage svg {
+  direction: ltr;
+  width: 100%;
   max-width: 100%;
   height: auto;
   display: block;

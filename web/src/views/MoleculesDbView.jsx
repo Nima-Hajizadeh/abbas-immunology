@@ -45,15 +45,15 @@ export default function MoleculesDbView({ molecules, onSelectMolecule }) {
   }, [molecules, query, category, chapterFilter]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-12 animate-fade-in">
-      {/* Quiet Header */}
+    <div className="w-full space-y-6 pb-12 animate-fade-in">
+      {/* Full-Width Quiet Header */}
       <header className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
         <div>
           <h2 className="text-xl font-bold text-[var(--text-primary)]">
-            دیتابیس مولکول‌ها، سایتوکاین‌ها و مارکرهای CD
+            دیتابیس مولکول‌ها، سایتوکاین‌ها، کموکاین‌ها و مارکرهای CD
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            نمایش {toFa(filtered.length)} از {toFa(molecules.length)} رکورد تطبیق‌داده‌شده با پیوست‌های ابولعباس
+            نمایش {toFa(filtered.length)} از {toFa(molecules.length)} رکورد تطبیق‌داده‌شده با پیوست‌های ابولعباس (برای جزئیات کامل روی هر ردیف کلیک کنید)
           </p>
         </div>
 
@@ -72,16 +72,16 @@ export default function MoleculesDbView({ molecules, onSelectMolecule }) {
         )}
       </header>
 
-      {/* Minimal Search & Category Tabs */}
+      {/* Search & Category Tabs */}
       <div className="space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_220px] gap-3">
           <div className="relative">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute right-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="جستجو بر اساس نام مولکول، سلول مبدا/هدف یا بیماری (مثلاً IL-7، CD25، Macrophage)..."
+              placeholder="جستجو بر اساس نام مولکول، سلول مبدا/هدف، مسیر یا بیماری (مثلاً LFA-1، S1PR1، LAD-1، CCR9)..."
               className="w-full pr-10 pl-3 py-2.5 text-sm rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--border-strong)]"
             />
           </div>
@@ -118,7 +118,7 @@ export default function MoleculesDbView({ molecules, onSelectMolecule }) {
         </div>
       </div>
 
-      {/* Airy Booktabs Table (No Clipped Text, No Noisy Pills) */}
+      {/* Full-Width Airy Booktabs Table */}
       {filtered.length === 0 ? (
         <div className="py-16 text-center text-sm text-[var(--text-muted)]">
           هیچ مولکولی با این فیلتر یافت نشد.
@@ -126,12 +126,13 @@ export default function MoleculesDbView({ molecules, onSelectMolecule }) {
       ) : (
         <div className="overflow-x-auto bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)]">
           <table className="w-full text-sm text-right border-collapse">
-            <thead className="text-xs text-[var(--text-muted)] border-b border-[var(--border-subtle)]">
+            <thead className="text-xs text-[var(--text-muted)] border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/40">
               <tr>
                 <th className="px-5 py-3.5 font-semibold">مولکول</th>
                 <th className="px-4 py-3.5 font-semibold">دسته</th>
                 <th className="px-4 py-3.5 font-semibold">سلول مبدا / هدف</th>
                 <th className="px-5 py-3.5 font-semibold">عملکرد کلیدی</th>
+                <th className="hidden xl:table-cell px-5 py-3.5 font-semibold">نکته بالینی</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -149,10 +150,16 @@ export default function MoleculesDbView({ molecules, onSelectMolecule }) {
                       فصل {(m.chapters || []).map((c) => toFa(c)).join('، ')}
                     </div>
                   </td>
-                  <td className="px-4 py-4 text-xs text-[var(--text-secondary)] whitespace-nowrap" dir="ltr">
+                  <td
+                    className="px-4 py-4 text-xs text-[var(--text-secondary)] whitespace-nowrap"
+                    dir="ltr"
+                  >
                     {m.category}
                   </td>
-                  <td className="px-4 py-4 text-xs text-[var(--text-secondary)] min-w-[200px] leading-6" dir="ltr">
+                  <td
+                    className="px-4 py-4 text-xs text-[var(--text-secondary)] min-w-[210px] leading-6"
+                    dir="ltr"
+                  >
                     <div>
                       <span className="text-[var(--text-muted)]">From: </span>
                       {(m.source_cells || []).slice(0, 2).join(', ') || '—'}
@@ -162,10 +169,17 @@ export default function MoleculesDbView({ molecules, onSelectMolecule }) {
                       {(m.target_cells || []).slice(0, 2).join(', ') || '—'}
                     </div>
                   </td>
-                  <td className="px-5 py-4 text-xs sm:text-[13px] text-[var(--text-primary)] leading-7 max-w-md">
+                  <td className="px-5 py-4 text-xs sm:text-[13px] text-[var(--text-primary)] leading-7 min-w-[260px]">
                     <div
                       dangerouslySetInnerHTML={{
                         __html: formatBidiPlainText(m.key_function || '—'),
+                      }}
+                    />
+                  </td>
+                  <td className="hidden xl:table-cell px-5 py-4 text-xs text-[var(--text-secondary)] leading-6 min-w-[240px]">
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: formatBidiPlainText(m.clinical_note || '—'),
                       }}
                     />
                   </td>

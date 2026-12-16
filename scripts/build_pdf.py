@@ -282,33 +282,82 @@ def preprocess_custom_blocks(md_text: str, md_renderer: MarkdownIt) -> tuple[str
     return processed, case_answers
 
 
-LTR_IMMUNO_TERM_RE = re.compile(
-    r"(?<![A-Za-z0-9_αβγδεκμλζ])("
-    # 1) Scientific notation: 5 × 10^11 or 10^11/day
-    r"(?:\d+(?:\.\d+)?\s*[×x]\s*)?10\^\d+(?:/[A-Za-z]+)?"
-    # 2) Balanced internal paren formulas like V(D)J or F(ab')2
-    r"|[A-Za-zαβγδεκμλζ]+\([A-Za-z0-9']+\)[A-Za-z0-9αβγδεκμλζ+\-\u2212]*"
-    # 3) Compound terms connected by -, −, –, +, /, : (never swallowing outer parens)
-    r"|[A-Za-z][A-Za-z0-9αβγδεκμλζ]*(?:[\-\u2212\u2013+/:][A-Za-z0-9αβγδεκμλζ]+)+(?:[+\-\u2212]/[+\-\u2212]|[+\u2212]+|-(?![A-Za-z0-9_\u0600-\u06FF]))*"
-    # 4) Alphanumeric markers/cytokines with digits: CD4+, CD11b+, CCR7−/−, LTα1β2, cDC1
-    r"|[A-Za-zαβγδεκμλζ]{1,8}\d+[A-Za-z0-9αβγδεκμλζ]*(?:[+\-\u2212]/[+\-\u2212]|[+\u2212]+|-(?![A-Za-z0-9_\u0600-\u06FF]))*"
-    # 5) Single English/Greek token with trailing sign: FcεRI+, Podoplanin+, Lin−
-    r"|[A-Za-z][A-Za-z0-9αβγδεκμλζ]*(?:[+\-\u2212]/[+\-\u2212]|[+\u2212]+|-(?![A-Za-z0-9_\u0600-\u06FF]))"
-    r")(?![A-Za-z0-9_αβγδεκμλζ])"
+_GREEK_CHARS = r"αβγδεζηθικλμνξοπρστυφχψωΔΦΩ"
+_LATIN_LET = rf"A-Za-z{_GREEK_CHARS}"
+_LATIN_ALNUM = rf"A-Za-z0-9{_GREEK_CHARS}"
+
+# Trailing immunological signs (only when NOT immediately followed by another alphanumeric/Greek char)
+_LTR_TRAIL_SIGN = (
+    rf"(?:[+\-\u2212]/[+\-\u2212]"
+    rf"|[+\u2212↑↓%]+(?![{_LATIN_ALNUM}])"
+    rf"|-(?![A-Za-z0-9_\u0600-\u06FF]))"
 )
+
+# Balanced inline parenthetical alias/formula (no Persian, commas, semicolons, or newlines)
+# Examples: V(D)J, F(ab')2, CXCL8(IL-8), P-selectin (CD62P), 5-hydroxyindoleacetic acid (5-HIAA)
+_LTR_PAREN_CONTENT = (
+    rf"[{_LATIN_ALNUM}'](?:[{_LATIN_ALNUM}'+\-\u2212\u2013/.: ~≈×→↔↑↓&%]*[{_LATIN_ALNUM}'+\u2212↑↓%])?"
+)
+_LTR_ATTACHED_PAREN = rf"\({_LTR_PAREN_CONTENT}\)(?:[{_LATIN_ALNUM}]+{_LTR_TRAIL_SIGN}*|{_LTR_TRAIL_SIGN}+)?"
+
+# Single compact Latin/numeric/immunology token (unambiguous, linear-time)
+_LTR_BASE_TOK = (
+    rf"(?:(?:Fig|pp?|No|Vol|Ch)\.(?=[ \t]+[0-9])"
+    rf"|10\^[0-9]+"
+    rf"|[{_LATIN_ALNUM}]+(?:(?:\.[0-9]+|,[0-9]{{3}}|[\-\u2212+:^'][{_LATIN_ALNUM}]+))*)"
+    rf"(?:{_LTR_ATTACHED_PAREN})*{_LTR_TRAIL_SIGN}*"
+)
+
+# Inter-token connectors inside ONE contiguous English/Latin phrase
+# Never crosses newlines, Persian chars/punctuation, RTL arrow (←), bullet (•), em-dash (—), pipe (|), or colon-space (: )
+_LTR_PHRASE_CONN = (
+    r"(?:"
+    r"[ \t]*(?:→|↔|[&·~≈≠×=]|/(?![ \t]*[\u0600-\u06FF])|\u2013)[ \t]*"
+    r"|[ \t]+\+[ \t]*"
+    r"|,[ \t]+"
+    r"|[ \t]+"
+    r")"
+)
+
+LTR_IMMUNO_TERM_RE = re.compile(
+    rf"(?<![A-Za-z0-9_{_GREEK_CHARS}])"
+    rf"({_LTR_BASE_TOK}(?:{_LTR_PHRASE_CONN}{_LTR_BASE_TOK}|[ \t]+{_LTR_ATTACHED_PAREN})*)"
+    rf"(?![A-Za-z0-9_{_GREEK_CHARS}])"
+)
+
+_SPECIAL_IMMUNO_SYMBOL_RE = re.compile(rf"[\-\u2212\u2013+/:^×→↔↑↓=~≈≠%({_GREEK_CHARS}]")
+_ASCII_DIGIT_RE = re.compile(r"[0-9]")
+_LATIN_LETTER_RE = re.compile(rf"[{_LATIN_LET}]")
+SCI_EXP_RE = re.compile(r"10\^([0-9]+)")
 
 INLINE_BACKTICK_RE = re.compile(r"`([^`]+)`")
 
 
+def _is_special_immuno_phrase(phrase: str) -> bool:
+    """Return True if a contiguous Latin phrase contains a special immunology/scientific marker."""
+    if _SPECIAL_IMMUNO_SYMBOL_RE.search(phrase):
+        return True
+    if _ASCII_DIGIT_RE.search(phrase) and _LATIN_LETTER_RE.search(phrase):
+        return True
+    return False
+
+
+def _format_sci_exponents(escaped_text: str) -> str:
+    """Convert scientific powers like 10^9 (including inside 25×10^9 or 25 × 10^9) into 10<sup>9</sup>."""
+    return SCI_EXP_RE.sub(r"10<sup>\1</sup>", escaped_text)
+
+
 def _wrap_ltr_tokens_unescaped(raw_text: str) -> str:
-    """Safely isolate LTR immunology tokens on UNESCAPED text (prevents double-escaping &#x27;)."""
+    """Safely isolate contiguous LTR immunology phrases on UNESCAPED text (prevents double-escaping &#x27;)."""
     parts: list[str] = []
     last = 0
     for m in LTR_IMMUNO_TERM_RE.finditer(raw_text):
+        phrase = m.group(1)
+        if not _is_special_immuno_phrase(phrase):
+            continue
         if m.start() > last:
             parts.append(html.escape(raw_text[last : m.start()], quote=False))
-        tok = html.escape(m.group(1), quote=False)
-        tok = re.sub(r"10\^(\d+)", r"10<sup>\1</sup>", tok)
+        tok = _format_sci_exponents(html.escape(phrase, quote=False))
         parts.append(f'<span class="ltr-term" dir="ltr">{tok}</span>')
         last = m.end()
     if last < len(raw_text):
@@ -317,15 +366,14 @@ def _wrap_ltr_tokens_unescaped(raw_text: str) -> str:
 
 
 def isolate_ltr_in_plain_text(text: str, preserve_newlines: bool = False) -> str:
-    """Escape plain text, convert inline `...` code spans to LTR spans, and isolate technical tokens."""
+    """Escape plain text, convert inline `...` code spans to LTR spans, and isolate technical phrases."""
     parts: list[str] = []
     last = 0
     for m in INLINE_BACKTICK_RE.finditer(text):
         before = text[last : m.start()]
         if before:
             parts.append(_wrap_ltr_tokens_unescaped(before))
-        inner = html.escape(m.group(1), quote=False)
-        inner = re.sub(r"10\^(\d+)", r"10<sup>\1</sup>", inner)
+        inner = _format_sci_exponents(html.escape(m.group(1), quote=False))
         parts.append(f'<span class="ltr-term" dir="ltr">{inner}</span>')
         last = m.end()
     tail = text[last:]
@@ -338,23 +386,36 @@ def isolate_ltr_in_plain_text(text: str, preserve_newlines: bool = False) -> str
 
 
 def auto_isolate_ltr_in_soup(soup: BeautifulSoup) -> None:
-    """Safely isolate bare English terms with numbers/symbols inside HTML text nodes (skipping code/svg/ltr)."""
+    """
+    Safely isolate contiguous English immunology phrases inside HTML text nodes
+    (skipping script/style/pre/svg), and still convert scientific exponents (e.g., 25×10^9)
+    to 10<sup>9</sup> even when already inside an explicit dir="ltr" or <code> element.
+    """
     from bs4 import NavigableString
 
-    skip_tags = {"script", "style", "code", "pre", "svg"}
+    hard_skip_tags = {"script", "style", "pre", "svg"}
     for text_node in list(soup.find_all(string=True)):
-        if not isinstance(text_node, NavigableString) or not str(text_node).strip():
+        if type(text_node) is not NavigableString or not str(text_node).strip():
             continue
-        # Skip if already inside code/pre/svg or explicit dir="ltr"
-        ancestor_skip = False
+        hard_skip = False
+        already_ltr = False
         for parent in text_node.parents:
-            if parent.name in skip_tags or parent.get("dir") == "ltr":
-                ancestor_skip = True
+            if parent.name in hard_skip_tags:
+                hard_skip = True
                 break
-        if ancestor_skip:
+            if parent.name == "code" or parent.get("dir") == "ltr":
+                already_ltr = True
+        if hard_skip:
             continue
         raw = str(text_node)
-        if not LTR_IMMUNO_TERM_RE.search(raw):
+        if already_ltr:
+            if not SCI_EXP_RE.search(raw):
+                continue
+            replaced = _format_sci_exponents(html.escape(raw, quote=False))
+            frag = BeautifulSoup(replaced, "html.parser")
+            text_node.replace_with(frag)
+            continue
+        if not any(_is_special_immuno_phrase(m.group(1)) for m in LTR_IMMUNO_TERM_RE.finditer(raw)):
             continue
         replaced = _wrap_ltr_tokens_unescaped(raw)
         frag = BeautifulSoup(replaced, "html.parser")
@@ -429,7 +490,7 @@ def render_note_html(md_path: Path, chapter_num: int, layer: str, toc_entry: dic
                 f'  <div class="case-answer-body">{c["answer_html"]}</div>'
                 f"</div>"
             )
-        case_answers_html = (
+        case_answers_html = postprocess_html(
             '<section class="case-answers-section">\n'
             '  <h1>پاسخنامه تشریحی کیس‌های بالینی و پرسش‌های تحلیلی فصل</h1>\n'
             + "\n".join(items)
@@ -437,6 +498,7 @@ def render_note_html(md_path: Path, chapter_num: int, layer: str, toc_entry: dic
         )
 
     title_en = str(meta.get("title_en") or (toc_entry.get("title_en") if toc_entry else f"Chapter {chapter_num}"))
+    title_en = re.sub(rf"^Chapter\s+{chapter_num}\s*:\s*", "", title_en, flags=re.IGNORECASE)
     title_fa = str(meta.get("title_fa") or title_en)
     abbas_pages = str(meta.get("abbas_pages") or (
         f"{toc_entry.get('book_start_page', '?')}-{toc_entry.get('book_end_page', '?')}" if toc_entry else "N/A"
@@ -472,6 +534,7 @@ def render_qbank_html(qbank_path: Path, chapter_num: int, toc_entry: dict[str, A
         raise ValueError(f"Expected JSON list in {qbank_path}")
 
     title_en = str(chapter_meta.get("title_en") or (toc_entry.get("title_en") if toc_entry else f"Chapter {chapter_num}"))
+    title_en = re.sub(rf"^Chapter\s+{chapter_num}\s*:\s*", "", title_en, flags=re.IGNORECASE)
     title_fa = str(chapter_meta.get("title_fa") or title_en)
     abbas_pages = str(chapter_meta.get("abbas_pages") or (
         f"{toc_entry.get('book_start_page', '?')}-{toc_entry.get('book_end_page', '?')}" if toc_entry else "N/A"

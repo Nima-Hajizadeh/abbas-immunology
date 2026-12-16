@@ -5,10 +5,53 @@ marked.setOptions({
   breaks: false,
 });
 
-// Matches scientific notation (5 × 10^11) and technical English/Greek immunology tokens
-// without ever swallowing unbalanced outer parentheses or splitting HTML entities.
-const LTR_IMMUNO_TERM_RE =
-  /(?<![A-Za-z0-9_αβγδεκμλζ&#])((?:\d+(?:\.\d+)?\s*[×x]\s*)?10\^\d+(?:\/[A-Za-z]+)?|[A-Za-zαβγδεκμλζ]+\([A-Za-z0-9']+\)[A-Za-z0-9αβγδεκμλζ+\-\u2212]*|[A-Za-z][A-Za-z0-9αβγδεκμλζ]*(?:[-\u2212\u2013+/:][A-Za-z0-9αβγδεκμλζ]+)+(?:[+\-\u2212]\/[+\-\u2212]|[+\u2212]+|-(?![A-Za-z0-9_\u0600-\u06FF]))*|[A-Za-zαβγδεκμλζ]{1,8}\d+[A-Za-z0-9αβγδεκμλζ]*(?:[+\-\u2212]\/[+\-\u2212]|[+\u2212]+|-(?![A-Za-z0-9_\u0600-\u06FF]))*|[A-Za-z][A-Za-z0-9αβγδεκμλζ]*(?:[+\-\u2212]\/[+\-\u2212]|[+\u2212]+|-(?![A-Za-z0-9_\u0600-\u06FF])))(?![A-Za-z0-9_αβγδεκμλζ;])/g;
+// Matches contiguous Latin/English/Greek immunology phrases (e.g., "C-Type Lectin",
+// "Inside-Out Signaling", "Selectin-Mediated Rolling", "L-selectin + CCR7 + LFA-1",
+// "25 × 10^9", "25×10^9", "E-selectin ligand-1 (ESL-1)") in ONE LTR span so adjacent
+// plain English words never visually reverse in RTL, while skipping HTML entities,
+// Persian text, and unmatched outer parentheses.
+const GREEK_CHARS = 'αβγδεκμµλζ';
+const LATIN_GREEK = `A-Za-z${GREEK_CHARS}`;
+const ALNUM_GREEK = `A-Za-z0-9${GREEK_CHARS}`;
+
+const SCI_ATOM = `(?:\\d+(?:\\.\\d+)?[ \\t]*[×x][ \\t]*)?10\\^\\d+(?:\\/[${LATIN_GREEK}]+)?`;
+const TIGHT_PAREN = `\\([${ALNUM_GREEK}'+\\-\\u2013\\u2212\\/:., ]+\\)`;
+const BIO_SUFFIX = `(?:[+\\-\\u2212]\\/[+\\-\\u2212]|[+\\u2212↑↓%]+|-(?![A-Za-z0-9_\\u0600-\\u06FF]))`;
+const WORD_ATOM =
+  `[${ALNUM_GREEK}]+` +
+  `(?:` +
+    `(?:'|&#39;)[${ALNUM_GREEK}]+` +
+    `|\\.(?=\\d)[0-9]+` +
+    `|(?:-\\/|[-\\u2013\\u2212\\/:^×→↔])[${ALNUM_GREEK}]+` +
+    `|${TIGHT_PAREN}[${ALNUM_GREEK}]*` +
+  `)*` +
+  `${BIO_SUFFIX}*`;
+const ABBR_ATOM = `(?:Fig|pp?|vs)\\.`;
+const PHRASE_ATOM = `(?:${SCI_ATOM}|${ABBR_ATOM}|${WORD_ATOM})`;
+
+const PAREN_INNER = `[${ALNUM_GREEK}](?:[${ALNUM_GREEK} \\t\\-\\u2013\\u2212+\\/:^×·→↔↑↓.,~'≈≤≥%]|&#39;|&amp;)*?(?<=[${ALNUM_GREEK}+\\u2212↑↓%])`;
+const PAREN_ATOM = `\\((?:${PAREN_INNER}|[${ALNUM_GREEK}])\\)(?:${BIO_SUFFIX}|\\/${WORD_ATOM})*`;
+
+const PHRASE_CONNECTOR =
+  `(?:` +
+    `[ \\t]*(?:\\+|\\/|→|↔|·|~|≈|≤|≥|×|=|&amp;|&lt;|&gt;)[ \\t]*` +
+    `|[ \\t]+(?::|[-\\u2013\\u2212])[ \\t]+` +
+    `|,[ \\t]+` +
+    `|[ \\t]+` +
+  `)`;
+
+const HTML_ENTITY_RE_PART = `&(?:#\\d+|#x[0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]+);`;
+
+const LTR_IMMUNO_TERM_RE = new RegExp(
+  `(${HTML_ENTITY_RE_PART})|(?<![${ALNUM_GREEK}_&#])(${PHRASE_ATOM}(?:${PHRASE_CONNECTOR}(?:${PHRASE_ATOM}|${PAREN_ATOM}))*)(?![${ALNUM_GREEK}_])`,
+  'g'
+);
+
+const HAS_LETTER_OR_SCI_RE = new RegExp(`[${LATIN_GREEK}]|10\\^\\d+|\\d+:\\d+`);
+const HAS_IMMUNO_MARKER_RE = new RegExp(`[-\\u2013\\u2212+\\d\\/:^${GREEK_CHARS}→↔↑↓·~≈≤≥×=(]`);
+const VOID_HTML_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr',
+]);
 
 const INLINE_BACKTICK_RE = /`([^`]+)`/g;
 
@@ -26,29 +69,73 @@ export function resolveAssetUrl(src) {
   return syncedUrl(cleaned);
 }
 
+function hasBalancedParens(text) {
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')') {
+      depth -= 1;
+      if (depth < 0) return false;
+    }
+  }
+  return depth === 0;
+}
+
+function formatScientificSuperscripts(text) {
+  return text.replace(/(?<![0-9])10\^(\d+)/g, '10<sup>$1</sup>');
+}
+
 function wrapLtrTokens(textSegment) {
-  return textSegment.replace(LTR_IMMUNO_TERM_RE, (match) => {
-    const formatted = match.replace(/10\^(\d+)/g, '10<sup>$1</sup>');
-    return `<span class="ltr-term" dir="ltr">${formatted}</span>`;
+  return textSegment.replace(LTR_IMMUNO_TERM_RE, (full, entity, phrase) => {
+    if (entity) return entity;
+    if (!phrase) return full;
+    if (!HAS_LETTER_OR_SCI_RE.test(phrase)) return phrase;
+    if (!HAS_IMMUNO_MARKER_RE.test(phrase)) return phrase;
+    if (!hasBalancedParens(phrase)) return phrase;
+    return `<span class="ltr-term" dir="ltr">${formatScientificSuperscripts(phrase)}</span>`;
   });
 }
 
 export function isolateLtrTermsInHtml(html) {
   if (!html) return '';
   const tokens = html.split(/(<[^>]+>)/g);
-  let skipDepth = 0;
+  const stack = [];
 
   return tokens
     .map((part) => {
       if (part.startsWith('<')) {
-        if (/^<(code|pre|script|style|svg)\b/i.test(part) || /\bdir=["']ltr["']/i.test(part)) {
-          if (!/\/>$/.test(part)) skipDepth += 1;
-        } else if (/^<\/(code|pre|script|style|svg|span)\b/i.test(part) && skipDepth > 0) {
-          skipDepth -= 1;
+        if (/^<!--/.test(part) || /^<!/.test(part)) return part;
+        const closeMatch = part.match(/^<\/([A-Za-z0-9-]+)\b/);
+        if (closeMatch) {
+          const tag = closeMatch[1].toLowerCase();
+          for (let i = stack.length - 1; i >= 0; i -= 1) {
+            if (stack[i].tag === tag) {
+              stack.splice(i, 1);
+              break;
+            }
+          }
+          return part;
+        }
+        const openMatch = part.match(/^<([A-Za-z0-9-]+)\b/);
+        if (openMatch) {
+          const tag = openMatch[1].toLowerCase();
+          const selfClosing = /\/>\s*$/.test(part) || VOID_HTML_TAGS.has(tag);
+          if (!selfClosing) {
+            if (/^(pre|script|style|svg)$/.test(tag)) {
+              stack.push({ tag, kind: 'raw' });
+            } else if (tag === 'code' || /\bdir=["']ltr["']/i.test(part)) {
+              stack.push({ tag, kind: 'ltr' });
+            } else if (stack.length > 0) {
+              stack.push({ tag, kind: 'nested' });
+            }
+          }
         }
         return part;
       }
-      if (skipDepth > 0) return part;
+      if (stack.some((entry) => entry.kind === 'raw')) return part;
+      if (stack.some((entry) => entry.kind === 'ltr')) {
+        return formatScientificSuperscripts(part);
+      }
       return wrapLtrTokens(part);
     })
     .join('');
@@ -72,7 +159,7 @@ export function formatBidiPlainText(text, preserveNewlines = false) {
     if (m.index > last) {
       out += wrapLtrTokens(esc(raw.slice(last, m.index)));
     }
-    const inner = esc(m[1]).replace(/10\^(\d+)/g, '10<sup>$1</sup>');
+    const inner = formatScientificSuperscripts(esc(m[1]));
     out += `<span class="ltr-term" dir="ltr">${inner}</span>`;
     last = m.index + m[0].length;
   }
@@ -143,7 +230,8 @@ export function renderMarkdownHtml(mdText, searchQuery = '', headingCounterRef =
     });
   }
 
-  // Rewrite relative <img src="assets/..."> paths & render caption under standalone figures
+  // Rewrite relative <img src="assets/..."> paths & wrap standalone book figures
+  // in a responsive wide-screen side-by-side card (image + analytical Persian caption)
   html = html.replace(
     /<p>\s*<img\b([^>]*)\bsrc=["']([^"']+)["']([^>]*)>\s*<\/p>/gi,
     (_, pre, src, post) => {
@@ -151,10 +239,10 @@ export function renderMarkdownHtml(mdText, searchQuery = '', headingCounterRef =
       const altMatch = attrs.match(/\balt=["']([^"']*)["']/i);
       const caption = altMatch ? altMatch[1].trim() : '';
       return (
-        `<figure class="my-7">` +
-        `<img${attrs} />` +
+        `<figure class="book-figure-card">` +
+        `<div class="book-figure-media"><img${attrs} /></div>` +
         (caption
-          ? `<figcaption class="mt-2.5 text-center text-xs sm:text-[13px] leading-6 text-[var(--text-secondary)] px-2">${caption}</figcaption>`
+          ? `<figcaption class="book-figure-caption"><span class="book-figure-badge">شکل مرجع ابولعباس · کلیک برای بزرگ‌نمایی</span><span class="book-figure-caption-text">${caption}</span></figcaption>`
           : '') +
         `</figure>`
       );

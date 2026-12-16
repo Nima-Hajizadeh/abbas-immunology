@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" viewBox="0 0 1120 640" width="1120" height="640" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <style>
+    text { direction: ltr; }
+    .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 11.5px; fill: #64748B; }
+    .card-h { font-size: 13px; font-weight: 700; fill: #0F172A; }
+    .card-t { font-size: 10.5px; fill: #334155; }
+    .pill-txt { font-size: 10.5px; font-weight: 600; fill: #FFFFFF; }
+    .pill-txt-sm { font-size: 9.5px; font-weight: 600; fill: #FFFFFF; }
+    .pill-dark { font-size: 10px; font-weight: 600; fill: #0F172A; }
+    .node { cursor: pointer; }
+  </style>
+
+  <rect x="0" y="0" width="1120" height="640" rx="14" fill="#FFFFFF"/>
+
+  <!-- Calm Editorial Header -->
+  <text x="32" y="34" class="title">Lymphocyte Recirculation, S1P-Guided Egress &amp; Tissue-Specific Homing</text>
+  <text x="32" y="53" class="subtitle">Naive Entry via HEV → CD69/S1PR1 Retention Gate → Egress via Efferent Lymph → Skin, Gut, Bone Marrow &amp; Mucosa (Abbas 11e, Ch. 3 — Click any node)</text>
+  <line x1="32" y1="66" x2="1088" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- LEFT PANEL: 1. HEV Entry (Blood -> Lymph Node) -->
+  <rect x="32" y="84" width="320" height="312" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="50" y="110" class="card-h" fill="#1E3A8A">1. Naive Lymphocyte Entry via HEV</text>
+  <text x="50" y="127" class="card-t">Flux: ~25 × 10⁹ cells/day (~1 LN/day per T cell)</text>
+  <text x="50" y="143" class="card-t">HEVs present in LNs &amp; Peyer patches (NOT spleen)</text>
+
+  <!-- Naive T Entry Box -->
+  <rect x="48" y="156" width="288" height="106" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="62" y="176" font-size="11.5" font-weight="700" fill="#1D4ED8">Naive T Cells (T-Zone Paracortex)</text>
+  <g class="node" data-node="cd62l">
+    <rect x="62" y="186" width="84" height="22" rx="11" fill="#2563EB"/>
+    <text x="104" y="201" text-anchor="middle" class="pill-txt">L-Selectin</text>
+  </g>
+  <text x="155" y="201" font-size="11" fill="#64748B">→</text>
+  <g class="node" data-node="pnad">
+    <rect x="170" y="186" width="152" height="22" rx="11" fill="#1E40AF"/>
+    <text x="246" y="201" text-anchor="middle" class="pill-txt">PNAd (GlyCAM-1/CD34)</text>
+  </g>
+  <g class="node" data-node="ccr7">
+    <rect x="62" y="214" width="60" height="22" rx="11" fill="#7C3AED"/>
+    <text x="92" y="229" text-anchor="middle" class="pill-txt">CCR7</text>
+  </g>
+  <text x="130" y="229" font-size="11" fill="#64748B">→</text>
+  <g class="node" data-node="ccl19">
+    <rect x="144" y="214" width="88" height="22" rx="11" fill="#5B21B6"/>
+    <text x="188" y="229" text-anchor="middle" class="pill-txt">CCL19 / 21</text>
+  </g>
+  <g class="node" data-node="lfa-1">
+    <rect x="240" y="214" width="82" height="22" rx="11" fill="#0284C7"/>
+    <text x="281" y="229" text-anchor="middle" class="pill-txt">LFA-1→ICAM</text>
+  </g>
+  <text x="62" y="253" font-size="9.8" fill="#475569">Motility on FRC tracks: ≤12 µm/min; DC ~85 T/min</text>
+
+  <!-- Naive B Entry Box -->
+  <rect x="48" y="274" width="288" height="98" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="62" y="294" font-size="11.5" font-weight="700" fill="#6D28D9">Naive Follicular B Cells (Follicles)</text>
+  <text x="62" y="311" font-size="10" fill="#475569">HEV entry: CCR7 + CXCR4 (CXCL12) + CXCR5</text>
+  <g class="node" data-node="cxcr5">
+    <rect x="62" y="321" width="64" height="22" rx="11" fill="#7C3AED"/>
+    <text x="94" y="336" text-anchor="middle" class="pill-txt">CXCR5</text>
+  </g>
+  <text x="134" y="336" font-size="11" fill="#64748B">→</text>
+  <g class="node" data-node="cxcl13">
+    <rect x="148" y="321" width="90" height="22" rx="11" fill="#4C1D95"/>
+    <text x="193" y="336" text-anchor="middle" class="pill-txt">CXCL13 (FDC)</text>
+  </g>
+  <g class="node" data-node="cxcr4">
+    <rect x="246" y="321" width="76" height="22" rx="11" fill="#4338CA"/>
+    <text x="284" y="336" text-anchor="middle" class="pill-txt">CXCR4</text>
+  </g>
+  <text x="62" y="362" font-size="9.8" fill="#475569">Peyer patches: L-selectin &amp; α4β7 → MAdCAM-1</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="352" y1="240" x2="386" y2="240" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- CENTER PANEL: 2. Lymph Node S1P / S1PR1 / CD69 Retention & Egress Gate -->
+  <rect x="394" y="84" width="332" height="312" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
+  <text x="412" y="110" class="card-h" fill="#065F46">2. Retention vs S1P-Guided Egress</text>
+  <text x="412" y="127" class="card-t">Low S1P in LN (tissue S1P lyase) vs High S1P in lymph/blood</text>
+
+  <!-- Step 2A: Naive Dwell & Exit -->
+  <rect x="410" y="142" width="300" height="74" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+  <text x="424" y="161" font-size="11" font-weight="700" fill="#047857">No Antigen Encounter (Dwell ~12 h)</text>
+  <text x="424" y="177" font-size="10" fill="#334155">1. Blood S1P internalizes S1PR1 upon HEV arrival.</text>
+  <text x="424" y="193" font-size="10" fill="#334155">2. Minutes–hours later, S1PR1 re-expresses → exits via</text>
+  <text x="424" y="207" font-size="10" fill="#334155">   medullary sinus → efferent lymph → thoracic duct.</text>
+
+  <!-- Step 2B: Activated T Retention via CD69 -->
+  <rect x="410" y="226" width="300" height="90" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="424" y="245" font-size="11" font-weight="700" fill="#B45309">Antigen + Type I IFN Activation (Dwell ~3 d)</text>
+  <g class="node" data-node="cd69">
+    <rect x="424" y="254" width="66" height="22" rx="11" fill="#D97706"/>
+    <text x="457" y="269" text-anchor="middle" class="pill-txt">CD69 ↑</text>
+  </g>
+  <text x="498" y="269" font-size="10.5" fill="#92400E">binds &amp; suppresses</text>
+  <g class="node" data-node="s1pr1">
+    <rect x="604" y="254" width="94" height="22" rx="11" fill="#047857"/>
+    <text x="651" y="269" text-anchor="middle" class="pill-txt">S1PR1 (GPCR)</text>
+  </g>
+  <text x="420" y="294" font-size="9.5" fill="#334155">Clonal expansion completes → CD69↓, L-selectin↓, CCR7↓</text>
+  <text x="420" y="308" font-size="9.5" fill="#334155">→ S1PR1↑ senses S1P gradient → Effector egress.</text>
+
+  <!-- Step 2C: S1P Gradient & Fingolimod -->
+  <g class="node" data-node="s1p">
+    <rect x="410" y="328" width="142" height="44" rx="10" fill="#059669"/>
+    <text x="481" y="347" text-anchor="middle" class="pill-txt">S1P Lipid Gradient</text>
+    <text x="481" y="363" text-anchor="middle" font-size="9.5" fill="#D1FAE5">Also thymus &amp; plasmablasts</text>
+  </g>
+  <g class="node" data-node="s1pr1">
+    <rect x="562" y="328" width="148" height="44" rx="10" fill="#9F1239"/>
+    <text x="636" y="347" text-anchor="middle" class="pill-txt">Fingolimod (FTY720)</text>
+    <text x="636" y="363" text-anchor="middle" font-size="9.5" fill="#FFE4E6">Blocks S1PR1 → MS drug</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="726" y1="240" x2="760" y2="240" stroke="#047857" stroke-width="2.4" marker-end="url(#arr-green)"/>
+
+  <!-- RIGHT PANEL: 3. Effector / Memory / Plasmablast Tissue Homing -->
+  <rect x="768" y="84" width="320" height="312" rx="14" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+  <text x="786" y="108" class="card-h" fill="#9F1239">3. Tissue-Specific Homing Addresses</text>
+  <text x="786" y="124" class="card-t">Entry is antigen-independent; retention is antigen-driven</text>
+
+  <!-- Skin Homing -->
+  <rect x="784" y="136" width="288" height="52" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.1"/>
+  <text x="794" y="153" font-size="11" font-weight="700" fill="#BE123C">Skin-Homing Effector / Memory T</text>
+  <g class="node" data-node="cla-1">
+    <rect x="792" y="160" width="78" height="21" rx="10" fill="#E11D48"/>
+    <text x="831" y="174" text-anchor="middle" class="pill-txt-sm">CLA-1→E-Sel</text>
+  </g>
+  <g class="node" data-node="ccr4">
+    <rect x="875" y="160" width="97" height="21" rx="10" fill="#9F1239"/>
+    <text x="923.5" y="174" text-anchor="middle" class="pill-txt-sm">CCR4→CCL17/22</text>
+  </g>
+  <g class="node" data-node="ccr10">
+    <rect x="977" y="160" width="87" height="21" rx="10" fill="#881337"/>
+    <text x="1020.5" y="174" text-anchor="middle" class="pill-txt-sm">CCR10→CCL27</text>
+  </g>
+
+  <!-- Gut & Mucosa Homing -->
+  <rect x="784" y="195" width="288" height="52" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.1"/>
+  <text x="794" y="212" font-size="11" font-weight="700" fill="#0F766E">Gut T Cells &amp; IgA Plasmablasts</text>
+  <g class="node" data-node="alpha4-beta7">
+    <rect x="792" y="219" width="60" height="21" rx="10" fill="#0D9488"/>
+    <text x="822" y="233" text-anchor="middle" class="pill-txt">α4β7</text>
+  </g>
+  <g class="node" data-node="madcam-1">
+    <rect x="858" y="219" width="90" height="21" rx="10" fill="#0F766E"/>
+    <text x="903" y="233" text-anchor="middle" class="pill-txt">→ MAdCAM-1</text>
+  </g>
+  <g class="node" data-node="ccr9">
+    <rect x="954" y="219" width="110" height="21" rx="10" fill="#115E59"/>
+    <text x="1009" y="233" text-anchor="middle" class="pill-txt">CCR9 → CCL25</text>
+  </g>
+
+  <!-- Bone Marrow & Chronic Inflammation -->
+  <rect x="784" y="254" width="288" height="74" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.1"/>
+  <text x="794" y="271" font-size="11" font-weight="700" fill="#4338CA">IgG Plasmablasts (BM) &amp; Effector T (Inflam.)</text>
+  <g class="node" data-node="cxcl12">
+    <rect x="794" y="278" width="268" height="20" rx="10" fill="#4F46E5"/>
+    <text x="928" y="291.5" text-anchor="middle" class="pill-txt">BM: VLA-4 + CXCR4 → CXCL12</text>
+  </g>
+  <g class="node" data-node="cxcr3">
+    <rect x="794" y="302" width="268" height="20" rx="10" fill="#3730A3"/>
+    <text x="928" y="315.5" text-anchor="middle" class="pill-txt">Inflam.: CXCR3 → CXCL9 / CXCL10</text>
+  </g>
+
+  <!-- TRM Tissue Retention -->
+  <rect x="784" y="335" width="288" height="52" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.1"/>
+  <text x="794" y="352" font-size="11" font-weight="700" fill="#B45309">Tissue-Resident Memory T Cells (TRM)</text>
+  <g class="node" data-node="cd69">
+    <rect x="792" y="359" width="122" height="21" rx="10" fill="#D97706"/>
+    <text x="853" y="373" text-anchor="middle" class="pill-txt-sm">CD69+ (blocks S1PR1)</text>
+  </g>
+  <g class="node" data-node="cd103">
+    <rect x="920" y="359" width="144" height="21" rx="10" fill="#92400E"/>
+    <text x="992" y="373" text-anchor="middle" class="pill-txt-sm">CD103 (αEβ7)→E-Cadherin</text>
+  </g>
+
+  <!-- BOTTOM COMPARISON BAR: Memory T Subsets + Spleen Contrast -->
+  <rect x="32" y="412" width="1056" height="208" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="438" class="card-h">Memory T-Cell Subsets &amp; Lymphoid Organ Contrasts (Quick Decision Map)</text>
+
+  <!-- Card 1: TCM -->
+  <rect x="52" y="452" width="242" height="152" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <rect x="66" y="464" width="144" height="22" rx="11" fill="#2563EB"/>
+  <text x="138" y="479" text-anchor="middle" class="pill-txt">Central Memory (TCM)</text>
+  <text x="66" y="504" class="card-t" font-weight="600">CD45RO+ · CCR7high · CD62Lhigh</text>
+  <text x="66" y="524" class="card-t">• Recirculate Blood ↔ SLOs (HEVs)</text>
+  <text x="66" y="542" class="card-t">• Rapid clonal expansion on re-exposure</text>
+  <text x="66" y="560" class="card-t">• May co-express skin/gut addressins</text>
+  <text x="66" y="582" font-size="9.8" fill="#1D4ED8">Like naive T cells in homing route</text>
+
+  <!-- Card 2: TEM -->
+  <rect x="310" y="452" width="242" height="152" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.2"/>
+  <rect x="324" y="464" width="148" height="22" rx="11" fill="#EA580C"/>
+  <text x="398" y="479" text-anchor="middle" class="pill-txt">Effector Memory (TEM)</text>
+  <text x="324" y="504" class="card-t" font-weight="600">CD45RO+ · CCR7low · CD62Llow</text>
+  <text x="324" y="524" class="card-t">• Bypass SLOs; home to peripheral tissues</text>
+  <text x="324" y="542" class="card-t">• Express inflammatory chemokine Rs</text>
+  <text x="324" y="560" class="card-t">• Immediate effector function at site</text>
+  <text x="324" y="582" font-size="9.8" fill="#C2410C">Recirculate Blood ↔ Skin / Mucosa</text>
+
+  <!-- Card 3: TRM -->
+  <rect x="568" y="452" width="242" height="152" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="582" y="464" width="146" height="22" rx="11" fill="#059669"/>
+  <text x="655" y="479" text-anchor="middle" class="pill-txt">Tissue-Resident (TRM)</text>
+  <text x="582" y="504" class="card-t" font-weight="600">CD69+ · CD103+ (αEβ7) · S1PR1− </text>
+  <text x="582" y="524" class="card-t">• Nonrecirculating (months to years)</text>
+  <text x="582" y="542" class="card-t">• Skin, gut, lung, liver, brain, LN, spleen</text>
+  <text x="582" y="560" class="card-t">• Derived from circulating TEM / TCM</text>
+  <text x="582" y="582" font-size="9.8" fill="#047857">Front-line resistance to reinfection</text>
+
+  <!-- Card 4: Spleen vs Lymph Node -->
+  <rect x="826" y="452" width="242" height="152" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <rect x="840" y="464" width="144" height="22" rx="11" fill="#7C3AED"/>
+  <text x="912" y="479" text-anchor="middle" class="pill-txt">Spleen vs Lymph Node</text>
+  <text x="840" y="504" class="card-t" font-weight="600">Spleen has NO HEVs &amp; NO lymphatics</text>
+  <text x="840" y="524" class="card-t">• Open blood entry (~50% lymphocytes/d)</text>
+  <text x="840" y="542" class="card-t">• CCR7 guides T → PALS; CXCR5 → follicle</text>
+  <text x="840" y="560" class="card-t">• S1P/S1PR1 drives exit → red pulp → blood</text>
+  <text x="840" y="582" font-size="9.8" fill="#6D28D9">Lymph nodes rely strictly on HEV + PNAd</text>
+</svg>

@@ -176,7 +176,7 @@ def main() -> int:
         fig_count = len(list(ch_fig_dir.glob("*.png"))) if ch_fig_dir.exists() else 0
         diag_count = len(list(ch_diag_dir.glob("*.svg"))) if ch_diag_dir.exists() else 0
 
-        # PDF availability & relative synced-data paths
+        # PDF availability, file sizes, page counts & relative synced-data paths
         pdf_dir = ROOT / "dist-pdf" / code
         pdf_outputs = {
             name: (pdf_dir / f"{name}.pdf").exists()
@@ -187,6 +187,19 @@ def main() -> int:
             for name, exists in pdf_outputs.items()
             if exists
         }
+        pdf_sizes: dict[str, int] = {}
+        pdf_pages: dict[str, int] = {}
+        for name, exists in pdf_outputs.items():
+            if exists:
+                p = pdf_dir / f"{name}.pdf"
+                pdf_sizes[name] = p.stat().st_size
+                try:
+                    import pymupdf  # type: ignore
+
+                    with pymupdf.open(p) as doc:
+                        pdf_pages[name] = len(doc)
+                except Exception:
+                    pass
 
         is_processed = has_notes or q_count > 0
         if is_processed:
@@ -208,6 +221,8 @@ def main() -> int:
                 "figure_count": fig_count,
                 "diagram_count": diag_count,
                 "pdf_paths": pdf_paths,
+                "pdf_sizes": pdf_sizes,
+                "pdf_pages": pdf_pages,
             }
             (chapters_out / f"{code}.json").write_text(
                 json.dumps(bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -233,6 +248,8 @@ def main() -> int:
                 "diagram_count": diag_count,
                 "pdf_outputs": pdf_outputs,
                 "pdf_paths": pdf_paths,
+                "pdf_sizes": pdf_sizes,
+                "pdf_pages": pdf_pages,
                 "updated_at": str(chapter_meta.get("updated_at") or ""),
             }
         )
