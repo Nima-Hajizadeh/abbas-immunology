@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" viewBox="0 0 1120 600" width="1120" height="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <linearGradient id="lumenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF5F5"/>
+      <stop offset="100%" stop-color="#FEE2E2"/>
+    </linearGradient>
+    <linearGradient id="tissueGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    text { direction: ltr; }
+    .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 11.5px; fill: #64748B; }
+    .step-badge { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    .step-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .step-sub { font-size: 10.5px; fill: #475569; }
+    .zone-lbl { font-size: 11px; font-weight: 700; fill: #64748B; letter-spacing: 0.04em; }
+    .pill-txt { font-size: 10.5px; font-weight: 600; fill: #FFFFFF; }
+    .pill-dark { font-size: 10.5px; font-weight: 600; fill: #0F172A; }
+    .callout-h { font-size: 11.5px; font-weight: 700; fill: #991B1B; }
+    .callout-t { font-size: 10.5px; fill: #334155; }
+    .node { cursor: pointer; }
+  </style>
+
+  <!-- Clean white background -->
+  <rect x="0" y="0" width="1120" height="600" rx="14" fill="#FFFFFF"/>
+
+  <!-- Calm editorial header -->
+  <text x="32" y="34" class="title">Multistep Leukocyte Adhesion Cascade &amp; Clinical LAD Syndromes</text>
+  <text x="32" y="53" class="subtitle">Postcapillary Venule Recruitment: Rolling → Chemokine Inside-Out Activation → Firm Arrest → Diapedesis (Abbas 11e, Ch. 3 — Click any node)</text>
+  <line x1="32" y1="66" x2="1088" y2="66" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Step headers (4 columns) -->
+  <g>
+    <rect x="44" y="80" width="250" height="44" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+    <circle cx="64" cy="102" r="12" fill="#EA580C"/>
+    <text x="64" y="106" text-anchor="middle" class="step-badge">1</text>
+    <text x="82" y="99" class="step-title">Selectin-Mediated Rolling</text>
+    <text x="82" y="114" class="step-sub">Low affinity (Kd ~100 µM), fast off-rate</text>
+
+    <rect x="310" y="80" width="242" height="44" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/>
+    <circle cx="330" cy="102" r="12" fill="#7C3AED"/>
+    <text x="330" y="106" text-anchor="middle" class="step-badge">2</text>
+    <text x="348" y="99" class="step-title">Chemokine Activation</text>
+    <text x="348" y="114" class="step-sub">GPCR (DRYLAIV) → Inside-out RAP</text>
+
+    <rect x="568" y="80" width="242" height="44" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <circle cx="588" cy="102" r="12" fill="#2563EB"/>
+    <text x="588" y="106" text-anchor="middle" class="step-badge">3</text>
+    <text x="606" y="99" class="step-title">Stable Integrin Arrest</text>
+    <text x="606" y="114" class="step-sub">Extended high-affinity + clustering</text>
+
+    <rect x="826" y="80" width="250" height="44" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+    <circle cx="846" cy="102" r="12" fill="#059669"/>
+    <text x="846" y="106" text-anchor="middle" class="step-badge">4</text>
+    <text x="864" y="99" class="step-title">Diapedesis &amp; Chemotaxis</text>
+    <text x="864" y="114" class="step-sub">CD31 + VE-cadherin phosphorylation</text>
+  </g>
+
+  <!-- Vessel Lumen Band -->
+  <rect x="44" y="138" width="1032" height="162" rx="10" fill="url(#lumenGrad)" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="58" y="158" class="zone-lbl">POSTCAPILLARY VENULE LUMEN (SHEAR FLOW &amp; MARGINATION)</text>
+
+  <!-- Blood flow arrow -->
+  <line x1="620" y1="154" x2="940" y2="154" stroke="#C2410C" stroke-width="2.2" marker-end="url(#arr-flow)" opacity="0.65"/>
+  <text x="780" y="149" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9A3412">Blood Flow Direction →</text>
+
+  <!-- Endothelial Monolayer (with gap at Step 4 for paracellular diapedesis) -->
+  <g>
+    <rect x="44" y="300" width="286" height="30" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+    <text x="235" y="319" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400E">Activated Endothelial Cell</text>
+
+    <rect x="334" y="300" width="286" height="30" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+    <text x="477" y="319" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400E">Endothelial Cell (GAG-Bound Chemokines)</text>
+
+    <rect x="624" y="300" width="276" height="30" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+    <text x="762" y="319" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400E">Endothelial Cell (ICAM-1 / VCAM-1)</text>
+
+    <!-- Reversible gap between x=900 and x=956 for transmigration -->
+    <rect x="958" y="300" width="118" height="30" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+    <text x="1017" y="319" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400E">Endothelium</text>
+  </g>
+
+  <!-- Extravascular Tissue Band -->
+  <rect x="44" y="334" width="1032" height="128" rx="10" fill="url(#tissueGrad)" stroke="#BAE6FD" stroke-width="1.2"/>
+  <text x="58" y="354" class="zone-lbl">EXTRAVASCULAR INFECTED / INJURED TISSUE</text>
+
+  <!-- STEP 1: Rolling Leukocyte -->
+  <g>
+    <circle cx="162" cy="222" r="34" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+    <text x="162" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7C2D12">Leukocyte</text>
+    <text x="162" y="233" text-anchor="middle" font-size="9.5" fill="#9A3412">Bent Integrins</text>
+    <!-- Curved rolling arrow -->
+    <path d="M 136 184 A 40 40 0 0 1 192 186" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#arr-flow)"/>
+
+    <!-- Clickable Selectin Ligand pill on leukocyte -->
+    <g class="node" data-node="psgl-1">
+      <rect x="74" y="261" width="100" height="24" rx="12" fill="#EA580C"/>
+      <text x="124" y="277" text-anchor="middle" class="pill-txt">PSGL-1 / sLeX</text>
+    </g>
+    <!-- Clickable E- & P-Selectin pills on endothelium -->
+    <g class="node" data-node="e-selectin">
+      <rect x="184" y="261" width="84" height="24" rx="12" fill="#B45309"/>
+      <text x="226" y="277" text-anchor="middle" class="pill-txt">E-Selectin</text>
+    </g>
+    <g class="node" data-node="p-selectin">
+      <rect x="58" y="302" width="82" height="24" rx="12" fill="#9A3412"/>
+      <text x="99" y="318" text-anchor="middle" class="pill-txt">P-Selectin</text>
+    </g>
+    <line x1="174" y1="273" x2="184" y2="273" stroke="#9A3412" stroke-width="2" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Transition Arrow 1 -> 2 -->
+  <line x1="215" y1="222" x2="368" y2="222" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <!-- STEP 2: Chemokine Activation -->
+  <g>
+    <circle cx="426" cy="222" r="34" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2"/>
+    <text x="426" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4C1D95">Inside-Out</text>
+    <text x="426" y="233" text-anchor="middle" font-size="9.5" fill="#5B21B6">RAP Activation</text>
+
+    <!-- Clickable Chemokine Receptor & Chemokine pills -->
+    <g class="node" data-node="cxcr1-cxcr2">
+      <rect x="314" y="261" width="106" height="24" rx="12" fill="#7C3AED"/>
+      <text x="367" y="277" text-anchor="middle" class="pill-txt">CXCR1/2 · CCR2</text>
+    </g>
+    <g class="node" data-node="cxcl8">
+      <rect x="430" y="261" width="114" height="24" rx="12" fill="#5B21B6"/>
+      <text x="487" y="277" text-anchor="middle" class="pill-txt">CXCL8 / CCL2</text>
+    </g>
+    <g class="node" data-node="ackr1-darc">
+      <rect x="342" y="338" width="150" height="24" rx="12" fill="#6D28D9"/>
+      <text x="417" y="354" text-anchor="middle" class="pill-txt">ACKR1/DARC Transcytosis</text>
+    </g>
+    <line x1="420" y1="273" x2="430" y2="273" stroke="#5B21B6" stroke-width="2"/>
+  </g>
+
+  <!-- Transition Arrow 2 -> 3 -->
+  <line x1="478" y1="222" x2="626" y2="222" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <!-- STEP 3: Stable Integrin Arrest -->
+  <g>
+    <!-- Flattened / spread leukocyte -->
+    <ellipse cx="696" cy="232" rx="54" ry="26" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="696" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Firm Arrest</text>
+    <text x="696" y="244" text-anchor="middle" font-size="9.5" fill="#1E40AF">Cytoskeletal Spreading</text>
+
+    <!-- Clickable Integrin & Ligand pills -->
+    <g class="node" data-node="lfa-1">
+      <rect x="576" y="264" width="104" height="24" rx="12" fill="#2563EB"/>
+      <text x="628" y="280" text-anchor="middle" class="pill-txt">LFA-1 (CD11a/18)</text>
+    </g>
+    <g class="node" data-node="vla-4">
+      <rect x="690" y="264" width="108" height="24" rx="12" fill="#1D4ED8"/>
+      <text x="744" y="280" text-anchor="middle" class="pill-txt">VLA-4 (α4β1)</text>
+    </g>
+    <g class="node" data-node="icam-1">
+      <rect x="624" y="338" width="90" height="24" rx="12" fill="#0284C7"/>
+      <text x="669" y="354" text-anchor="middle" class="pill-txt">ICAM-1 (CD54)</text>
+    </g>
+    <g class="node" data-node="vcam-1">
+      <rect x="722" y="338" width="108" height="24" rx="12" fill="#0369A1"/>
+      <text x="776" y="354" text-anchor="middle" class="pill-txt">VCAM-1 (CD106)</text>
+    </g>
+    <line x1="654" y1="288" x2="654" y2="338" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="752" y1="288" x2="752" y2="338" stroke="#1D4ED8" stroke-width="2"/>
+  </g>
+
+  <!-- Transition Arrow 3 -> 4 -->
+  <path d="M 762 232 Q 860 225 918 262" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+
+  <!-- STEP 4: Paracellular Diapedesis -->
+  <g>
+    <!-- Squeezing leukocyte -->
+    <path d="M 910 278 C 910 264 948 264 948 278 C 948 296 940 306 942 328 C 944 352 958 370 932 380 C 906 390 896 368 908 342 C 916 322 910 296 910 278 Z" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
+    <text x="928" y="320" text-anchor="middle" font-size="9.5" font-weight="700" fill="#064E3B">Diapedesis</text>
+
+    <g class="node" data-node="cd31">
+      <rect x="962" y="254" width="102" height="24" rx="12" fill="#059669"/>
+      <text x="1013" y="270" text-anchor="middle" class="pill-txt">CD31 (PECAM-1)</text>
+    </g>
+    <g class="node" data-node="ve-cadherin">
+      <rect x="954" y="340" width="112" height="24" rx="12" fill="#047857"/>
+      <text x="1010" y="356" text-anchor="middle" class="pill-txt">VE-Cadherin (P)</text>
+    </g>
+
+    <!-- Tissue chemotaxis arrow -->
+    <path d="M 928 386 Q 928 418 876 426" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <text x="976" y="424" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065F46">Chemotaxis to</text>
+    <text x="976" y="439" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065F46">Infection Site</text>
+  </g>
+
+  <!-- Sentinel Macrophage in Extravascular Tissue -->
+  <g>
+    <rect x="64" y="376" width="256" height="72" rx="12" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.3"/>
+    <text x="80" y="396" font-size="11.5" font-weight="700" fill="#0369A1">Tissue Sentinel Macrophage / Mast Cell</text>
+    <text x="80" y="413" font-size="10" fill="#475569">Microbes → Cytokines activate endothelium:</text>
+    <g class="node" data-node="tnf">
+      <rect x="80" y="420" width="54" height="21" rx="10" fill="#DC2626"/>
+      <text x="107" y="434" text-anchor="middle" class="pill-txt">TNF</text>
+    </g>
+    <g class="node" data-node="il-1">
+      <rect x="140" y="420" width="54" height="21" rx="10" fill="#EA580C"/>
+      <text x="167" y="434" text-anchor="middle" class="pill-txt">IL-1</text>
+    </g>
+    <g class="node" data-node="ccl2">
+      <rect x="200" y="420" width="108" height="21" rx="10" fill="#0284C7"/>
+      <text x="254" y="434" text-anchor="middle" class="pill-txt">CXCL8 · CCL2</text>
+    </g>
+    <path d="M 164 376 L 164 334" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-flow)"/>
+  </g>
+
+  <!-- Bottom Clinical Strip: LAD-1, LAD-2, LAD-3 -->
+  <rect x="44" y="478" width="1032" height="102" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.3"/>
+  <text x="64" y="500" class="callout-h">Clinical Correlation — Leukocyte Adhesion Deficiencies (LAD): Genetic Proof of Each Step</text>
+
+  <g>
+    <rect x="64" y="512" width="312" height="54" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+    <g class="node" data-node="cd18">
+      <rect x="74" y="520" width="90" height="20" rx="10" fill="#B91C1C"/>
+      <text x="119" y="534" text-anchor="middle" class="pill-txt">LAD-1 (CD18)</text>
+    </g>
+    <text x="174" y="534" class="callout-t" font-weight="600">β2 Integrin Chain Defect</text>
+    <text x="74" y="555" class="callout-t">Defective LFA-1, MAC-1, CD11c/18 → No Step 3 arrest</text>
+
+    <rect x="394" y="512" width="322" height="54" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+    <rect x="404" y="520" width="60" height="20" rx="10" fill="#C2410C"/>
+    <text x="434" y="534" text-anchor="middle" class="pill-txt">LAD-2</text>
+    <text x="472" y="534" class="callout-t" font-weight="600">Golgi GDP-Fucose Transporter</text>
+    <text x="404" y="555" class="callout-t">Missing sLeX ligands for E-/P-selectin → No Step 1 rolling</text>
+
+    <rect x="734" y="512" width="322" height="54" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+    <rect x="744" y="520" width="60" height="20" rx="10" fill="#7C3AED"/>
+    <text x="774" y="534" text-anchor="middle" class="pill-txt">LAD-3</text>
+    <text x="812" y="534" class="callout-t" font-weight="600">Inside-Out Signaling Defect</text>
+    <text x="744" y="555" class="callout-t">Chemokine receptor → integrin activation fails (Step 2)</text>
+  </g>
+</svg>

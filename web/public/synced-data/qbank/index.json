@@ -23,5 +23,30 @@
       "conceptual": 50,
       "data_analysis": 30
     }
+  },
+  {
+    "chapter": 3,
+    "code": "ch03",
+    "title_fa": "گردش و مهاجرت لکوسیت‌ها به درون بافت‌ها",
+    "title_en": "Leukocyte Circulation and Migration Into Tissues",
+    "count": 200,
+    "subtopics": [
+      "Chemokine Functions, Non-Chemokine Chemoattractants & Transcytosis",
+      "Chemokine Structure, Families, GAGs & Receptors (GPCRs/ACKRs)",
+      "Effector T Homing (Skin/Gut/Tfh) & Memory T Subsets (TCM/TEM/TRM)",
+      "Integrins, Ig Superfamily Ligands & Inside-Out Signaling",
+      "Multistep Adhesion Cascade, Diapedesis & LAD-1/2/3",
+      "Naive Follicular B Migration, IgG/IgA Plasmablasts & Integrated Synthesis",
+      "Naive T-Cell Recirculation, HEVs, PNAd & Intranodal FRC Motility",
+      "Neutrophil vs Classical Monocyte Recruitment & Kinetics",
+      "Overview, Homing Principles & Selectins",
+      "S1P/S1PR1 Egress, CD69 Retention, Fingolimod, GALT & Spleen"
+    ],
+    "types": {
+      "clinical": 60,
+      "experimental": 60,
+      "conceptual": 50,
+      "data_analysis": 30
+    }
   }
 ]

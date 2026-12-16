@@ -564,5 +564,178 @@
         ]
       }
     ]
+  },
+  "ch03": {
+    "chapter": 3,
+    "code": "ch03",
+    "title_en": "Leukocyte Circulation and Migration Into Tissues",
+    "pdf_pages": "55-73",
+    "book_pages": "42-60",
+    "dpi": 300,
+    "min_size_px": 150,
+    "figure_count": 8,
+    "generated_at": "2026-12-16T15:00:16.882308+00:00",
+    "figures": [
+      {
+        "id": "fig_03_01",
+        "filename": "fig_03_01.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_01.png",
+        "chapter": 3,
+        "pdf_page": 56,
+        "book_page": "43",
+        "width": 2149,
+        "height": 2207,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.1",
+        "caption": "Fig. 3.1 The main functions served by leukocyte migration from blood or lymphatics into tissues. (A) Neutrophils, monocytes, and eosinophils arise in the bone marrow, circulate in the blood, and are recruited into tissue sites of infection or injury, where they eliminate infectious pathogens, clear dead tissues, and repair the damage. (B) Dendritic cells (DCs) in infected tissues are activated to migrate through lymphatics into the parafollicular regions of draining lymph nodes, where they present microbial antigens to naive T cells. (C) Naive lymphocytes that arise in bone marrow or thymus home to secondary lymphoid organs such as lymph nodes (or spleen, not shown), where they become activated by antigens and differentiate into effector lymphocytes. DCs migrate from infected tissue, through lymphatic vessels, into lymph nodes, where they present microbial antigens to the naive T cells. (D) Effector lymphocytes that develop in secondary lymphoid organs migrate into tissue sites of infection, where they participate in defense against microbes. Memory lymphocytes (not shown) migrate between secondary lymphoid organs, and normal or infected tissues.",
+        "bbox_pt": [
+          53.2,
+          52.5,
+          568.7,
+          581.8
+        ]
+      },
+      {
+        "id": "fig_03_02",
+        "filename": "fig_03_02.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_02.png",
+        "chapter": 3,
+        "pdf_page": 59,
+        "book_page": "46",
+        "width": 902,
+        "height": 699,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.2",
+        "caption": "Fig. 3.2 Integrin activation. (A) The integrins on blood leukocytes are normally in a low-affinity state. If a leukocyte comes close to endothe- lial cells, such as when selectin-dependent rolling of leukocytes occurs, then chemokines displayed on the endothelial surface can bind chemo- kine receptors on the leukocyte. Chemokine receptor signaling then occurs, which activates the leukocyte integrins, increasing their affin- ity for their ligands on the endothelial cells. (B) Ribbon diagrams are shown of bent and extended conformations of a leukocyte integrin, cor- responding to low- and high-affinity states, respectively. The α chain is red and the β chain is blue. ICAM-1, Intercellular adhesion molecule 1. B, From Takagi J, Springer TA. Integrin activation and structural rearrange- ment. Immunol Rev. 2002;186:141–163.",
+        "bbox_pt": [
+          57.0,
+          461.0,
+          273.1,
+          628.4
+        ]
+      },
+      {
+        "id": "fig_03_03",
+        "filename": "fig_03_03.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_03.png",
+        "chapter": 3,
+        "pdf_page": 62,
+        "book_page": "49",
+        "width": 2074,
+        "height": 1130,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.3",
+        "caption": "Fig. 3.3 Multistep leukocyte-endothelial interactions mediating leukocyte recruitment into tissues. (1) Production of cytokines at site of infection and tissue injury. (2) Selectin-mediated rolling of leuko- cytes. (3) Increase in integrin affinity. (4) Integrin-mediated firm attachment of leukocytes to endothelium. (5) Transmigration of leukocytes through endothelium. (6) Migration of leukocytes to site of infection and tis- sue injury. IL-1, Interleukin-1; TNF, tumor necrosis factor.",
+        "bbox_pt": [
+          79.5,
+          417.5,
+          577.2,
+          688.4
+        ]
+      },
+      {
+        "id": "fig_03_04",
+        "filename": "fig_03_04.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_04.png",
+        "chapter": 3,
+        "pdf_page": 64,
+        "book_page": "51",
+        "width": 1530,
+        "height": 1870,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.4",
+        "caption": "Fig. 3.4 Pathways of T-lymphocyte recirculation. Naive T cells preferentially leave the blood and enter lymph nodes across the high endothelial venules. Dendritic cells bearing antigen enter the lymph nodes through lym- phatic vessels. Naive T cells that do not recognize antigen after several hours return to the circulation. If the T cells recognize an antigen, they are activated and generate effector and memory T cells, which also leave the lymph node and return to the circulation. Effector and memory T cells preferentially leave the blood and enter peripheral tissues through post-capillary venules at sites of inflammation. Recirculation through secondary lymphoid organs other than lymph nodes is not shown.",
+        "bbox_pt": [
+          126.8,
+          53.2,
+          493.9,
+          501.7
+        ]
+      },
+      {
+        "id": "fig_03_05",
+        "filename": "fig_03_05.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_05.png",
+        "chapter": 3,
+        "pdf_page": 65,
+        "book_page": "52",
+        "width": 1027,
+        "height": 1981,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.5",
+        "caption": "Fig. 3.5 High endothelial venules (HEVs). (A) Light micrograph of HEVs in a lymph node, illustrating the tall endothelial cells. (B) Expression of L-selectin ligand on HEVs, stained with a specific anti- body by the immunoperoxidase technique. (The location of the antibody is revealed by a brown reaction product of peroxidase, which is coupled to the antibody; see Appendix III for details.) The HEVs are abundant in the T-cell zone of the lymph node. (C) A binding assay in which lympho- cytes are incubated with frozen sections of a lymph node. The lympho- cytes (stained dark blue) bind selectively to HEVs. (D) Scanning electron micrograph of an HEV with lymphocytes attached to the luminal surface of the endothelial cells. A, Courtesy Dr. Steve Rosen, Department of Anatomy, University of California, San Francisco. B, Courtesy Drs. Steve Rosen and Akio Kikuta, Department of Anatomy, University of California, San Francisco. C, Courtesy Dr. Steve Rosen, Department of Anatomy, University of California, San Francisco. D, Courtesy J. Emerson and T. Yednock, University of California, San Francisco, School of Medicine. From Rosen SD, Stoolman LM. Potential role of cell surface lectin in lymphocyte recirculation. In: Olden K, Parent J, eds. Vertebrate Lectins. Van Nostrand Reinhold; 1987.",
+        "bbox_pt": [
+          316.4,
+          55.1,
+          562.8,
+          530.3
+        ]
+      },
+      {
+        "id": "fig_03_06",
+        "filename": "fig_03_06.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_06.png",
+        "chapter": 3,
+        "pdf_page": 66,
+        "book_page": "53",
+        "width": 2042,
+        "height": 2364,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.6",
+        "caption": "Fig. 3.6 Molecules involved in migration of naive and effector T lymphocytes. (A) Naive T lymphocytes home to lymph nodes as a result of L-selectin binding to peripheral node addressin (PNAd) on high endothelial venules (HEVs), which are present only in secondary lymphoid organs, and as a result of binding chemokines (CCL19 and CCL21) displayed on the surface of the HEV by glycosaminoglycans. Activated T lymphocytes, including effector cells, home to sites of infection in peripheral tissues, and this migration is mediated by E-selectin and P-selectin, integrins, and chemokines that are produced at sites of infection. Additional chemo- kines and chemokine receptors, besides the ones shown, are involved in effector/memory T-cell migration. (B) The adhesion molecules, chemokines, and chemokine receptors involved in naive and effector/memory T-cell migration are described. ICAM-1, Intercellular adhesion molecule 1; LFA-1, leukocyte function–associated antigen 1; VCAM-1, vascular cell adhesion molecule 1; VLA-4, very late antigen 4.",
+        "bbox_pt": [
+          52.8,
+          53.1,
+          542.6,
+          620.3
+        ]
+      },
+      {
+        "id": "fig_03_07",
+        "filename": "fig_03_07.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_07.png",
+        "chapter": 3,
+        "pdf_page": 68,
+        "book_page": "55",
+        "width": 1570,
+        "height": 1534,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.7",
+        "caption": "Fig. 3.7 Mechanism of egress of lymphocytes from lymphoid organs. S1P is present at a relatively high concentration in the blood and lymph and at lower concentrations within lymphoid tissues. Circulating naive T cells have low levels of S1PR1 because the receptor is internalized after binding S1P in the blood. Therefore naive T cells that have recently entered a lymph node initially cannot sense the S1P concentration gradient between the T-cell zone of the node and the lymph in the medullary sinus and efferent lymphatics, and these T cells cannot exit the node. After activation of a naive T cell by an antigen, surface expression of S1PR1 is blocked for several days and the activated cells also will not leave the node. S1PR1 is reexpressed after sev- eral minutes to hours in naive T cells, or days for activated and differentiated effector T cells, and these cells can then sense the S1P gradient and exit the node. The average dwell time in lymph nodes is about 12 hours for naive T cells and about 3 days for antigen-stimulated T cells, but this varies greatly in different conditions.",
+        "bbox_pt": [
+          120.8,
+          54.5,
+          497.5,
+          422.3
+        ]
+      },
+      {
+        "id": "fig_03_08",
+        "filename": "fig_03_08.png",
+        "rel_path": "assets/book-figures/ch03/fig_03_08.png",
+        "chapter": 3,
+        "pdf_page": 71,
+        "book_page": "58",
+        "width": 2127,
+        "height": 1815,
+        "dpi": 300,
+        "render_mode": "300dpi_cropped_region",
+        "figure_label": "Fig. 3.8",
+        "caption": "Fig. 3.8 Migration of B cells. Naive B cells enter lymph nodes and mucosal-associated lymphoid tissues through high endothelial venules (HEVs), migrate into follicles, become activated, and differentiate into anti- body-producing cells, some of which are plasmablasts that enter the circulation and migrate into bone marrow or mucosal tissues, where they fully differentiate into plasma cells. Immunoglobulin G (IgG)-secreting plasma cells may be generated in any lymphoid tissues. IgA-secreting plasma cells are produced mainly in mesenteric lymph nodes or mucosa-associated lymphoid tissues and home back to mucosal tissues. Other B cells that enter follicles differentiate into memory B cells, some of which enter the circulation. The chemokine receptors and chemokines involved in these steps are shown. Adhesion molecules are also involved in migration out of the HEVs and blood vessels in tissues, as described in the text.",
+        "bbox_pt": [
+          48.4,
+          53.1,
+          558.6,
+          488.5
+        ]
+      }
+    ]
   }
 }
