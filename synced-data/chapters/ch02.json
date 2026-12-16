@@ -18,5 +18,17 @@
     "quick": "pdfs/ch02/quick.pdf",
     "exam-sheet": "pdfs/ch02/exam-sheet.pdf",
     "qbank": "pdfs/ch02/qbank.pdf"
+  },
+  "pdf_sizes": {
+    "full": 32912802,
+    "quick": 175093,
+    "exam-sheet": 154611,
+    "qbank": 2141702
+  },
+  "pdf_pages": {
+    "full": 47,
+    "quick": 4,
+    "exam-sheet": 2,
+    "qbank": 145
   }
 }
