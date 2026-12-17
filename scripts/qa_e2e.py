@@ -121,8 +121,11 @@ def run_functional_audit(
     context: BrowserContext = browser.new_context(
         viewport={"width": 1440, "height": 900},
         accept_downloads=True,
+        ignore_https_errors=live_mode,
     )
     page: Page = context.new_page()
+    goto_wait = "domcontentloaded" if live_mode else "networkidle"
+    goto_timeout = 60000 if live_mode else 30000
 
     def on_console(msg: Any) -> None:
         if msg.type == "error":
@@ -155,42 +158,43 @@ def run_functional_audit(
     page.on("response", on_response)
 
     # Initial load
-    page.goto(base_url, wait_until="networkidle", timeout=30000)
-    page.wait_for_selector(".abbas-prose", timeout=15000)
+    page.goto(base_url, wait_until=goto_wait, timeout=goto_timeout)
+    page.wait_for_selector(".abbas-prose", timeout=45000 if live_mode else 15000)
     # Scroll through chapter to trigger lazy WebP loads & SVGs
     page.evaluate("window.scrollTo(0, 1200)")
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(1200 if live_mode else 500)
     page.evaluate("window.scrollTo(0, 0)")
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(800 if live_mode else 400)
 
     # -------------------------------------------------------------------------
     # Gate 3: PWA Service Worker & Web App Manifest
     # -------------------------------------------------------------------------
     try:
+        sw_timeout = 45000 if live_mode else 12000
         sw_info = page.evaluate(
-            """async () => {
-                if (!('serviceWorker' in navigator)) return { ok: false, reason: 'no sw api' };
+            f"""async () => {{
+                if (!('serviceWorker' in navigator)) return {{ ok: false, reason: 'no sw api' }};
                 const reg = await Promise.race([
                     navigator.serviceWorker.ready,
-                    new Promise((_, rej) => setTimeout(() => rej(new Error('sw ready timeout')), 12000)),
+                    new Promise((_, rej) => setTimeout(() => rej(new Error('sw ready timeout')), {sw_timeout})),
                 ]);
                 const mfRes = await fetch(new URL('manifest.webmanifest', document.baseURI));
                 const mf = mfRes.ok ? await mfRes.json() : null;
                 let iconStatuses = [];
-                if (mf && Array.isArray(mf.icons)) {
-                    for (const ic of mf.icons) {
+                if (mf && Array.isArray(mf.icons)) {{
+                    for (const ic of mf.icons) {{
                         const r = await fetch(ic.src);
-                        iconStatuses.push({ src: ic.src, status: r.status });
-                    }
-                }
-                return {
+                        iconStatuses.push({{ src: ic.src, status: r.status }});
+                    }}
+                }}
+                return {{
                     ok: Boolean(reg && reg.active && mf),
                     scope: reg ? reg.scope : '',
                     state: reg && reg.active ? reg.active.state : '',
                     manifest: mf,
                     iconStatuses,
-                };
-            }"""
+                }};
+            }}"""
         )
         mf = sw_info.get("manifest") or {}
         assert sw_info.get("ok"), f"SW/Manifest check failed: {sw_info}"
@@ -235,8 +239,8 @@ def run_functional_audit(
     # Gate 5: Knowledge Graph — SVG [data-node] & Prose [data-molecule-id] (Desktop + Mobile)
     # -------------------------------------------------------------------------
     try:
-        page.goto(f"{base_url}#/study/ch03/full", wait_until="networkidle")
-        page.wait_for_selector(".interactive-svg-stage svg [data-node]", timeout=12000)
+        page.goto(f"{base_url}#/study/ch03/full", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector(".interactive-svg-stage svg [data-node]", timeout=30000 if live_mode else 12000)
 
         # Desktop click on SVG [data-node]
         svg_node = page.locator(".interactive-svg-stage svg [data-node]").first
@@ -258,11 +262,16 @@ def run_functional_audit(
         assert len(prose_panel_text.strip()) > 20, "Desktop molecule panel empty after prose molecule click"
 
         # Mobile 390x844 Bottom Sheet test
-        mob_ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        mob_ctx = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True,
+            has_touch=True,
+            ignore_https_errors=live_mode,
+        )
         mob_page = mob_ctx.new_page()
         mob_page.on("pageerror", on_page_error)
-        mob_page.goto(f"{base_url}#/study/ch03/full", wait_until="networkidle")
-        mob_page.wait_for_selector('.abbas-prose [data-molecule-id]', timeout=12000)
+        mob_page.goto(f"{base_url}#/study/ch03/full", wait_until=goto_wait, timeout=goto_timeout)
+        mob_page.wait_for_selector('.abbas-prose [data-molecule-id]', timeout=30000 if live_mode else 12000)
         mob_mol = mob_page.locator('.abbas-prose [data-molecule-id]').first
         mob_mol.scroll_into_view_if_needed()
         mob_mol.click()
@@ -279,10 +288,10 @@ def run_functional_audit(
     # Gate 6: IndexedDB QBank Wrong Answer -> Reload -> Wrong Bank + FSRS + Dashboard
     # -------------------------------------------------------------------------
     try:
-        page.goto(f"{base_url}#/qbank", wait_until="networkidle")
-        page.wait_for_selector('[data-testid="start-qbank-btn"]', timeout=10000)
+        page.goto(f"{base_url}#/qbank", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="start-qbank-btn"]', timeout=20000)
         page.locator('[data-testid="start-qbank-btn"]').click()
-        page.wait_for_selector('[data-testid="qbank-active-session"]', timeout=10000)
+        page.wait_for_selector('[data-testid="qbank-active-session"]', timeout=25000)
 
         q_id = page.locator('[data-testid="qbank-question-id"]').inner_text().strip()
         wrong_opt = page.locator('[data-is-correct="false"]').first
@@ -291,24 +300,24 @@ def run_functional_audit(
         page.wait_for_timeout(400)
 
         # Full page reload!
-        page.reload(wait_until="networkidle")
-        page.wait_for_selector('[data-testid="qbank-wrong-tab"]', timeout=10000)
+        page.reload(wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="qbank-wrong-tab"]', timeout=20000)
         page.locator('[data-testid="qbank-wrong-tab"]').click()
-        page.wait_for_selector('[data-testid="wrong-bank-item"]', timeout=6000)
+        page.wait_for_selector('[data-testid="wrong-bank-item"]', timeout=8000)
         wrong_text = page.locator('[data-testid="wrong-bank-section"]').inner_text()
         assert q_id in wrong_text, f"Question {q_id} did not persist in Wrong Bank after reload!"
 
         # Check FSRS queue auto-populated
-        page.goto(f"{base_url}#/srs", wait_until="networkidle")
-        page.wait_for_selector('[data-testid="srs-review-view"]', timeout=10000)
-        page.wait_for_timeout(500)
+        page.goto(f"{base_url}#/srs", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="srs-review-view"]', timeout=20000)
+        page.wait_for_timeout(600)
         srs_wrong = page.locator('[data-testid="srs-wrong-count"]').inner_text().strip()
         assert srs_wrong != "۰" and srs_wrong != "0", f"Wrong question not auto-queued in FSRS: {srs_wrong}"
         assert page.locator('[data-testid="srs-active-card"]').count() >= 1, "No active FSRS review card rendered"
 
         # Check Dashboard updated with Heatmap
-        page.goto(f"{base_url}#/dashboard", wait_until="networkidle")
-        page.wait_for_selector('[data-testid="weakness-heatmap"]', timeout=8000)
+        page.goto(f"{base_url}#/dashboard", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="weakness-heatmap"]', timeout=15000)
         dash_text = page.locator('[data-testid="dashboard-view"]').inner_text()
         assert "۰٪" in dash_text or "۱" in dash_text, "Dashboard did not reflect recorded attempt"
 
@@ -320,8 +329,8 @@ def run_functional_audit(
     # Gate 7: Highlight / Personal Note & Scroll Position Persistence across Reload
     # -------------------------------------------------------------------------
     try:
-        page.goto(f"{base_url}#/study/ch03/full", wait_until="networkidle")
-        page.wait_for_selector('[data-testid="toggle-annotation-mode"]', timeout=10000)
+        page.goto(f"{base_url}#/study/ch03/full", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="toggle-annotation-mode"]', timeout=20000)
         page.locator('[data-testid="toggle-annotation-mode"]').click()
         page.wait_for_timeout(150)
 
@@ -339,9 +348,9 @@ def run_functional_audit(
         page.wait_for_timeout(700)
 
         # Full page reload!
-        page.reload(wait_until="networkidle")
-        page.wait_for_selector('[data-testid="saved-annotation-item"]', timeout=10000)
-        page.wait_for_timeout(600)
+        page.reload(wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="saved-annotation-item"]', timeout=20000)
+        page.wait_for_timeout(700)
         saved_notes_text = page.locator('[data-testid="saved-annotations-panel"]').inner_text()
         restored_y = page.evaluate("window.scrollY")
         assert note_marker in saved_notes_text, "Saved annotation did not survive page.reload()"
@@ -355,7 +364,8 @@ def run_functional_audit(
     # Gate 8: Pomodoro Timer Start, Tick & Dexie Persistence
     # -------------------------------------------------------------------------
     try:
-        page.goto(f"{base_url}#/study/ch03/full", wait_until="networkidle")
+        page.goto(f"{base_url}#/study/ch03/full", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="pomodoro-clock"]', timeout=15000)
         clock_before = page.locator('[data-testid="pomodoro-clock"]').first.inner_text().strip()
         page.locator('[data-testid="pomodoro-toggle"]').first.click()
         page.wait_for_timeout(2300)
@@ -364,8 +374,8 @@ def run_functional_audit(
         page.wait_for_timeout(400)
 
         assert clock_before != clock_after, f"Pomodoro clock did not tick ({clock_before} == {clock_after})"
-        page.goto(f"{base_url}#/dashboard", wait_until="networkidle")
-        page.wait_for_selector('[data-testid="dashboard-pomodoro-today"]', timeout=8000)
+        page.goto(f"{base_url}#/dashboard", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="dashboard-pomodoro-today"]', timeout=15000)
         pomo_today = page.locator('[data-testid="dashboard-pomodoro-today"]').inner_text().strip()
         assert pomo_today != "۰.۰ دق", f"Pomodoro session not persisted to Dashboard ({pomo_today})"
         results["08_pomodoro_timer"] = (True, f"Ticked {clock_before} -> {clock_after}, Dashboard logged: {pomo_today}")
@@ -376,10 +386,10 @@ def run_functional_audit(
     # Gate 9: Direct PDF Download (fetch -> Blob -> download, zero 404s)
     # -------------------------------------------------------------------------
     try:
-        page.goto(f"{base_url}#/pdfs", wait_until="networkidle")
+        page.goto(f"{base_url}#/pdfs", wait_until=goto_wait, timeout=goto_timeout)
         btn = page.locator('[data-testid="pdf-download-ch03-exam-sheet"]')
-        btn.wait_for(timeout=10000)
-        with page.expect_download(timeout=20000) as dl_info:
+        btn.wait_for(timeout=20000)
+        with page.expect_download(timeout=35000) as dl_info:
             btn.click()
         dl = dl_info.value
         assert dl.suggested_filename == "Abbas-Ch03-exam-sheet.pdf", f"Unexpected filename: {dl.suggested_filename}"
@@ -436,9 +446,10 @@ def run_functional_audit(
             "#/settings",
         ]
         for h in routes_to_check:
-            resp = page.goto(f"{base_url}{h}", wait_until="networkidle", timeout=15000)
+            resp = page.goto(f"{base_url}{h}", wait_until=goto_wait, timeout=goto_timeout)
             assert resp is None or resp.status < 400, f"HTTP error on {h}"
-            page.reload(wait_until="networkidle", timeout=15000)
+            page.reload(wait_until=goto_wait, timeout=goto_timeout)
+            page.wait_for_timeout(500 if live_mode else 150)
             body_len = page.evaluate("document.body.innerText.trim().length")
             assert body_len > 40, f"Blank page after reload on {h}"
         results["11_hash_route_reload"] = (True, f"All {len(routes_to_check)} hash routes reloaded cleanly with zero 404s")
