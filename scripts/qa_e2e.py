@@ -121,7 +121,6 @@ def run_functional_audit(
     context: BrowserContext = browser.new_context(
         viewport={"width": 1440, "height": 900},
         accept_downloads=True,
-        ignore_https_errors=live_mode,
     )
     page: Page = context.new_page()
     goto_wait = "domcontentloaded" if live_mode else "networkidle"
@@ -215,25 +214,26 @@ def run_functional_audit(
         inp = page.locator('[data-testid="search-palette-input"]')
 
         inp.fill("مهاجرت")
-        page.wait_for_selector('[data-testid="search-result-item"]', timeout=8000)
+        page.wait_for_selector('[data-testid="search-result-item"]', timeout=30000 if live_mode else 8000)
         fa_count = page.locator('[data-testid="search-result-item"]').count()
         assert fa_count >= 1, "No Persian search hits for مهاجرت"
 
         inp.fill("CCR7")
-        page.wait_for_timeout(350)
+        page.wait_for_timeout(450)
         en1_count = page.locator('[data-testid="search-result-item"]').count()
         assert en1_count >= 1, "No English search hits for CCR7"
 
         inp.fill("Selectin")
-        page.wait_for_timeout(350)
+        page.wait_for_timeout(450)
         en2_count = page.locator('[data-testid="search-result-item"]').count()
         assert en2_count >= 1, "No English search hits for Selectin"
 
-        page.keyboard.press("Escape")
-        page.wait_for_timeout(200)
         results["04_cmd_k_worker_search"] = (True, f"Web Worker hits: مهاجرت={fa_count}, CCR7={en1_count}, Selectin={en2_count}")
     except Exception as e:
         results["04_cmd_k_worker_search"] = (False, str(e))
+    finally:
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
 
     # -------------------------------------------------------------------------
     # Gate 5: Knowledge Graph — SVG [data-node] & Prose [data-molecule-id] (Desktop + Mobile)
@@ -266,7 +266,6 @@ def run_functional_audit(
             viewport={"width": 390, "height": 844},
             is_mobile=True,
             has_touch=True,
-            ignore_https_errors=live_mode,
         )
         mob_page = mob_ctx.new_page()
         mob_page.on("pageerror", on_page_error)

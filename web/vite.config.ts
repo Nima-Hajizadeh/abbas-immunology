@@ -50,13 +50,38 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Precache App Shell + WOFF2 fonts + PWA icons; keep large PDFs & chapter WebPs runtime-cached
-        globPatterns: ['**/*.{js,css,html,woff2,png,ico}'],
+        // Slim App-Shell precache (~150KB gzipped) for rapid SW activation even on slow mobile networks;
+        // lazy route chunks, secondary font weights, icons, JSON, WebP & SVGs cache via runtimeCaching.
+        globPatterns: [
+          'index.html',
+          'assets/index-*.{js,css}',
+          'assets/vendor-data-*.js',
+          'assets/vendor-icons-*.js',
+          'assets/ChapterStudyView-*.js',
+          'assets/search.worker-*.js',
+          'assets/workbox-window*.js',
+          'fonts/Vazirmatn-Regular.woff2',
+          'fonts/Vazirmatn-Bold.woff2',
+          'icons/pwa-192x192.png',
+        ],
         globIgnores: ['**/synced-data/pdfs/**', '**/synced-data/assets/book-figures/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.includes('/assets/') &&
+              (url.pathname.endsWith('.js') || url.pathname.endsWith('.css')),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'abbas-lazy-chunks-v1',
+              expiration: {
+                maxEntries: 80,
+                maxAgeSeconds: 60 * 60 * 24 * 60,
+              },
+            },
+          },
           {
             urlPattern: ({ url }) => url.pathname.includes('/synced-data/') && url.pathname.endsWith('.json'),
             handler: 'StaleWhileRevalidate',
@@ -82,12 +107,12 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: ({ url }) => url.pathname.endsWith('.woff2'),
+            urlPattern: ({ url }) => url.pathname.endsWith('.woff2') || url.pathname.includes('/icons/'),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'abbas-fonts-v1',
+              cacheName: 'abbas-fonts-icons-v1',
               expiration: {
-                maxEntries: 20,
+                maxEntries: 30,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
               },
             },
