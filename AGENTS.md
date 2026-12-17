@@ -49,3 +49,10 @@ description: Permanent workspace rules for Abbas Immunology Direct-from-Book Not
   2. `.venv/bin/python scripts/build_pdf.py --chapter X`
   3. `.venv/bin/python scripts/sync_web_data.py`
   4. *(اختیاری — انتشار روی گیت‌هاب و آپدیت لینک زنده GitHub Pages):* `git add . && git commit -m "Add Chapter X" && git push origin main && .venv/bin/python scripts/deploy_pages.py`
+
+## ۷. Slash Workflows اختصاصی پروژه (`.agent/workflows/`)
+برای اجرای سریع، یکپارچه و استاندارد چرخه‌های تکراری پروژه، این ۴ ورک‌فلو در پوشه `.agent/workflows/` تعریف شده‌اند:
+- **`/add-chapter`** (`.agent/workflows/add-chapter.md`): استخراج فصل از ابولعباس، نگارش زیربخش‌به‌زیربخش `full.md`، `quick.md` و `exam-sheet.md` طبق `RULES.md`، ساخت SVG کلیکی با `data-node`، آپدیت `molecules-db.json` و `anki-deck.csv`، بیلد PDFهای دانشگاهی و اجرای کامپایلر وب.
+- **`/make-qbank`** (`.agent/workflows/make-qbank.md`): تولید ۲۰۰ تست سخت و مفهومی در ۱۰ دسته ۲۰ تایی بدون تکرار با `covered.log`، اعتبارسنجی با `validate_qbank.py`، بیلد `qbank.pdf` و سینک وب.
+- **`/qa-check`** (`.agent/workflows/qa-check.md`): اجرای اسکریپت ممیزی E2E (۱۱ تست عملکردی) و اسکرین‌شات خودکار Visual QA روی بیلد پروداکشن (`npm run preview`) در رزولوشن‌های `1920x1080`، `1440x900` و `390x844` در هر دو تم روشن و تاریک و رفع تمام خطاها.
+- **`/publish`** (`.agent/workflows/publish.md`): اجرای کامپایلر وب، `tsc --noEmit`، `npm run build`، بررسی/آپدیت PDFها، کامیت، `push` روی `main`، دیپلوی به GitHub Pages، رصد `gh run watch` و تست سلامت لینک زنده.
