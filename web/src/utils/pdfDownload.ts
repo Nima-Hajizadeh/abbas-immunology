@@ -14,7 +14,7 @@ export const PDF_LAYER_META: PdfLayerMeta[] = [
     key: 'full',
     label: 'جزوه کامل',
     shortLabel: 'جزوه کامل',
-    desc: 'پوشش ۱۰۰٪ متن ابولعباس، شکل‌های ۳۰۰ DPI، دیاگرام‌های SVG رنگی، جداول مقایسه‌ای و کیس‌های بالینی با پاسخنامه.',
+    desc: 'پوشش ۱۰۰٪ متن ابولعباس، شکل‌های رنگی شارپ، دیاگرام‌های SVG برداری، جداول مقایسه‌ای و کیس‌های بالینی با پاسخنامه.',
   },
   {
     key: 'quick',
@@ -52,43 +52,41 @@ export function buildPdfFilename(chapterCode: string, layerKey: PdfLayerKey): st
 }
 
 /**
- * Supports optional GitHub Releases URL override in manifest.json (`pdf_release_urls`)
- * so scaling to 21 chapters avoids bloating the git repository, while falling back
- * seamlessly to synced-data/pdfs/.
+ * Resolve Direct Streaming Download URL for a chapter PDF.
+ * Prefers GitHub Releases (`pdf_release_urls`, which serves `Content-Disposition: attachment`
+ * for instant native browser streaming downloads without navigating away), while using local
+ * `synced-data/pdfs/` on localhost dev/preview or whenever no Release URL is configured.
  */
 export function resolvePdfUrl(chapter: ChapterManifestEntry, layerKey: PdfLayerKey): string {
+  const relPath = chapter.pdf_paths?.[layerKey] || `pdfs/${chapter.code}/${layerKey}.pdf`;
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+
   const releaseUrl = chapter.pdf_release_urls?.[layerKey];
+  if (!isLocalHost && releaseUrl && /^https?:\/\//i.test(releaseUrl)) {
+    return releaseUrl;
+  }
+  if (chapter.pdf_paths?.[layerKey]) {
+    return syncedUrl(relPath);
+  }
   if (releaseUrl && /^https?:\/\//i.test(releaseUrl)) {
     return releaseUrl;
   }
-  const relPath = chapter.pdf_paths?.[layerKey] || `pdfs/${chapter.code}/${layerKey}.pdf`;
   return syncedUrl(relPath);
 }
 
 /**
- * Direct client-side PDF download via fetch -> Blob -> ObjectURL -> <a download>.
- * Never navigates away or opens an external viewer tab.
+ * Trigger an instant native browser streaming download (zero RAM fetch->Blob buffering,
+ * never opens a separate viewer tab).
  */
-export async function downloadPdfDirect(url: string, filename: string): Promise<void> {
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
-  const blob = await res.blob();
-  const pdfBlob =
-    blob.type === 'application/pdf' ? blob : new Blob([blob], { type: 'application/pdf' });
-  const objectUrl = URL.createObjectURL(pdfBlob);
-
-  try {
-    const link = document.createElement('a');
-    link.href = objectUrl;
-    link.download = filename;
-    link.rel = 'noopener';
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  } finally {
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 15000);
-  }
+export function triggerStreamingPdfDownload(url: string, filename: string): void {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.rel = 'noopener';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }

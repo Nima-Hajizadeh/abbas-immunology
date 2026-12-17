@@ -1,4 +1,9 @@
-export type ThemeMode = 'light' | 'dark';
+export type ThemeId = 'warm' | 'light' | 'dark' | 'oled';
+export type ThemeMode = ThemeId;
+export type ReaderFontFamily = 'vazirmatn' | 'bnazanin';
+export type FontSizeKey = 'sm' | 'md' | 'lg' | 'xl';
+export type LineHeightKey = 'compact' | 'comfortable' | 'relaxed';
+export type ContentWidthMode = 'standard' | 'wide' | 'full';
 export type LayerId = 'full' | 'quick' | 'exam-sheet';
 export type PdfLayerKey = 'full' | 'quick' | 'exam-sheet' | 'qbank';
 export type QBankQuestionType = 'clinical' | 'experimental' | 'conceptual' | 'data_analysis';
@@ -17,8 +22,24 @@ export interface AppRoute {
 }
 
 export interface ReaderPrefs {
-  fontSize: 'sm' | 'md' | 'lg';
-  lineHeight: 'compact' | 'comfortable' | 'relaxed';
+  fontSize: FontSizeKey;
+  lineHeight: LineHeightKey;
+}
+
+export interface UserPreferences {
+  theme: ThemeId;
+  lastLightTheme: 'warm' | 'light';
+  lastDarkTheme: 'dark' | 'oled';
+  fontFamily: ReaderFontFamily;
+  fontSize: FontSizeKey;
+  lineHeight: LineHeightKey;
+  contentWidth: ContentWidthMode;
+  defaultTocOpen: boolean;
+  showPomodoro: boolean;
+  pomodoroFocusMins: number;
+  pomodoroBreakMins: number;
+  pomodoroSound: boolean;
+  updatedAt: string;
 }
 
 export interface WebpStats {
@@ -273,15 +294,34 @@ export interface AnnotationRecord {
   layer: LayerId;
   blockId: string;
   selectedText?: string;
+  quoteText?: string;
   note: string;
   color: HighlightColor;
   createdAt: string;
   updatedAt: string;
 }
 
+export interface BookmarkRecord {
+  id: string; // e.g., "bm:ch03:full:heading-1"
+  chapterCode: string;
+  chapterNum: number;
+  layer: LayerId;
+  headingId: string;
+  headingTitle: string;
+  chapterTitle?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UserPrefsRecord {
+  key: string; // e.g., "app_settings"
+  value: UserPreferences;
+  updatedAt: string;
+}
+
 export interface SyncOutboxRecord {
   seq?: number;
-  tableName: 'qbank_attempts' | 'fsrs_cards' | 'study_progress' | 'annotations';
+  tableName: 'qbank_attempts' | 'fsrs_cards' | 'study_progress' | 'annotations' | 'bookmarks' | 'user_prefs';
   recordId: string;
   op: 'put' | 'delete';
   updatedAt: string;

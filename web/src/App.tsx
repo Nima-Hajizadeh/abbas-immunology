@@ -14,15 +14,15 @@ import {
   Settings,
   Sun,
 } from 'lucide-react';
-import type { LayerId, QBankQuestionType, RouteTab, SearchResultItem, ThemeMode } from './types';
+import type { LayerId, QBankQuestionType, RouteTab, SearchResultItem } from './types';
 import { appDb, migrateLegacyLocalStorage } from './db/appDb';
+import { useUserPrefs } from './context/UserPrefsContext';
 import {
   useManifestQuery,
   useMoleculesQuery,
   useQBankIndexQuery,
 } from './hooks/useDataQueries';
 import { useHashRoute } from './utils/router';
-import { getSavedTheme, saveTheme } from './utils/prefs';
 import { toFa } from './utils/bidi';
 import MoleculeModal from './components/MoleculeModal';
 import SearchPalette from './components/SearchPalette';
@@ -46,12 +46,12 @@ const DESKTOP_NAV: { id: RouteTab; label: string; icon: typeof BookOpen }[] = [
   { id: 'pdfs', label: 'دانلود PDFها', icon: FileDown },
   { id: 'molecules', label: 'مولکول‌ها', icon: Dna },
   { id: 'dashboard', label: 'داشبورد', icon: LayoutDashboard },
-  { id: 'settings', label: 'آفلاین و سینک', icon: Settings },
+  { id: 'settings', label: 'تنظیمات و آفلاین', icon: Settings },
 ];
 
 export default function App() {
   const { route, navigate } = useHashRoute();
-  const [theme, setTheme] = useState<ThemeMode>(getSavedTheme);
+  const { prefs, isDark, toggleLightDark } = useUserPrefs();
   const [focusMode, setFocusMode] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
@@ -83,20 +83,6 @@ export default function App() {
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#141619' : '#FAF9F6');
-    }
-    saveTheme(theme);
-  }, [theme]);
 
   // Exit focus mode & clear inspected molecule when switching tabs (including direct hash/back navigation)
   useEffect(() => {
@@ -315,19 +301,21 @@ export default function App() {
                 </kbd>
               </button>
 
-              <div className="hidden sm:block">
-                <PomodoroWidget />
-              </div>
+              {prefs.showPomodoro && (
+                <div className="hidden sm:block">
+                  <PomodoroWidget />
+                </div>
+              )}
 
               <button
                 type="button"
-                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                onClick={toggleLightDark}
                 data-testid="theme-toggle-btn"
                 className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                 aria-label="تغییر تم روشن/تاریک"
-                title={theme === 'dark' ? 'حالت روشن (کاغذی گرم)' : 'حالت تاریک (ذغالی آرام)'}
+                title={isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تاریک'}
               >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
             </div>
           </div>
@@ -354,8 +342,6 @@ export default function App() {
                 targetHeadingId={route.headingId}
                 onSelectChapter={(ch, lyr) => openChapter(ch, lyr || activeLayer)}
                 onChangeLayer={(lyr) => openChapter(selectedChapter, lyr)}
-                theme={theme}
-                onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
                 focusMode={focusMode}
                 onToggleFocusMode={handleToggleFocusMode}
                 onSelectMolecule={(id) => setInspectedMoleculeId(id)}
@@ -395,7 +381,7 @@ export default function App() {
             {route.tab === 'dashboard' && (
               <DashboardView
                 manifest={manifest}
-                onOpenChapter={(ch) => openChapter(ch, 'full')}
+                onOpenChapter={(ch, lyr, hid) => openChapter(ch, lyr || 'full', hid)}
                 onNavigate={handleSelectTab}
                 onPracticeWeakCell={handlePracticeWeakCell}
               />
@@ -436,7 +422,7 @@ export default function App() {
                   <span className="relative inline-flex">
                     <Icon className="w-4 h-4" />
                     {item.badge > 0 && (
-                      <span className="absolute -top-1.5 -left-3.5 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold flex items-center justify-center bg-[var(--accent)] text-[var(--accent-fg)] leading-none">
+                      <span className="absolute -top-1 -left-3 px-1 min-w-[16px] h-3.5 rounded-full text-[9px] font-bold flex items-center justify-center bg-[var(--accent)] text-[var(--accent-fg)] leading-none">
                         {toFa(item.badge > 99 ? '99+' : item.badge)}
                       </span>
                     )}
@@ -469,15 +455,17 @@ export default function App() {
         title="ابزارها و بخش‌های بیشتر"
       >
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-subtle)]">
-            <span className="text-xs font-semibold text-[var(--text-primary)]">تایمر پومودورو</span>
-            <PomodoroWidget />
-          </div>
+          {prefs.showPomodoro && (
+            <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-subtle)]">
+              <span className="text-xs font-semibold text-[var(--text-primary)]">تایمر پومودورو</span>
+              <PomodoroWidget />
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-2">
             {[
               { id: 'molecules' as const, label: 'دیتابیس مولکول‌ها', desc: `${toFa(molecules.length)} مولکول و سایتوکاین`, icon: Dna },
-              { id: 'dashboard' as const, label: 'داشبورد و نقشه حرارتی', desc: 'آمار دقت، نقاط ضعف و نقشه ۲۱ فصل', icon: LayoutDashboard },
-              { id: 'settings' as const, label: 'مدیریت آفلاین و سینک ابری', desc: 'کش آفلاین فصل‌ها، بکاپ JSON، Gist و Supabase', icon: Settings },
+              { id: 'dashboard' as const, label: 'داشبورد، بوکمارک‌ها و نقشه حرارتی', desc: 'آمار دقت، بوکمارک‌ها، نقاط ضعف و نقشه ۲۱ فصل', icon: LayoutDashboard },
+              { id: 'settings' as const, label: 'تنظیمات، آفلاین و سینک ابری', desc: 'شخصی‌سازی تم/فونت، کش آفلاین، بکاپ JSON، Gist و Supabase', icon: Settings },
             ].map((item) => {
               const Icon = item.icon;
               return (

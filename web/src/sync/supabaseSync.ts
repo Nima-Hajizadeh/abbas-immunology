@@ -3,9 +3,11 @@ import { appDb } from '../db/appDb';
 import { buildBackupPayload, mergeBackupPayload, type MergeSummary } from './backupJson';
 import type {
   AnnotationRecord,
+  BookmarkRecord,
   FsrsCardRecord,
   QBankAttemptRecord,
   StudyProgressRecord,
+  UserPrefsRecord,
 } from '../types';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -72,12 +74,14 @@ export async function syncWithSupabase(): Promise<{ merged: MergeSummary; synced
   }
   const userId = userData.user.id;
 
-  // 1. Pull remote rows
-  const [attemptsRes, fsrsRes, progRes, annRes] = await Promise.all([
+  // 1. Pull remote rows (bookmarks & user_prefs degrade gracefully on older schema deployments)
+  const [attemptsRes, fsrsRes, progRes, annRes, bmRes, prefsRes] = await Promise.all([
     client.from('qbank_attempts').select('payload'),
     client.from('fsrs_cards').select('payload'),
     client.from('study_progress').select('payload'),
     client.from('annotations').select('payload'),
+    client.from('bookmarks').select('payload'),
+    client.from('user_prefs').select('payload'),
   ]);
 
   if (attemptsRes.error) throw new Error(attemptsRes.error.message);
@@ -86,7 +90,7 @@ export async function syncWithSupabase(): Promise<{ merged: MergeSummary; synced
   if (annRes.error) throw new Error(annRes.error.message);
 
   const merged = await mergeBackupPayload({
-    schemaVersion: 1,
+    schemaVersion: 2,
     exportedAt: new Date().toISOString(),
     app: 'abbas-immunology-pwa',
     tables: {
@@ -94,6 +98,8 @@ export async function syncWithSupabase(): Promise<{ merged: MergeSummary; synced
       fsrs_cards: (fsrsRes.data || []).map((r) => r.payload as FsrsCardRecord),
       study_progress: (progRes.data || []).map((r) => r.payload as StudyProgressRecord),
       annotations: (annRes.data || []).map((r) => r.payload as AnnotationRecord),
+      bookmarks: bmRes.error ? [] : (bmRes.data || []).map((r) => r.payload as BookmarkRecord),
+      user_prefs: prefsRes.error ? [] : (prefsRes.data || []).map((r) => r.payload as UserPrefsRecord),
     },
   });
 
@@ -158,6 +164,32 @@ export async function syncWithSupabase(): Promise<{ merged: MergeSummary; synced
       { onConflict: 'user_id,annotation_id' }
     );
     if (error) throw new Error(error.message);
+  }
+
+  if (!bmRes.error && (snapshot.tables.bookmarks || []).length > 0) {
+    await client.from('bookmarks').upsert(
+      (snapshot.tables.bookmarks || []).map((row) => ({
+        user_id: userId,
+        bookmark_id: row.id,
+        chapter_code: row.chapterCode,
+        heading_id: row.headingId,
+        payload: row,
+        updated_at: row.updatedAt,
+      })),
+      { onConflict: 'user_id,bookmark_id' }
+    );
+  }
+
+  if (!prefsRes.error && (snapshot.tables.user_prefs || []).length > 0) {
+    await client.from('user_prefs').upsert(
+      (snapshot.tables.user_prefs || []).map((row) => ({
+        user_id: userId,
+        pref_key: row.key,
+        payload: row,
+        updated_at: row.updatedAt,
+      })),
+      { onConflict: 'user_id,pref_key' }
+    );
   }
 
   await appDb.sync_outbox.where('synced').equals(0).modify({ synced: 1 });

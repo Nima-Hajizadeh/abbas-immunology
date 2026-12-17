@@ -100,6 +100,8 @@ export async function syncWithGithubGist(tokenOverride?: string): Promise<{
     fsrsMerged: 0,
     progressMerged: 0,
     annotationsMerged: 0,
+    bookmarksMerged: 0,
+    prefsMerged: 0,
   };
 
   if (gist) {

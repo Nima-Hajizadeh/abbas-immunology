@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, Trash2, FileDown, Flame, Timer, Brain } from 'lucide-react';
-import type { Manifest, QBankQuestionType, RouteTab } from '../types';
-import { appDb, clearAllQBankStats } from '../db/appDb';
+import { ArrowLeft, Trash2, FileDown, Flame, Timer, Brain, Bookmark } from 'lucide-react';
+import type { LayerId, Manifest, QBankQuestionType, RouteTab } from '../types';
+import { appDb, clearAllQBankStats, deleteBookmark } from '../db/appDb';
 import { toFa } from '../utils/bidi';
 
 const TYPE_LABELS: Record<QBankQuestionType, string> = {
@@ -16,7 +16,7 @@ const TYPE_KEYS: QBankQuestionType[] = ['clinical', 'experimental', 'conceptual'
 
 interface DashboardViewProps {
   manifest: Manifest | undefined;
-  onOpenChapter: (chNum: number) => void;
+  onOpenChapter: (chNum: number, layer?: LayerId, headingId?: string) => void;
   onNavigate: (tab: RouteTab) => void;
   onPracticeWeakCell: (chapterCode: string, qType: QBankQuestionType) => void;
 }
@@ -30,6 +30,8 @@ export default function DashboardView({
   const attempts = useLiveQuery(() => appDb.qbank_attempts.toArray(), []) ?? [];
   const fsrsCards = useLiveQuery(() => appDb.fsrs_cards.toArray(), []) ?? [];
   const progressRows = useLiveQuery(() => appDb.study_progress.toArray(), []) ?? [];
+  const bookmarks =
+    useLiveQuery(() => appDb.bookmarks.orderBy('updatedAt').reverse().toArray(), []) ?? [];
 
   const chapters = manifest?.chapters || [];
   const processedChapters = useMemo(() => chapters.filter((c) => c.processed), [chapters]);
@@ -350,6 +352,72 @@ export default function DashboardView({
           </button>
         </section>
       </div>
+
+      {/* Saved Study Bookmarks Card */}
+      <section
+        className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3.5"
+        data-testid="dashboard-bookmarks"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="space-y-0.5">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+              <Bookmark className="w-4 h-4 text-[var(--accent)]" />
+              بوکمارک‌های مطالعه شما ({toFa(bookmarks.length)})
+            </h3>
+            <p className="text-xs text-[var(--text-muted)]">
+              با یک کلیک دقیقاً به همان زیربخش و محل نشانه‌گذاری‌شده در جزوه برگردید.
+            </p>
+          </div>
+        </div>
+
+        {bookmarks.length === 0 ? (
+          <div className="rounded-xl bg-[var(--bg-subtle)]/55 p-4 text-xs text-[var(--text-muted)] leading-6">
+            هنوز بخشی را بوکمارک نکرده‌اید. کنار هر تیتر در صفحه مطالعه روی آیکون بوکمارک کلیک کنید تا اینجا ثبت شود.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {bookmarks.map((bm) => (
+              <div
+                key={bm.id}
+                data-testid="dashboard-bookmark-item"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)]/70 p-3.5 flex items-start justify-between gap-2.5"
+              >
+                <div className="min-w-0 space-y-1 flex-1">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[var(--accent-text)] font-semibold">
+                    <span>فصل {toFa(bm.chapterNum)}</span>
+                    {bm.chapterTitle && (
+                      <span className="text-[var(--text-muted)] font-normal truncate">
+                        · {bm.chapterTitle}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs font-semibold text-[var(--text-primary)] leading-6 line-clamp-2">
+                    {bm.headingTitle}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenChapter(bm.chapterNum, bm.layer, bm.headingId)}
+                    data-testid={`dashboard-jump-bm-${bm.headingId}`}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-text)] hover:underline pt-1"
+                  >
+                    <span>رفتن به بوکمارک</span>
+                    <ArrowLeft className="w-3 h-3" />
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void deleteBookmark(bm.id)}
+                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--bg-subtle)] shrink-0"
+                  title="حذف بوکمارک"
+                  aria-label="حذف بوکمارک"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Full 21-Chapter Roadmap */}
       <section className="space-y-3">

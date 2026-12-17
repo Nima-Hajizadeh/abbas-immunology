@@ -12,7 +12,7 @@ updated_at: "2026-12-16"
 
 - **اعداد طلایی فصل ۳:** سلکتین‌ها: میل پایین (<span dir="ltr">Kd ~ 100 μM</span>، fast off-rate) • E-selectin: ۱–۲ ساعت (TNF/IL-1/LPS) در برابر P-selectin: دقیقه‌ای از گرانول (Histamine/Thrombin) • ۲۴ اینتگرین (۱۸ α × ۸ β) • ۴۸ کموکاین (۸–۱۰ kD، ۴ سیستئین)؛ ۱۰ CCR، ۷ CXCR (<span dir="ltr">1–6, 8</span>)، ۴ ACKR • نوتروفیل غالب ۲۴–۴۸ ساعت اول • ورود Naive T به LN: تا <span dir="ltr">25×10^9</span> سلول/روز (~۱ گره/روز) • سرعت T روی FRC: <span dir="ltr">12 μm/min</span>؛ هر DC ≈ ۸۵ T/دقیقه • اقامت LN: Naive ≈ **۱۲ ساعت** (تا ۲۴ ساعت)؛ Activated ≈ **۳ روز** • طحال: ~۵۰٪ لنفوسیت‌های خون در ۲۴ ساعت.
 - **موتیف‌های حیاتی:** **<span dir="ltr">ELR+</span>** در CXC (CXCL1، CXCL8) ← نوتروفیل؛ **<span dir="ltr">ELR−</span>** در CXC (CXCL9/10/12/13) ← لنفوسیت • **<span dir="ltr">DRYLAIV</span>** در TM3 تمام GPCRهای کموکاینی (اتصال G-protein) • **<span dir="ltr">ACKR1 (DARC)</span>** بدون G-protein: بافر کموکاین روی RBC + ترانس‌سیتوز در ونول پس‌مویرگی.
-- **کمواترکتانت‌های غیرکموکاینی (همگی GPCR):** <span dir="ltr">C3a</span>، <span dir="ltr">C5a</span>، <span dir="ltr">5-HIAA</span> (متابولیت سروتونین پلاکت)، <span dir="ltr">LTB4</span>، <span dir="ltr">S1P</span> و <span dir="ltr">Oxysterols</span> (سازمان‌دهی مرکز زایای B).
+- **کمواترکتانت‌های غیرکموکاینی (همگی GPCR):** <span dir="ltr">C3a</span>، <span dir="ltr">C5a</span>، <span dir="ltr">5-HIAA</span> (متابولیت سروتونین پلاکت)، <span dir="ltr">LTB4</span>، <span dir="ltr">S1P</span> و <span dir="ltr">Oxysterols</span> (سازمان‌دهی Germinal Center B).
 
 ### جدول متراکم آبشار مهاجرت، نقص‌های LAD و کدهای هومینگ بافتی
 

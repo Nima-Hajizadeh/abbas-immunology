@@ -120,6 +120,33 @@ def _has_balanced_parens(text: str) -> bool:
     return depth == 0
 
 
+_NOWRAP_HYPHEN_RE = re.compile(rf"^[A-Za-z0-9{_GREEK_CHARS}()'+/.]+[-\u2013\u2212/][A-Za-z0-9{_GREEK_CHARS}()'+/.]+$")
+_NOWRAP_NUM_UNIT_RE = re.compile(
+    rf"^(?:~|≈|≤|≥|<|>)?\d+(?:[.,]\d+)?(?:\s*[×x]\s*10\^\d+)?\s*(?:[μµmkncdp]?[mMgGLlMs]|kDa?|µm/min|μm/min|mm/h|DPI|%|cells?/min|cells?/day|h|hr|min|sec|ms)(?:/[A-Za-z]+)?$"
+)
+_SHORT_PAREN_TOKEN_RE = re.compile(rf"^\([A-Za-z0-9{_GREEK_CHARS}\-\u2013+/. ]{{2,18}}\)$")
+
+
+def _should_nowrap_en_term(phrase: str) -> bool:
+    """Return True for short hyphenated/slashed identifiers and number+unit pairs that must not line-break."""
+    s = phrase.strip()
+    if not s or len(s) > 24:
+        return False
+    if _NOWRAP_NUM_UNIT_RE.match(s):
+        return True
+    if _SHORT_PAREN_TOKEN_RE.match(s) and len(s.split()) <= 2:
+        return True
+    if " " not in s and ("\t" not in s):
+        if _NOWRAP_HYPHEN_RE.match(s):
+            return True
+        if len(s) <= 14 and re.search(rf"[0-9+\-\u2212/{_GREEK_CHARS}]", s):
+            return True
+    return False
+
+
+_INLINE_HYPHEN_ATOM_RE = re.compile(rf"(?<![A-Za-z0-9_{_GREEK_CHARS}])([A-Za-z0-9{_GREEK_CHARS}]+[-\u2013\u2212][A-Za-z0-9{_GREEK_CHARS}]+)(?![A-Za-z0-9_{_GREEK_CHARS}])")
+
+
 def _wrap_ltr_tokens_unescaped(raw_text: str) -> str:
     parts: list[str] = []
     last = 0
@@ -132,7 +159,15 @@ def _wrap_ltr_tokens_unescaped(raw_text: str) -> str:
         if m.start() > last:
             parts.append(html.escape(raw_text[last : m.start()], quote=False))
         tok = _format_sci_exponents(html.escape(phrase, quote=False))
-        parts.append(f'<span class="en-term" dir="ltr">{tok}</span>')
+        is_nw = _should_nowrap_en_term(phrase)
+        if not is_nw and "-" in phrase:
+            # Keep short hyphenated sub-tokens (e.g., E-selectin, P-selectin, ICAM-1) intact inside longer phrases
+            tok = _INLINE_HYPHEN_ATOM_RE.sub(
+                lambda hm: f'<span class="en-nowrap">{hm.group(1)}</span>' if len(hm.group(1)) <= 18 else hm.group(1),
+                tok,
+            )
+        cls = "en-term en-nowrap" if is_nw else "en-term"
+        parts.append(f'<span class="{cls}" dir="ltr">{tok}</span>')
         last = m.end()
     if last < len(raw_text):
         parts.append(html.escape(raw_text[last:], quote=False))
@@ -481,10 +516,13 @@ def convert_inline_code_to_en_term(soup: BeautifulSoup) -> None:
     for code_el in list(soup.find_all("code")):
         if code_el.find_parent("pre") is not None:
             continue
-        span = soup.new_tag("span")
-        span["class"] = ["en-term"]
-        span["dir"] = "ltr"
         inner_text = code_el.get_text()
+        span = soup.new_tag("span")
+        classes = ["en-term"]
+        if _should_nowrap_en_term(inner_text):
+            classes.append("en-nowrap")
+        span["class"] = classes
+        span["dir"] = "ltr"
         if SCI_EXP_RE.search(inner_text):
             frag = BeautifulSoup(_format_sci_exponents(html.escape(inner_text, quote=False)), "html.parser")
             span.append(frag)
@@ -494,13 +532,17 @@ def convert_inline_code_to_en_term(soup: BeautifulSoup) -> None:
 
 
 def normalize_existing_ltr_spans(soup: BeautifulSoup) -> None:
-    """Ensure any manual <span dir="ltr"> also carries class="en-term" and formatted 10^N."""
+    """Ensure any manual <span dir="ltr"> carries class="en-term" (+ en-nowrap when appropriate)."""
     for sp in list(soup.find_all("span")):
         if str(sp.get("dir", "")).lower() == "ltr":
             classes = list(sp.get("class") or [])
+            if "heading-en-sub" in classes:
+                continue
             if "en-term" not in classes:
                 classes.append("en-term")
-                sp["class"] = classes
+            if "en-nowrap" not in classes and _should_nowrap_en_term(sp.get_text()):
+                classes.append("en-nowrap")
+            sp["class"] = classes
 
 
 def auto_isolate_ltr_in_soup(soup: BeautifulSoup) -> None:
@@ -596,7 +638,8 @@ def auto_link_molecules_in_soup(
                 parts.append(html.escape(raw[last : m.start()], quote=False))
 
             dir_attr = "" if inside_ltr else ' dir="ltr"'
-            cls_attr = "mol-link" if inside_ltr else "mol-link en-term"
+            nowrap_cls = " en-nowrap" if len(token) <= 22 else ""
+            cls_attr = f"mol-link{nowrap_cls}" if inside_ltr else f"mol-link en-term{nowrap_cls}"
             escaped_tok = html.escape(token, quote=False)
             parts.append(
                 f'<span class="{cls_attr}" role="button" tabindex="0" '
@@ -690,12 +733,149 @@ def transform_figures_and_tables(
         img["loading"] = "lazy"
         img["decoding"] = "async"
 
-    # Wrap tables in .table-scroll
+    # Wrap tables in .table-scroll and annotate cells with data-label for mobile stacked cards (<768px)
     for tbl in list(soup.find_all("table")):
+        headers: list[str] = []
+        thead = tbl.find("thead")
+        header_row = thead.find("tr") if thead else tbl.find("tr")
+        if header_row:
+            for th in header_row.find_all(["th", "td"]):
+                headers.append(re.sub(r"\s+", " ", th.get_text(" ", strip=True)).strip())
+
+        if headers:
+            tbl_classes = list(tbl.get("class") or [])
+            if "mobile-card-table" not in tbl_classes:
+                tbl_classes.append("mobile-card-table")
+                tbl["class"] = tbl_classes
+            tbody = tbl.find("tbody") or tbl
+            for tr in tbody.find_all("tr", recursive=False):
+                cells = tr.find_all("td", recursive=False)
+                for idx, td in enumerate(cells):
+                    td["data-col-idx"] = str(idx)
+                    if idx < len(headers) and headers[idx]:
+                        td["data-label"] = headers[idx]
+
         if tbl.parent and isinstance(tbl.parent, Tag) and "table-scroll" in (tbl.parent.get("class") or []):
             continue
         wrapper = soup.new_tag("div", attrs={"class": "table-scroll"})
         tbl.wrap(wrapper)
+
+
+_LONG_EN_SUBTITLE_RE = re.compile(
+    r"^(.*?)\s*\(([A-Za-z][A-Za-z0-9\s:&/\-–—,+.'α-ωΑ-Ω]{10,})\)\s*$"
+)
+_SHORT_EN_PAREN_RE = re.compile(
+    r"\(([A-Za-z0-9][A-Za-z0-9\s\-–/+.,&α-ωΑ-Ω]{1,22})\)"
+)
+_BOOKMARK_ICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" '
+    'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+    'aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>'
+)
+
+
+def enhance_headings_in_soup(
+    soup: BeautifulSoup,
+    heading_counter: list[int] | None,
+    headings_out: list[dict[str, Any]] | None,
+) -> None:
+    """
+    1. Assign sequential IDs to h2/h3 for Mini TOC and smart bookmarks.
+    2. Split long trailing English parenthetical subtitles onto a clean LTR sub-line
+       so RTL/LTR parentheses never split or mirror on narrow mobile viewports.
+    3. Isolate short English parenthetical acronyms like (HEVs) or (Table 3.1) with
+       parentheses inside an LTR nowrap span.
+    4. Attach a clean inline bookmark button on every h2/h3 heading.
+    """
+    for h_el in soup.find_all(["h2", "h3", "h4"]):
+        clean_title = re.sub(r"\s+", " ", h_el.get_text(" ", strip=True)).strip()
+        hid: str | None = None
+        if h_el.name in ("h2", "h3") and heading_counter is not None and headings_out is not None:
+            heading_counter[0] += 1
+            hid = f"heading-{heading_counter[0]}"
+            h_el["id"] = hid
+            headings_out.append({
+                "id": hid,
+                "level": int(h_el.name[1]),
+                "title": clean_title,
+            })
+
+        # Split long trailing English parenthetical subtitle (2+ words, non-Table/Fig) onto clean sub-line
+        en_subtitle: str | None = None
+        if len(list(h_el.children)) == 1 and isinstance(h_el.contents[0], NavigableString):
+            raw_h = str(h_el.contents[0]).strip()
+            m_sub = _LONG_EN_SUBTITLE_RE.match(raw_h)
+            if m_sub:
+                fa_part = m_sub.group(1).strip()
+                en_part = m_sub.group(2).strip()
+                if (
+                    fa_part
+                    and " " in en_part
+                    and not re.match(r"^(?:Table|Fig\.?)\s+\d", en_part, re.IGNORECASE)
+                    and not re.search(r"[\u0600-\u06FF]", en_part)
+                ):
+                    en_subtitle = en_part
+                    h_el.clear()
+                    h_el.append(NavigableString(fa_part))
+
+        # Wrap short inline English parentheticals like (HEVs), (DCs), (Table 3.1) WITH their parens in LTR
+        for tnode in list(h_el.find_all(string=True)):
+            if type(tnode) is not NavigableString:
+                continue
+            if any(isinstance(p, Tag) and str(p.get("dir", "")).lower() == "ltr" for p in tnode.parents):
+                continue
+            raw_t = str(tnode)
+            if not _SHORT_EN_PAREN_RE.search(raw_t):
+                continue
+            parts: list[str] = []
+            last = 0
+            for pm in _SHORT_EN_PAREN_RE.finditer(raw_t):
+                inner = pm.group(1).strip()
+                if re.search(r"[\u0600-\u06FF]", inner):
+                    continue
+                if pm.start() > last:
+                    parts.append(html.escape(raw_t[last : pm.start()], quote=False))
+                nowrap = " en-nowrap" if len(inner) <= 18 else ""
+                parts.append(
+                    f'<span class="en-term{nowrap}" dir="ltr">({html.escape(inner, quote=False)})</span>'
+                )
+                last = pm.end()
+            if last > 0:
+                if last < len(raw_t):
+                    parts.append(html.escape(raw_t[last:], quote=False))
+                tnode.replace_with(BeautifulSoup("".join(parts), "html.parser"))
+
+        if en_subtitle:
+            sub_span = soup.new_tag("span", attrs={"class": "heading-en-sub", "dir": "ltr"})
+            sub_span.string = en_subtitle
+            h_el.append(sub_span)
+
+        # Wrap heading content and attach bookmark button for h2/h3
+        if hid is not None:
+            existing_children = list(h_el.contents)
+            main_div = soup.new_tag("span", attrs={"class": "heading-main"})
+            for child in existing_children:
+                main_div.append(child.extract())
+            bm_btn = soup.new_tag(
+                "button",
+                attrs={
+                    "type": "button",
+                    "class": "heading-bookmark-btn",
+                    "data-bookmark-heading": hid,
+                    "data-bookmark-title": clean_title,
+                    "title": "بوکمارک این بخش",
+                    "aria-label": f"بوکمارک بخش {clean_title}",
+                    "aria-pressed": "false",
+                },
+            )
+            bm_btn.append(BeautifulSoup(_BOOKMARK_ICON_SVG, "html.parser"))
+            h_el.clear()
+            h_classes = list(h_el.get("class") or [])
+            if "has-bookmark-ctl" not in h_classes:
+                h_classes.append("has-bookmark-ctl")
+            h_el["class"] = h_classes
+            h_el.append(main_div)
+            h_el.append(bm_btn)
 
 
 def render_md_fragment(
@@ -720,26 +900,22 @@ def render_md_fragment(
     raw_html = md_renderer.renderInline(md_text.strip()) if inline else md_renderer.render(md_text.strip())
     soup = BeautifulSoup(raw_html, "html.parser")
 
-    # 1. Assign sequential IDs to h2/h3 for Mini TOC
-    if heading_counter is not None and headings_out is not None:
-        for h_el in soup.find_all(["h2", "h3"]):
-            heading_counter[0] += 1
-            hid = f"heading-{heading_counter[0]}"
-            h_el["id"] = hid
-            clean_title = re.sub(r"\s+", " ", h_el.get_text(" ", strip=True)).strip()
-            headings_out.append({
-                "id": hid,
-                "level": int(h_el.name[1]),
-                "title": clean_title,
-            })
+    # 1. Enhance headings: sequential IDs for TOC, split long English subtitles, isolate short parens, attach bookmark control
+    if not inline:
+        enhance_headings_in_soup(soup, heading_counter, headings_out)
 
-    # 2. Assign stable data-block-id on top-level prose paragraphs/lists for annotations
+    # 2. Assign stable data-block-id on prose paragraphs, blockquotes, and list items for highlights & notes
     if block_prefix and para_counter is not None and not inline:
-        for el in soup.find_all(["p", "blockquote"], recursive=False):
-            # Don't tag standalone image paragraphs (they become figures)
-            children = [c for c in el.contents if not (isinstance(c, NavigableString) and not str(c).strip())]
-            if len(children) == 1 and isinstance(children[0], Tag) and children[0].name == "img":
+        for el in soup.find_all(["p", "blockquote", "li"]):
+            if el.find_parent(["table", "figure", "figcaption", "button"]) is not None:
                 continue
+            # Don't tag standalone image paragraphs (they become figures)
+            if el.name == "p":
+                children = [c for c in el.contents if not (isinstance(c, NavigableString) and not str(c).strip())]
+                if len(children) == 1 and isinstance(children[0], Tag) and children[0].name == "img":
+                    continue
+                if el.find_parent("li") is not None:
+                    continue
             para_counter[0] += 1
             el["data-block-id"] = f"{block_prefix}-p{para_counter[0]:03d}"
 
@@ -759,7 +935,19 @@ def render_md_fragment(
 
     out_html = str(soup)
 
-    # 6. OCR handwritten review chip
+    # 6. Anchor Persian commas adjacent to LTR spans with RLM (\u200f) so iOS WebKit never reverses comma + space
+    out_html = re.sub(
+        r'(</span>)\s*،\s*(<span\b[^>]*dir=["\']ltr["\'])',
+        lambda m: f"{m.group(1)}\u200f،\u200f {m.group(2)}",
+        out_html,
+    )
+    out_html = re.sub(
+        r'(</span>)\s*،(\s)',
+        lambda m: f"{m.group(1)}\u200f،\u200f{m.group(2)}",
+        out_html,
+    )
+
+    # 7. OCR handwritten review chip
     out_html = out_html.replace(
         "[نیاز به بررسی دست‌خط]",
         '<span class="ocr-review-chip">⚠ نیاز به بررسی دست‌خط</span>',
@@ -1264,13 +1452,15 @@ def main() -> int:
                 json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
             )
 
-            # Calculate deterministic offline bundle URLs & exact byte size
+            # Calculate deterministic offline bundle URLs & exact byte size (NEVER include PDFs!)
             offline_rel_candidates = [f"chapters/{code}.json"]
             if q_count > 0:
                 offline_rel_candidates.append(f"qbank/{code}.json")
             offline_rel_candidates.extend(sorted(chapter_assets))
 
             for rel_u in offline_rel_candidates:
+                if rel_u.lower().endswith(".pdf") or "/pdfs/" in rel_u.lower():
+                    continue
                 fp = SYNC_DIR / rel_u
                 if fp.exists() and fp.is_file():
                     offline_urls.append(rel_u)

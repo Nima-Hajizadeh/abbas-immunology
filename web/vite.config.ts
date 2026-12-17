@@ -67,8 +67,15 @@ export default defineConfig({
         globIgnores: ['**/synced-data/pdfs/**', '**/synced-data/assets/book-figures/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: `${BASE_PATH}index.html`,
+        navigateFallbackDenylist: [/\/pdfs\//i, /\.pdf(\?.*)?$/i],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            // Never intercept or buffer PDF streaming downloads inside Service Worker
+            urlPattern: ({ url }) =>
+              url.pathname.includes('/pdfs/') || url.pathname.toLowerCase().endsWith('.pdf'),
+            handler: 'NetworkOnly',
+          },
           {
             urlPattern: ({ url }) =>
               url.pathname.includes('/assets/') &&

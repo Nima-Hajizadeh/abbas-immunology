@@ -6,10 +6,15 @@ description: کامپایل وب، تست تایپ و بیلد پروداکشن�
 
 این ورک‌فلو فرآیند کامل آماده‌سازی، بیلد، انتشار و تست سلامت نسخه زنده آنلاین را انجام می‌دهد.
 
-## ۱. به‌روزرسانی داده‌ها، PDFها و کامپایلر وب
-1. در صورت ویرایش هر فصل یا بانک تست، ابتدا PDFهای تغییریافته را با `.venv/bin/python scripts/build_pdf.py --chapter X` (یا `--all`) به‌روز کن.
+## ۱. به‌روزرسانی داده‌ها، PDFها (با آپلود در GitHub Releases) و کامپایلر وب
+1. در صورت ویرایش هر فصل یا بانک تست، ابتدا PDFهای بهینه و کم‌حجم‌شده را با `.venv/bin/python scripts/build_pdf.py --chapter X` (یا `--all`) به‌روز کن.
+2. آپلود PDFها در GitHub Release (`pdfs-latest`) برای دانلود مستقیم جریانی با هدر `Content-Disposition: attachment` و آپدیت خودکار `data/pdf-releases.json`:
+   ```bash
+   export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+   .venv/bin/python scripts/publish_pdf_releases.py
+   ```
 // turbo
-2. اجرای کامپایلر وب و تأیید سلامت خروجی‌ها:
+3. اجرای کامپایلر وب و تأیید سلامت خروجی‌ها:
    ```bash
    .venv/bin/python scripts/sync_web_data.py
    .venv/bin/python scripts/verify_web_compile.py

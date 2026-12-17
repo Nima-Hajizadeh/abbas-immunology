@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Molecule } from '../types';
+import { useScrollLock } from '../hooks/useScrollLock';
 import BottomSheet from './BottomSheet';
 import MoleculeDetailContent from './MoleculeDetailContent';
 
@@ -37,6 +38,8 @@ export default function MoleculeModal({
   }, [molecule, fallbackId, onClose]);
 
   const open = Boolean(molecule || fallbackId);
+  useScrollLock(open && !isMobile);
+
   if (!open) return null;
 
   const title = molecule ? molecule.name : fallbackId || '';
@@ -67,7 +70,8 @@ export default function MoleculeModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px] animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px] animate-fade-in"
+      style={{ touchAction: 'none', overscrollBehavior: 'none' }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -96,7 +100,10 @@ export default function MoleculeModal({
           </button>
         </div>
 
-        <div className="p-6 max-h-[75vh] overflow-y-auto">
+        <div
+          className="p-6 max-h-[75vh] overflow-y-auto overscroll-contain"
+          style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}
+        >
           <MoleculeDetailContent
             molecule={molecule}
             fallbackId={fallbackId}

@@ -68,6 +68,19 @@ function formatScientificSuperscripts(text: string): string {
   return text.replace(/(?<![0-9])10\^(\d+)/g, '10<sup>$1</sup>');
 }
 
+const NOWRAP_HYPHEN_RE = new RegExp(`^[${ALNUM_GREEK}()'+/.]+[-\\u2013\\u2212/][${ALNUM_GREEK}()'+/.]+$`);
+const NOWRAP_NUM_UNIT_RE =
+  /^(?:~|≈|≤|≥|<|>)?\d+(?:[.,]\d+)?(?:\s*[×x]\s*10\^\d+)?\s*(?:[μµmkncdp]?[mMgGLlMs]|kDa?|µm\/min|μm\/min|mm\/h|DPI|%|cells?\/min|cells?\/day|h|hr|min|sec|ms)(?:\/[A-Za-z]+)?$/;
+
+function shouldNowrapToken(phrase: string): boolean {
+  const s = phrase.trim();
+  if (!s || s.length > 24) return false;
+  if (NOWRAP_NUM_UNIT_RE.test(s)) return true;
+  if (!/\s/.test(s) && NOWRAP_HYPHEN_RE.test(s)) return true;
+  if (!/\s/.test(s) && s.length <= 14 && /[0-9+\-\u2212/αβγδεκμµλζ]/.test(s)) return true;
+  return false;
+}
+
 function wrapLtrTokens(textSegment: string): string {
   return textSegment.replace(LTR_IMMUNO_TERM_RE, (full, entity: string | undefined, phrase: string | undefined) => {
     if (entity) return entity;
@@ -75,7 +88,8 @@ function wrapLtrTokens(textSegment: string): string {
     if (!HAS_LETTER_OR_SCI_RE.test(phrase)) return phrase;
     if (phrase.length < 2) return phrase;
     if (!hasBalancedParens(phrase)) return phrase;
-    return `<span class="en-term" dir="ltr">${formatScientificSuperscripts(phrase)}</span>`;
+    const cls = shouldNowrapToken(phrase) ? 'en-term en-nowrap' : 'en-term';
+    return `<span class="${cls}" dir="ltr">${formatScientificSuperscripts(phrase)}</span>`;
   });
 }
 
@@ -106,6 +120,10 @@ export function formatBidiPlainText(text: string | null | undefined, preserveNew
   if (last < raw.length) {
     out += wrapLtrTokens(escapeHtml(raw.slice(last)));
   }
+
+  // Anchor Persian comma adjacent to LTR spans with RLM so iOS WebKit preserves comma+space order
+  out = out.replace(/(<\/span>)\s*،\s*(<span\b[^>]*dir="ltr")/g, '$1\u200f،\u200f $2');
+  out = out.replace(/(<\/span>)\s*،(\s)/g, '$1\u200f،\u200f$2');
 
   return preserveNewlines ? out.replace(/\n/g, '<br/>') : out;
 }

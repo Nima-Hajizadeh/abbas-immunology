@@ -4,8 +4,11 @@
 
 /* Local Vazirmatn & B Nazanin WOFF2 @font-face rules are injected in main.tsx via import.meta.env.BASE_URL */
 
-/* Eye-Comfort Editorial Color Tokens (Notion / Medium / Apple Books) */
-:root {
+/* ============================================================================
+   4 Curated Eye-Comfort Themes (Warm Paper [Default], Crisp Light, Refined Dark, OLED)
+   ============================================================================ */
+:root,
+:root[data-theme='warm'] {
   --bg-page: #FAF9F6;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F3F1EB;
@@ -29,32 +32,105 @@
   --success-bg: #EFF7F2;
   --danger: #B54747;
   --danger-bg: #FBF1F1;
+  --media-canvas: #FFFFFF;
+  --hl-amber-bg: rgba(217, 173, 76, 0.22);
+  --hl-teal-bg: rgba(59, 122, 117, 0.18);
+  --hl-rose-bg: rgba(181, 71, 71, 0.16);
+  --hl-slate-bg: rgba(59, 82, 107, 0.15);
 }
 
-.dark {
-  --bg-page: #141619;
-  --bg-surface: #1A1D21;
-  --bg-subtle: #20242A;
-  --bg-hover: #272C33;
-  --text-primary: #D5D9E0;
-  --text-secondary: #98A1AE;
-  --text-muted: #6E7683;
-  --border-subtle: #272B33;
-  --border-strong: #353B45;
-  --accent: #8FA8C8;
-  --accent-fg: #11161C;
-  --accent-soft: #1E2630;
-  --accent-text: #B4C8E2;
-  --trap-bar: #C89B54;
-  --trap-bg: #1F1C16;
-  --pearl-bar: #5AA099;
-  --pearl-bg: #162120;
-  --glance-bar: #5A6370;
-  --glance-bg: #1B1E23;
-  --success: #58A87E;
-  --success-bg: #16231C;
-  --danger: #D47272;
-  --danger-bg: #26191A;
+:root[data-theme='light'] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --accent: #2E4A6B;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #EFF6FF;
+  --accent-text: #1E3A5F;
+  --trap-bar: #B47B2B;
+  --trap-bg: #FFFBEB;
+  --pearl-bar: #0F766E;
+  --pearl-bg: #F0FDFA;
+  --glance-bar: #64748B;
+  --glance-bg: #F8FAFC;
+  --success: #15803D;
+  --success-bg: #F0FDF4;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --media-canvas: #FFFFFF;
+  --hl-amber-bg: rgba(234, 179, 8, 0.22);
+  --hl-teal-bg: rgba(20, 184, 166, 0.18);
+  --hl-rose-bg: rgba(244, 63, 94, 0.16);
+  --hl-slate-bg: rgba(71, 85, 105, 0.15);
+}
+
+.dark,
+:root[data-theme='dark'] {
+  --bg-page: #0F1216;
+  --bg-surface: #161B22;
+  --bg-subtle: #1D242D;
+  --bg-hover: #252E3A;
+  --text-primary: #E6EDF3;
+  --text-secondary: #9DA9B8;
+  --text-muted: #768394;
+  --border-subtle: #28313E;
+  --border-strong: #394658;
+  --accent: #7DA6D8;
+  --accent-fg: #0D1218;
+  --accent-soft: rgba(125, 166, 216, 0.14);
+  --accent-text: #AECBEF;
+  --trap-bar: #E0A94F;
+  --trap-bg: rgba(224, 169, 79, 0.09);
+  --pearl-bar: #54B8AD;
+  --pearl-bg: rgba(84, 184, 173, 0.09);
+  --glance-bar: #7D8B9D;
+  --glance-bg: rgba(125, 139, 157, 0.09);
+  --success: #5AC18E;
+  --success-bg: rgba(90, 193, 142, 0.12);
+  --danger: #E07A7A;
+  --danger-bg: rgba(224, 122, 122, 0.12);
+  --media-canvas: #E8EDF2;
+  --hl-amber-bg: rgba(224, 169, 79, 0.24);
+  --hl-teal-bg: rgba(84, 184, 173, 0.22);
+  --hl-rose-bg: rgba(224, 122, 122, 0.22);
+  --hl-slate-bg: rgba(125, 166, 216, 0.22);
+}
+
+:root[data-theme='oled'] {
+  --bg-page: #000000;
+  --bg-surface: #0D1014;
+  --bg-subtle: #151A21;
+  --bg-hover: #1E2530;
+  --text-primary: #E9EFF5;
+  --text-secondary: #9CA8B7;
+  --text-muted: #727F90;
+  --border-subtle: #202732;
+  --border-strong: #313C4C;
+  --accent: #82ACE0;
+  --accent-fg: #06090D;
+  --accent-soft: rgba(130, 172, 224, 0.15);
+  --accent-text: #B4D0F2;
+  --trap-bar: #E5B25D;
+  --trap-bg: rgba(229, 178, 93, 0.1);
+  --pearl-bar: #5BC4B8;
+  --pearl-bg: rgba(91, 196, 184, 0.1);
+  --glance-bar: #7E8C9E;
+  --glance-bg: rgba(126, 140, 158, 0.1);
+  --success: #60C995;
+  --success-bg: rgba(96, 201, 149, 0.13);
+  --danger: #E58282;
+  --danger-bg: rgba(229, 130, 130, 0.13);
+  --media-canvas: #E4E9EE;
+  --hl-amber-bg: rgba(229, 178, 93, 0.26);
+  --hl-teal-bg: rgba(91, 196, 184, 0.24);
+  --hl-rose-bg: rgba(229, 130, 130, 0.24);
+  --hl-slate-bg: rgba(130, 172, 224, 0.24);
 }
 
 @layer base {
@@ -66,6 +142,11 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     max-width: 100%;
+  }
+
+  html[data-font='bnazanin'] .abbas-prose {
+    font-family: 'B Nazanin', 'Vazirmatn', 'Tahoma', serif;
+    letter-spacing: 0;
   }
 
   body {
@@ -88,6 +169,11 @@
     border: none;
     padding: 0;
   }
+
+  /* Keep short hyphenated identifiers (E-selectin, ICAM-2, LFA-1) & number+unit (12 μm/min) intact */
+  .en-nowrap {
+    white-space: nowrap;
+  }
 }
 
 /* =========================================================
@@ -95,7 +181,7 @@
    ========================================================= */
 .mol-link {
   cursor: pointer;
-  border-bottom: 1px dotted color-mix(in srgb, var(--accent) 45%, transparent);
+  border-bottom: 1px dotted color-mix(in srgb, var(--accent) 52%, transparent);
   transition: color 140ms ease, border-color 140ms ease;
 }
 
@@ -118,6 +204,13 @@
   overflow-wrap: break-word;
 }
 
+.abbas-prose h1,
+.abbas-prose h2,
+.abbas-prose h3,
+.abbas-prose h4 {
+  text-wrap: balance;
+}
+
 .abbas-prose h1 {
   font-size: 1.55em;
   font-weight: 700;
@@ -130,12 +223,12 @@
 }
 
 .abbas-prose h2 {
-  font-size: 1.32em;
+  font-size: 1.3em;
   font-weight: 700;
   color: var(--text-primary);
   margin-top: 2.6rem;
   margin-bottom: 1rem;
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border-subtle);
   line-height: 1.5;
   scroll-margin-top: 5.5rem;
@@ -158,6 +251,75 @@
   margin-top: 1.4rem;
   margin-bottom: 0.5rem;
   line-height: 1.55;
+}
+
+/* Bilingual Heading Subtitle Line + Smart Bookmark Ribbon */
+.abbas-prose h2.has-bookmark-ctl,
+.abbas-prose h3.has-bookmark-ctl {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  position: relative;
+}
+
+.abbas-prose .heading-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.abbas-prose .heading-en-sub {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+  font-size: 0.72em;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  line-height: 1.45;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Arial', sans-serif;
+}
+
+.abbas-prose .heading-bookmark-btn {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  padding: 0.32rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.abbas-prose h2:hover .heading-bookmark-btn,
+.abbas-prose h3:hover .heading-bookmark-btn,
+.abbas-prose .heading-bookmark-btn:focus-visible {
+  opacity: 1;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.abbas-prose .heading-bookmarked {
+  border-right: 3px solid var(--accent);
+  padding-right: 0.75rem;
+  border-radius: 0.25rem 0 0 0.25rem;
+  background: linear-gradient(to left, var(--accent-soft), transparent 72%);
+}
+
+.abbas-prose .heading-bookmarked .heading-bookmark-btn {
+  opacity: 1;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.abbas-prose .heading-bookmarked .heading-bookmark-btn svg {
+  fill: currentColor;
 }
 
 .abbas-prose p {
@@ -240,7 +402,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* User Highlights & Annotation Mode */
+/* User Highlights (Both Block-Level & Exact Inline Selection Marks) */
 .annotation-mode-active [data-block-id] {
   cursor: pointer;
   border-radius: 0.5rem;
@@ -259,26 +421,74 @@
 }
 
 .abbas-prose .user-highlight-amber {
-  background-color: rgba(217, 173, 76, 0.16);
+  background-color: var(--hl-amber-bg);
   border-right: 3px solid var(--trap-bar);
 }
 
 .abbas-prose .user-highlight-teal {
-  background-color: rgba(59, 122, 117, 0.14);
+  background-color: var(--hl-teal-bg);
   border-right: 3px solid var(--pearl-bar);
 }
 
 .abbas-prose .user-highlight-rose {
-  background-color: rgba(181, 71, 71, 0.13);
+  background-color: var(--hl-rose-bg);
   border-right: 3px solid var(--danger);
 }
 
 .abbas-prose .user-highlight-slate {
-  background-color: rgba(59, 82, 107, 0.12);
+  background-color: var(--hl-slate-bg);
   border-right: 3px solid var(--accent);
 }
 
-/* Booktabs Minimal Academic Tables */
+.abbas-prose mark.inline-user-hl {
+  color: inherit;
+  border-radius: 0.25rem;
+  padding: 0.05rem 0.22rem;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.abbas-prose mark.inline-user-hl-amber {
+  background-color: var(--hl-amber-bg);
+  border-bottom: 1.5px solid var(--trap-bar);
+}
+
+.abbas-prose mark.inline-user-hl-teal {
+  background-color: var(--hl-teal-bg);
+  border-bottom: 1.5px solid var(--pearl-bar);
+}
+
+.abbas-prose mark.inline-user-hl-rose {
+  background-color: var(--hl-rose-bg);
+  border-bottom: 1.5px solid var(--danger);
+}
+
+.abbas-prose mark.inline-user-hl-slate {
+  background-color: var(--hl-slate-bg);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+@keyframes jumpFocusPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.jump-pulse-highlight {
+  animation: jumpFocusPulse 1100ms ease-out;
+  border-radius: 0.5rem;
+}
+
+/* =========================================================
+   Booktabs Minimal Academic Tables (Desktop >= 768px Unchanged)
+   ========================================================= */
 .abbas-prose .table-scroll {
   width: 100%;
   max-width: 100%;
@@ -298,7 +508,7 @@
 }
 
 .abbas-prose thead {
-  background-color: transparent;
+  background-color: var(--bg-subtle);
   border-bottom: 1px solid var(--border-strong);
 }
 
@@ -323,6 +533,90 @@
   background-color: var(--bg-subtle);
 }
 
+/* =========================================================
+   Mobile-Only (< 768px) Stacked Key-Value Table Cards
+   Zero horizontal scroll, zero clipped columns, 100% readable
+   ========================================================= */
+@media (max-width: 767px) {
+  .abbas-prose .table-scroll {
+    overflow-x: visible;
+    margin: 1.25rem 0;
+  }
+
+  .abbas-prose table.mobile-card-table {
+    display: block;
+    width: 100%;
+    border: none;
+    font-size: 0.92em;
+  }
+
+  .abbas-prose table.mobile-card-table thead {
+    display: none;
+  }
+
+  .abbas-prose table.mobile-card-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  .abbas-prose table.mobile-card-table tbody tr {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.85rem;
+    background-color: var(--bg-surface);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .abbas-prose table.mobile-card-table tbody tr:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .abbas-prose table.mobile-card-table tbody td {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 0.65rem 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+    line-height: 1.8;
+    overflow-wrap: break-word;
+  }
+
+  .abbas-prose table.mobile-card-table tbody td:first-child {
+    border-top: none;
+    background-color: var(--bg-subtle);
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .abbas-prose table.mobile-card-table tbody td:first-child::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .abbas-prose table.mobile-card-table tbody td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    margin-bottom: 0.22rem;
+    line-height: 1.4;
+  }
+}
+
+/* =========================================================
+   Figures & Media Surfaces (Calm Dark-Mode Paper Treatment)
+   ========================================================= */
 .abbas-prose img {
   display: block;
   margin: 0 auto;
@@ -332,7 +626,7 @@
   height: auto;
   max-height: 540px;
   object-fit: contain;
-  background: #FFFFFF;
+  background: var(--media-canvas);
   padding: 0.5rem;
   cursor: zoom-in;
   transition: opacity 160ms ease;
@@ -342,7 +636,6 @@
   opacity: 0.95;
 }
 
-/* Wide-Screen Side-by-Side Book Figure Card */
 .abbas-prose .book-figure-card {
   margin: 1.75rem 0;
   border-radius: 0.85rem;
@@ -353,8 +646,12 @@
   grid-template-columns: 1fr;
 }
 
+.abbas-prose .book-figure-media,
+.svg-canvas-surface {
+  background: var(--media-canvas);
+}
+
 .abbas-prose .book-figure-media {
-  background: #FFFFFF;
   padding: 1rem;
   display: flex;
   align-items: center;
@@ -366,6 +663,13 @@
   padding: 0;
   border-radius: 0.35rem;
   max-height: 520px;
+  background: transparent;
+}
+
+/* Soft glare reduction in dark/OLED themes while preserving 100% scientific figure colors */
+.dark .abbas-prose .book-figure-media img,
+.dark .interactive-svg-stage svg {
+  filter: brightness(0.93) contrast(1.03);
 }
 
 .abbas-prose .book-figure-caption {
@@ -405,7 +709,7 @@
 }
 
 .abbas-prose mark.search-hit {
-  background-color: rgba(217, 173, 76, 0.32);
+  background-color: rgba(217, 173, 76, 0.35);
   color: inherit;
   padding: 0 2px;
   border-radius: 3px;

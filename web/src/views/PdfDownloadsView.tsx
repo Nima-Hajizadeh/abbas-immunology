@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   FileDown,
-  Loader2,
   Check,
-  AlertCircle,
   BookOpen,
   FileText,
   Zap,
@@ -12,12 +10,11 @@ import {
   ArrowLeft,
   Cloud,
 } from 'lucide-react';
-import type { ChapterManifestEntry, Manifest, PdfLayerKey } from '../types';
+import type { Manifest, PdfLayerKey } from '../types';
 import { toFa } from '../utils/bidi';
 import {
   PDF_LAYER_META,
   buildPdfFilename,
-  downloadPdfDirect,
   formatFileSizeFa,
   resolvePdfUrl,
 } from '../utils/pdfDownload';
@@ -36,9 +33,7 @@ interface PdfDownloadsViewProps {
 
 export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloadsViewProps) {
   const [filterText, setFilterText] = useState('');
-  const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
-  const [downloadedKeys, setDownloadedKeys] = useState<Record<string, boolean>>({});
-  const [errorMsg, setErrorMsg] = useState('');
+  const [startedKeys, setStartedKeys] = useState<Record<string, boolean>>({});
 
   const chapters = manifest?.chapters || [];
   const readyChapters = useMemo(
@@ -90,30 +85,15 @@ export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloa
     return { totalFiles, totalBytes };
   }, [readyChapters]);
 
-  const handleDownload = async (chapter: ChapterManifestEntry, layerKey: PdfLayerKey) => {
-    const url = resolvePdfUrl(chapter, layerKey);
-    const filename = buildPdfFilename(chapter.code, layerKey);
-    const btnId = `${chapter.code}-${layerKey}`;
-
-    setErrorMsg('');
-    setDownloadingKey(btnId);
-    try {
-      await downloadPdfDirect(url, filename);
-      setDownloadedKeys((prev) => ({ ...prev, [btnId]: true }));
-      window.setTimeout(() => {
-        setDownloadedKeys((prev) => {
-          const next = { ...prev };
-          delete next[btnId];
-          return next;
-        });
-      }, 2800);
-    } catch {
-      setErrorMsg(
-        `خطا در دانلود مستقیم فایل ${filename}: لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.`
-      );
-    } finally {
-      setDownloadingKey(null);
-    }
+  const markDownloadStarted = (btnId: string) => {
+    setStartedKeys((prev) => ({ ...prev, [btnId]: true }));
+    window.setTimeout(() => {
+      setStartedKeys((prev) => {
+        const next = { ...prev };
+        delete next[btnId];
+        return next;
+      });
+    }, 2600);
   };
 
   return (
@@ -123,13 +103,13 @@ export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloa
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
             <FileDown className="w-4 h-4 text-[var(--accent)]" />
-            <span>نسخه‌های چاپی استاندارد دانشگاهی (سفیدومشکی مینیمال + شکل‌ها و SVGهای رنگی)</span>
+            <span>نسخه‌های چاپی کم‌حجم و شارپ (سفیدومشکی مینیمال + شکل‌ها و SVGهای رنگی)</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
             مرکز دانلود مستقیم PDF جزوه‌ها و دفترچه‌های تست
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-7">
-            با کلیک روی هر دکمه، فایل PDF مستقیماً روی دستگاه شما ذخیره می‌شود — بدون باز شدن تب یا صفحه جداگانه (پشتیبانی خودکار از میزبانی محلی و GitHub Releases).
+            دانلود مستقیم جریانی (Direct Streaming) — به محض لمس یا کلیک، دانلود منیجر مرورگر فوراً سرعت و درصد را نشان می‌دهد بدون توقف، بافرینگ یا باز شدن صفحه جدید.
           </p>
         </div>
 
@@ -173,13 +153,6 @@ export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloa
           <div className="text-xs text-[var(--text-muted)]">
             نمایش {toFa(filteredReady.length)} از {toFa(readyChapters.length)} فصل آماده دانلود
           </div>
-        </div>
-      )}
-
-      {errorMsg && (
-        <div className="rounded-xl px-4 py-3 border border-[var(--danger)] bg-[var(--danger-bg)] text-[var(--danger)] text-xs sm:text-sm flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{errorMsg}</span>
         </div>
       )}
 
@@ -251,12 +224,13 @@ export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloa
                 {PDF_LAYER_META.map((meta) => {
                   const available = Boolean(ch.pdf_outputs?.[meta.key]);
                   const btnId = `${ch.code}-${meta.key}`;
-                  const isBusy = downloadingKey === btnId;
-                  const isDone = Boolean(downloadedKeys[btnId]);
+                  const isStarted = Boolean(startedKeys[btnId]);
                   const Icon = LAYER_ICONS[meta.key];
                   const sizeStr = formatFileSizeFa(ch.pdf_sizes?.[meta.key]);
                   const pages = ch.pdf_pages?.[meta.key];
                   const isReleaseHosted = Boolean(ch.pdf_release_urls?.[meta.key]);
+                  const downloadUrl = available ? resolvePdfUrl(ch, meta.key) : '';
+                  const filename = buildPdfFilename(ch.code, meta.key);
 
                   return (
                     <div
@@ -272,7 +246,7 @@ export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloa
                           {isReleaseHosted && (
                             <span
                               className="inline-flex items-center gap-0.5 text-[10px] text-[var(--text-muted)]"
-                              title="میزبانی روی GitHub Releases"
+                              title="میزبانی مستقیم جریانی روی GitHub Releases"
                             >
                               <Cloud className="w-3 h-3" /> Release
                             </span>
@@ -288,36 +262,37 @@ export default function PdfDownloadsView({ manifest, onOpenChapter }: PdfDownloa
                           <span>{pages ? `${toFa(pages)} صفحه` : '—'}</span>
                           <span dir="ltr">{sizeStr || '—'}</span>
                         </div>
-                        <button
-                          type="button"
-                          disabled={!available || isBusy}
-                          onClick={() => void handleDownload(ch, meta.key)}
-                          data-testid={`pdf-download-${ch.code}-${meta.key}`}
-                          className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors ${
-                            isDone
-                              ? 'bg-[var(--success)] text-white'
-                              : available
-                                ? 'bg-[var(--accent)] text-[var(--accent-fg)] hover:opacity-90'
-                                : 'bg-[var(--bg-subtle)] text-[var(--text-muted)] cursor-not-allowed'
-                          }`}
-                        >
-                          {isBusy ? (
-                            <>
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                              در حال دانلود...
-                            </>
-                          ) : isDone ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              دانلود شد
-                            </>
-                          ) : (
-                            <>
-                              <FileDown className="w-3.5 h-3.5" />
-                              دانلود مستقیم PDF
-                            </>
-                          )}
-                        </button>
+                        {available ? (
+                          <a
+                            href={downloadUrl}
+                            download={filename}
+                            rel="noopener"
+                            onClick={() => markDownloadStarted(btnId)}
+                            data-testid={`pdf-download-${ch.code}-${meta.key}`}
+                            data-download-mode="streaming"
+                            className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold transition-colors ${
+                              isStarted
+                                ? 'bg-[var(--success)] text-white'
+                                : 'bg-[var(--accent)] text-[var(--accent-fg)] hover:opacity-90'
+                            }`}
+                          >
+                            {isStarted ? (
+                              <>
+                                <Check className="w-3.5 h-3.5" />
+                                دانلود شروع شد
+                              </>
+                            ) : (
+                              <>
+                                <FileDown className="w-3.5 h-3.5" />
+                                دانلود مستقیم PDF
+                              </>
+                            )}
+                          </a>
+                        ) : (
+                          <span className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold bg-[var(--bg-subtle)] text-[var(--text-muted)] cursor-not-allowed">
+                            موجود نیست
+                          </span>
+                        )}
                       </div>
                     </div>
                   );

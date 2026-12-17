@@ -23,7 +23,7 @@ export default function PwaUpdateToast() {
   if (needRefresh) {
     return (
       <div
-        className="fixed bottom-20 md:bottom-5 left-4 z-50 max-w-sm rounded-xl bg-[var(--bg-surface)] border border-[var(--accent)] shadow-xl px-4 py-3 flex items-center gap-3 animate-fade-in"
+        className="fixed bottom-20 md:bottom-5 left-4 z-40 max-w-sm rounded-xl bg-[var(--bg-surface)] border border-[var(--accent)] shadow-xl px-4 py-3 flex items-center gap-3 animate-fade-in"
         role="status"
       >
         <RefreshCw className="w-4 h-4 text-[var(--accent)] shrink-0" />
@@ -52,7 +52,7 @@ export default function PwaUpdateToast() {
   if (offlineReady && !dismissedOffline) {
     return (
       <div
-        className="fixed bottom-20 md:bottom-5 left-4 z-50 max-w-xs rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-lg px-3.5 py-2.5 flex items-center gap-2.5 animate-fade-in"
+        className="fixed bottom-20 md:bottom-5 left-4 z-40 max-w-xs rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-lg px-3.5 py-2.5 flex items-center gap-2.5 animate-fade-in"
         role="status"
       >
         <WifiOff className="w-3.5 h-3.5 text-[var(--success)] shrink-0" />

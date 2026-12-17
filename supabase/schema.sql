@@ -57,6 +57,29 @@ CREATE TABLE IF NOT EXISTS public.annotations (
 CREATE INDEX IF NOT EXISTS idx_annotations_user_chapter
   ON public.annotations (user_id, chapter_code);
 
+-- 4b. Smart Chapter Bookmarks
+CREATE TABLE IF NOT EXISTS public.bookmarks (
+  user_id       UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  bookmark_id   TEXT NOT NULL,
+  chapter_code  TEXT NOT NULL,
+  heading_id    TEXT NOT NULL,
+  payload       JSONB NOT NULL,
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, bookmark_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_bookmarks_user_chapter
+  ON public.bookmarks (user_id, chapter_code);
+
+-- 4c. Per-User Appearance & Study Preferences
+CREATE TABLE IF NOT EXISTS public.user_prefs (
+  user_id       UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  pref_key      TEXT NOT NULL,
+  payload       JSONB NOT NULL,
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, pref_key)
+);
+
 -- 5. Keepalive Health Table (for scheduled ping anti-pause job)
 CREATE TABLE IF NOT EXISTS public.health_ping (
   id         INTEGER PRIMARY KEY DEFAULT 1,
@@ -74,6 +97,8 @@ ALTER TABLE public.qbank_attempts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.fsrs_cards ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.study_progress ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.annotations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.bookmarks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.user_prefs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.health_ping ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "qbank_attempts_owner_all" ON public.qbank_attempts;
@@ -100,6 +125,20 @@ CREATE POLICY "study_progress_owner_all"
 DROP POLICY IF EXISTS "annotations_owner_all" ON public.annotations;
 CREATE POLICY "annotations_owner_all"
   ON public.annotations
+  FOR ALL
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+DROP POLICY IF EXISTS "bookmarks_owner_all" ON public.bookmarks;
+CREATE POLICY "bookmarks_owner_all"
+  ON public.bookmarks
+  FOR ALL
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+DROP POLICY IF EXISTS "user_prefs_owner_all" ON public.user_prefs;
+CREATE POLICY "user_prefs_owner_all"
+  ON public.user_prefs
   FOR ALL
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);

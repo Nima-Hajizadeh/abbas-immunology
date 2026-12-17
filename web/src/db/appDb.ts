@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import type {
   AnkiCardSource,
   AnnotationRecord,
+  BookmarkRecord,
   FsrsCardRecord,
   HighlightColor,
   LayerId,
@@ -9,6 +10,8 @@ import type {
   QBankQuestion,
   StudyProgressRecord,
   SyncOutboxRecord,
+  UserPreferences,
+  UserPrefsRecord,
 } from '../types';
 import { createInitialFsrsFields } from './fsrsEngine';
 
@@ -23,6 +26,8 @@ class AbbasImmunologyDb extends Dexie {
   fsrs_cards!: EntityTable<FsrsCardRecord, 'cardId'>;
   study_progress!: EntityTable<StudyProgressRecord, 'id'>;
   annotations!: EntityTable<AnnotationRecord, 'id'>;
+  bookmarks!: EntityTable<BookmarkRecord, 'id'>;
+  user_prefs!: EntityTable<UserPrefsRecord, 'key'>;
   sync_outbox!: EntityTable<SyncOutboxRecord, 'seq'>;
 
   constructor() {
@@ -32,6 +37,15 @@ class AbbasImmunologyDb extends Dexie {
       fsrs_cards: 'cardId, sourceType, chapterCode, due, state, updatedAt',
       study_progress: 'id, kind, chapterCode, dateKey, updatedAt',
       annotations: 'id, [chapterCode+layer], chapterCode, blockId, updatedAt',
+      sync_outbox: '++seq, tableName, recordId, synced, updatedAt',
+    });
+    this.version(2).stores({
+      qbank_attempts: 'questionId, chapterCode, type, isCorrect, inWrongBank, flagged, updatedAt',
+      fsrs_cards: 'cardId, sourceType, chapterCode, due, state, updatedAt',
+      study_progress: 'id, kind, chapterCode, dateKey, updatedAt',
+      annotations: 'id, [chapterCode+layer], chapterCode, blockId, updatedAt',
+      bookmarks: 'id, [chapterCode+layer], chapterCode, headingId, updatedAt',
+      user_prefs: 'key, updatedAt',
       sync_outbox: '++seq, tableName, recordId, synced, updatedAt',
     });
   }
@@ -378,6 +392,14 @@ export async function logPomodoroMinutes(minutesDelta: number, completedSession 
   }
 }
 
+function hashShortText(text: string): string {
+  let h = 5381;
+  for (let i = 0; i < text.length; i += 1) {
+    h = ((h << 5) + h) ^ text.charCodeAt(i);
+  }
+  return (h >>> 0).toString(36).slice(0, 7);
+}
+
 // ============================================================================
 // Chapter Highlights & Personal Notes (Annotations)
 // ============================================================================
@@ -387,11 +409,17 @@ export async function saveAnnotation(input: {
   layer: LayerId;
   blockId: string;
   selectedText?: string;
+  quoteText?: string;
   note: string;
   color: HighlightColor;
 }): Promise<AnnotationRecord> {
   const now = new Date().toISOString();
-  const id = input.id || `ann:${input.chapterCode}:${input.layer}:${input.blockId}`;
+  const cleanQuote = input.quoteText?.trim() || '';
+  const id =
+    input.id ||
+    (cleanQuote
+      ? `ann:${input.chapterCode}:${input.layer}:${input.blockId}:q_${hashShortText(cleanQuote)}`
+      : `ann:${input.chapterCode}:${input.layer}:${input.blockId}`);
   try {
     return await appDb.transaction('rw', appDb.annotations, appDb.sync_outbox, async () => {
       const prev = await appDb.annotations.get(id);
@@ -400,7 +428,8 @@ export async function saveAnnotation(input: {
         chapterCode: input.chapterCode,
         layer: input.layer,
         blockId: input.blockId,
-        selectedText: input.selectedText ?? prev?.selectedText ?? '',
+        selectedText: input.selectedText ?? prev?.selectedText ?? cleanQuote,
+        quoteText: cleanQuote || prev?.quoteText || undefined,
         note: input.note,
         color: input.color,
         createdAt: prev?.createdAt ?? now,
@@ -425,6 +454,89 @@ export async function deleteAnnotation(id: string): Promise<void> {
     });
   } catch (err) {
     console.error('[AbbasDB] deleteAnnotation failed:', err);
+  }
+}
+
+// ============================================================================
+// Smart Chapter Bookmarks (Persisted in Dexie + Synced)
+// ============================================================================
+export async function toggleBookmark(input: {
+  chapterCode: string;
+  chapterNum: number;
+  layer: LayerId;
+  headingId: string;
+  headingTitle: string;
+  chapterTitle?: string;
+}): Promise<{ bookmarked: boolean; record?: BookmarkRecord }> {
+  const id = `bm:${input.chapterCode}:${input.layer}:${input.headingId}`;
+  const now = new Date().toISOString();
+  try {
+    return await appDb.transaction('rw', appDb.bookmarks, appDb.sync_outbox, async () => {
+      const existing = await appDb.bookmarks.get(id);
+      if (existing) {
+        await appDb.bookmarks.delete(id);
+        await enqueueOutbox('bookmarks', id, 'delete', now);
+        return { bookmarked: false };
+      }
+      const rec: BookmarkRecord = {
+        id,
+        chapterCode: input.chapterCode,
+        chapterNum: input.chapterNum,
+        layer: input.layer,
+        headingId: input.headingId,
+        headingTitle: input.headingTitle,
+        chapterTitle: input.chapterTitle,
+        createdAt: now,
+        updatedAt: now,
+      };
+      await appDb.bookmarks.put(rec);
+      await enqueueOutbox('bookmarks', id, 'put', now);
+      return { bookmarked: true, record: rec };
+    });
+  } catch (err) {
+    console.error('[AbbasDB] toggleBookmark failed:', err);
+    throw err;
+  }
+}
+
+export async function deleteBookmark(id: string): Promise<void> {
+  const now = new Date().toISOString();
+  try {
+    await appDb.transaction('rw', appDb.bookmarks, appDb.sync_outbox, async () => {
+      await appDb.bookmarks.delete(id);
+      await enqueueOutbox('bookmarks', id, 'delete', now);
+    });
+  } catch (err) {
+    console.error('[AbbasDB] deleteBookmark failed:', err);
+  }
+}
+
+// ============================================================================
+// Per-User Personalization Preferences (Dexie + Sync)
+// ============================================================================
+export const USER_PREFS_KEY = 'app_settings';
+
+export async function getUserPrefsDb(): Promise<UserPrefsRecord | undefined> {
+  try {
+    return await appDb.user_prefs.get(USER_PREFS_KEY);
+  } catch {
+    return undefined;
+  }
+}
+
+export async function saveUserPrefsDb(prefs: UserPreferences): Promise<void> {
+  const now = prefs.updatedAt || new Date().toISOString();
+  try {
+    await appDb.transaction('rw', appDb.user_prefs, appDb.sync_outbox, async () => {
+      await appDb.user_prefs.put({
+        key: USER_PREFS_KEY,
+        value: { ...prefs, updatedAt: now },
+        updatedAt: now,
+      });
+      await enqueueOutbox('user_prefs', USER_PREFS_KEY, 'put', now);
+    });
+  } catch (err) {
+    console.error('[AbbasDB] saveUserPrefsDb failed:', err);
   }
 }
 

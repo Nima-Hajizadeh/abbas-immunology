@@ -10,6 +10,27 @@ import {
 import { resolveAssetUrl, rewriteCompiledHtmlUrls } from '../utils/url';
 import { toFa } from '../utils/bidi';
 
+const ZOOM_MIN = 100;
+const ZOOM_MAX = 250;
+const ZOOM_STEP = 15;
+
+/**
+ * Normalize inline SVG root tag so it ALWAYS fits cleanly inside narrow mobile containers
+ * (100% width, proportional auto height, preserveAspectRatio="xMidYMid meet") with zero clipping.
+ */
+function normalizeResponsiveSvg(rawSvg: string): string {
+  const noXml = rawSvg.replace(/^<\?xml[^>]*\?>\s*/i, '').trim();
+  return noXml.replace(/<svg\b([^>]*)>/i, (_full, rawAttrs: string) => {
+    let attrs = rawAttrs
+      .replace(/\s+width\s*=\s*["'][^"']*["']/gi, '')
+      .replace(/\s+height\s*=\s*["'][^"']*["']/gi, '');
+    if (!/\bpreserveAspectRatio\s*=/i.test(attrs)) {
+      attrs += ' preserveAspectRatio="xMidYMid meet"';
+    }
+    return `<svg${attrs}>`;
+  });
+}
+
 interface InteractiveSvgDiagramProps {
   src: string;
   title: string;
@@ -27,9 +48,10 @@ export default function InteractiveSvgDiagram({
 }: InteractiveSvgDiagramProps) {
   const [svgMarkup, setSvgMarkup] = useState('');
   const [error, setError] = useState('');
-  const [zoom, setZoom] = useState(1);
+  const [zoomPct, setZoomPct] = useState(100);
   const [nodeIds, setNodeIds] = useState<string[]>(initialNodeIds);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const scrollWrapRef = useRef<HTMLDivElement | null>(null);
 
   const safeCaptionHtml = useMemo(() => rewriteCompiledHtmlUrls(captionHtml), [captionHtml]);
 
@@ -54,8 +76,7 @@ export default function InteractiveSvgDiagram({
         if (!res || !res.ok) throw new Error(`HTTP ${res?.status ?? 'offline'}`);
         const text = await res.text();
         if (!active) return;
-        const cleaned = text.replace(/^<\?xml[^>]*\?>\s*/i, '');
-        setSvgMarkup(cleaned);
+        setSvgMarkup(normalizeResponsiveSvg(text));
         setError('');
       } catch {
         if (!active) return;
@@ -84,6 +105,13 @@ export default function InteractiveSvgDiagram({
     if (list.length > 0) setNodeIds(list);
   }, [svgMarkup]);
 
+  const handleResetFit = () => {
+    setZoomPct(100);
+    if (scrollWrapRef.current) {
+      scrollWrapRef.current.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+    }
+  };
+
   const handleStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement | SVGElement | null;
     const targetNode = target?.closest?.('[data-node]');
@@ -105,84 +133,107 @@ export default function InteractiveSvgDiagram({
   };
 
   return (
-    <figure className="my-7 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
+    <figure
+      className="my-7 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden w-full max-w-full"
+      data-testid="interactive-svg-figure"
+    >
       {/* Quiet Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+        <div className="flex items-center gap-2 flex-wrap min-w-0">
+          <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] leading-snug">
             {title}
           </span>
           {nodeIds.length > 0 && (
             <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-secondary)]">
-              <MousePointerClick className="w-3 h-3" />
+              <MousePointerClick className="w-3 h-3 shrink-0" />
               {toFa(nodeIds.length)} گره مولکولی کلیکی
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1">
+
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))}
-            className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] transition-colors"
+            disabled={zoomPct <= ZOOM_MIN}
+            onClick={() => setZoomPct((z) => Math.max(ZOOM_MIN, z - ZOOM_STEP))}
+            data-testid="svg-zoom-out"
+            className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] disabled:opacity-35 transition-colors"
+            style={{ touchAction: 'manipulation' }}
             title="کوچک‌نمایی"
             aria-label="کوچک‌نمایی"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
           <span
-            className="text-[11px] font-mono text-[var(--text-muted)] w-9 text-center"
+            className="text-[11px] font-mono text-[var(--text-muted)] min-w-[42px] text-center"
             dir="ltr"
+            data-testid="svg-zoom-value"
           >
-            {Math.round(zoom * 100)}%
+            {zoomPct}%
           </span>
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.15).toFixed(2)))}
-            className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] transition-colors"
-            title="بزرگ‌نمایی"
+            disabled={zoomPct >= ZOOM_MAX}
+            onClick={() => setZoomPct((z) => Math.min(ZOOM_MAX, z + ZOOM_STEP))}
+            data-testid="svg-zoom-in"
+            className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] disabled:opacity-35 transition-colors"
+            style={{ touchAction: 'manipulation' }}
+            title="بزرگ‌نمایی تدریجی (+15%)"
             aria-label="بزرگ‌نمایی"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
-            onClick={() => setZoom(1)}
-            className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] transition-colors"
-            title="اندازه پیش‌فرض"
-            aria-label="اندازه پیش‌فرض"
+            onClick={handleResetFit}
+            data-testid="svg-zoom-reset"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] transition-colors"
+            style={{ touchAction: 'manipulation' }}
+            title="بازنشانی به اندازه کادر (Fit)"
+            aria-label="بازنشانی / Fit"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3 h-3" />
+            <span className="hidden xs:inline">Fit</span>
           </button>
         </div>
       </div>
 
-      {/* Wide-Screen Side-by-Side Layout */}
+      {/* Contained Grid: min-w-0 guarantees SVG zoom never expands card beyond viewport */}
       <div
         className={
           safeCaptionHtml || nodeIds.length > 0
-            ? 'grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_280px]'
-            : 'block'
+            ? 'grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_280px] min-w-0'
+            : 'block min-w-0'
         }
       >
-        <div dir="ltr" className="p-4 sm:p-5 bg-white overflow-auto max-h-[660px]">
+        <div
+          ref={scrollWrapRef}
+          dir="ltr"
+          className="min-w-0 w-full p-2.5 sm:p-4 svg-canvas-surface overflow-auto max-h-[68vh] sm:max-h-[660px]"
+          style={{
+            WebkitOverflowScrolling: 'touch',
+            overscrollBehavior: 'contain',
+            touchAction: zoomPct > 100 ? 'pan-x pan-y' : 'pan-y',
+          }}
+          data-testid="svg-scroll-wrapper"
+        >
           {error ? (
-            <div className="flex items-center gap-2 text-sm text-[var(--danger)] py-6 justify-center">
+            <div className="flex items-center gap-2 text-sm text-[var(--danger)] py-6 justify-center" dir="rtl">
               <AlertCircle className="w-4 h-4" />
               <span>{error}</span>
             </div>
           ) : !svgMarkup ? (
-            <div className="py-10 text-center text-sm text-[var(--text-muted)]">
+            <div className="py-10 text-center text-sm text-[var(--text-muted)]" dir="rtl">
               در حال بارگذاری دیاگرام...
             </div>
           ) : (
             <div
               ref={containerRef}
               onClick={handleStageClick}
-              className="interactive-svg-stage transition-[width] duration-150 mx-auto"
+              className="interactive-svg-stage transition-[width] duration-150"
               style={{
-                width: `${Math.round(zoom * 100)}%`,
-                minWidth:
-                  zoom > 1 ? `${Math.round(zoom * 900)}px` : zoom === 1 ? '100%' : undefined,
+                width: `${zoomPct}%`,
+                minWidth: '100%',
               }}
               dangerouslySetInnerHTML={{ __html: svgMarkup }}
             />
@@ -190,7 +241,10 @@ export default function InteractiveSvgDiagram({
         </div>
 
         {(safeCaptionHtml || nodeIds.length > 0) && (
-          <figcaption className="p-4 bg-[var(--bg-subtle)]/75 border-t 2xl:border-t-0 2xl:border-r border-[var(--border-subtle)] flex flex-col justify-between gap-4">
+          <figcaption
+            dir="rtl"
+            className="min-w-0 p-4 bg-[var(--bg-subtle)]/75 border-t 2xl:border-t-0 2xl:border-r border-[var(--border-subtle)] flex flex-col justify-between gap-4 text-right"
+          >
             {safeCaptionHtml && (
               <div className="space-y-1.5">
                 <div className="text-[11px] font-semibold text-[var(--text-muted)]">
@@ -198,7 +252,7 @@ export default function InteractiveSvgDiagram({
                 </div>
                 <div
                   onClick={handleCaptionClick}
-                  className="text-xs text-[var(--text-secondary)] leading-6 [&>p]:m-0 [&_strong]:font-semibold [&_strong]:text-[var(--text-primary)]"
+                  className="text-xs text-[var(--text-secondary)] leading-7 [&>p]:m-0 [&_strong]:font-semibold [&_strong]:text-[var(--text-primary)]"
                   dangerouslySetInnerHTML={{ __html: safeCaptionHtml }}
                 />
               </div>

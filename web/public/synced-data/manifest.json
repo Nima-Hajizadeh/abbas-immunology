@@ -1,6 +1,6 @@
 {
   "compiler_version": 2,
-  "generated_at": "2026-12-17T09:58:23.564445+00:00",
+  "generated_at": "2026-12-17T16:17:41.582349+00:00",
   "book_title": "https://bookbaz.ir",
   "total_chapters": 21,
   "processed_chapters": 2,
@@ -27,8 +27,8 @@
     ],
     "count": 7,
     "ttf_bytes": 799216,
-    "woff2_bytes": 327228,
-    "saved_bytes": 471988,
+    "woff2_bytes": 327100,
+    "saved_bytes": 472116,
     "reduction_pct": 59.1
   },
   "chapters": [
@@ -82,7 +82,7 @@
       "figure_count": 20,
       "diagram_count": 3,
       "mentioned_molecules_count": 60,
-      "offline_bytes": 3822632,
+      "offline_bytes": 3890941,
       "offline_urls": [
         "chapters/ch02.json",
         "qbank/ch02.json",
@@ -122,12 +122,17 @@
         "exam-sheet": "pdfs/ch02/exam-sheet.pdf",
         "qbank": "pdfs/ch02/qbank.pdf"
       },
-      "pdf_release_urls": {},
+      "pdf_release_urls": {
+        "full": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-full.pdf",
+        "quick": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-quick.pdf",
+        "exam-sheet": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-exam-sheet.pdf",
+        "qbank": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-qbank.pdf"
+      },
       "pdf_sizes": {
-        "full": 32912802,
-        "quick": 175093,
-        "exam-sheet": 154611,
-        "qbank": 2141702
+        "full": 5789200,
+        "quick": 179565,
+        "exam-sheet": 147215,
+        "qbank": 2107484
       },
       "pdf_pages": {
         "full": 47,
@@ -155,7 +160,7 @@
       "figure_count": 8,
       "diagram_count": 2,
       "mentioned_molecules_count": 47,
-      "offline_bytes": 2144727,
+      "offline_bytes": 2205512,
       "offline_urls": [
         "chapters/ch03.json",
         "qbank/ch03.json",
@@ -182,17 +187,22 @@
         "exam-sheet": "pdfs/ch03/exam-sheet.pdf",
         "qbank": "pdfs/ch03/qbank.pdf"
       },
-      "pdf_release_urls": {},
+      "pdf_release_urls": {
+        "full": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-full.pdf",
+        "quick": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-quick.pdf",
+        "exam-sheet": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-exam-sheet.pdf",
+        "qbank": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-qbank.pdf"
+      },
       "pdf_sizes": {
-        "full": 16811844,
-        "quick": 186289,
-        "exam-sheet": 144875,
-        "qbank": 1596037
+        "full": 3203623,
+        "quick": 178061,
+        "exam-sheet": 146085,
+        "qbank": 1596731
       },
       "pdf_pages": {
         "full": 30,
         "quick": 3,
-        "exam-sheet": 1,
+        "exam-sheet": 2,
         "qbank": 121
       },
       "updated_at": "2026-12-16"

@@ -382,17 +382,31 @@ def run_functional_audit(
         results["08_pomodoro_timer"] = (False, str(e))
 
     # -------------------------------------------------------------------------
-    # Gate 9: Direct PDF Download (fetch -> Blob -> download, zero 404s)
+    # Gate 9: Direct Streaming PDF Download (No fetch->Blob, NetworkOnly SW, compact sizes)
     # -------------------------------------------------------------------------
     try:
         page.goto(f"{base_url}#/pdfs", wait_until=goto_wait, timeout=goto_timeout)
         btn = page.locator('[data-testid="pdf-download-ch03-exam-sheet"]')
         btn.wait_for(timeout=20000)
+        tag_name = btn.evaluate("el => el.tagName.toLowerCase()")
+        dl_mode = btn.get_attribute("data-download-mode")
+        dl_attr = btn.get_attribute("download")
+        href_attr = btn.get_attribute("href") or ""
+        assert tag_name == "a" and dl_mode == "streaming", f"Expected streaming <a>, got <{tag_name}> mode={dl_mode}"
+        assert dl_attr == "Abbas-Ch03-exam-sheet.pdf", f"Unexpected download attr: {dl_attr}"
+        assert ".pdf" in href_attr.lower(), f"Invalid PDF href: {href_attr}"
         with page.expect_download(timeout=35000) as dl_info:
             btn.click()
         dl = dl_info.value
         assert dl.suggested_filename == "Abbas-Ch03-exam-sheet.pdf", f"Unexpected filename: {dl.suggested_filename}"
-        results["09_pdf_direct_download"] = (True, f"Direct Blob download triggered: {dl.suggested_filename}")
+        if not live_mode:
+            ch2_sz = (ROOT / "dist-pdf" / "ch02" / "full.pdf").stat().st_size / (1024 * 1024)
+            ch3_sz = (ROOT / "dist-pdf" / "ch03" / "full.pdf").stat().st_size / (1024 * 1024)
+            assert ch2_sz < 6.5 and ch3_sz < 4.5, f"PDF sizes too large: ch02={ch2_sz:.2f}MB, ch03={ch3_sz:.2f}MB"
+            size_note = f" | compressed ch02={ch2_sz:.2f}MB, ch03={ch3_sz:.2f}MB"
+        else:
+            size_note = f" | url={href_attr[:60]}"
+        results["09_pdf_direct_download"] = (True, f"Direct Streaming <a> download triggered: {dl.suggested_filename}{size_note}")
     except Exception as e:
         results["09_pdf_direct_download"] = (False, str(e))
 
@@ -454,6 +468,317 @@ def run_functional_audit(
         results["11_hash_route_reload"] = (True, f"All {len(routes_to_check)} hash routes reloaded cleanly with zero 404s")
     except Exception as e:
         results["11_hash_route_reload"] = (False, str(e))
+
+    # -------------------------------------------------------------------------
+    # Gate 12: Mobile (390x844) T-Sheet, Stacked Card Tables, iOS Scroll Lock,
+    #          ALL Clinical Cases Toggle, SVG Fit & Gradual Zoom, Bilingual Typography
+    # -------------------------------------------------------------------------
+    try:
+        mob_ctx = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True,
+            has_touch=True,
+        )
+        mp = mob_ctx.new_page()
+        mp.on("pageerror", on_page_error)
+        mp.goto(f"{base_url}#/study/ch03/full", wait_until=goto_wait, timeout=goto_timeout)
+        mp.wait_for_selector(".abbas-prose", timeout=30000 if live_mode else 15000)
+        mp.wait_for_selector(".interactive-svg-stage svg", timeout=30000 if live_mode else 12000)
+
+        # 12a. Button T opens inside 390px viewport and closes immediately on backdrop tap
+        mp.locator('[data-testid="typo-trigger-btn"]').click()
+        mp.wait_for_selector('[data-testid="typo-sheet"]', timeout=4000)
+        sheet_box = mp.locator('[data-testid="typo-sheet"] > div').bounding_box()
+        assert sheet_box and sheet_box["x"] >= -1 and (sheet_box["x"] + sheet_box["width"]) <= 391, (
+            f"Mobile T-sheet overflowed viewport: {sheet_box}"
+        )
+        # Click backdrop near top to close
+        mp.mouse.click(195, 40)
+        mp.wait_for_timeout(200)
+        assert mp.locator('[data-testid="typo-sheet"]').count() == 0, "Mobile T-sheet did not close on outside click"
+
+        # 12b. Mobile Stacked Key-Value Table Cards (zero clipping, zero narrow columns)
+        tbl_check = mp.evaluate(
+            """() => {
+                const tables = Array.from(document.querySelectorAll('.abbas-prose table'));
+                let badTables = [];
+                for (let i = 0; i < tables.length; i++) {
+                    const t = tables[i];
+                    const thead = t.querySelector('thead');
+                    const theadHidden = !thead || getComputedStyle(thead).display === 'none';
+                    const rows = Array.from(t.querySelectorAll('tbody tr'));
+                    const firstRowRect = rows[0]?.getBoundingClientRect();
+                    const tds = Array.from(t.querySelectorAll('tbody td'));
+                    const labeledCount = tds.filter(td => td.hasAttribute('data-label')).length;
+                    const narrowTd = tds.find(td => td.getBoundingClientRect().width < 260);
+                    const clippedRow = rows.find(r => {
+                        const br = r.getBoundingClientRect();
+                        return br.left < -2 || br.right > window.innerWidth + 2;
+                    });
+                    if (!theadHidden || labeledCount !== tds.length || narrowTd || clippedRow) {
+                        badTables.push({ i, theadHidden, labeledCount, totalTds: tds.length, narrowW: narrowTd?.getBoundingClientRect().width, clipped: Boolean(clippedRow), firstRowW: firstRowRect?.width });
+                    }
+                }
+                return { count: tables.length, badTables, overflow: document.documentElement.scrollWidth - window.innerWidth };
+            }"""
+        )
+        assert tbl_check["count"] >= 4, f"Expected >=4 tables in ch03, got {tbl_check['count']}"
+        assert not tbl_check["badTables"], f"Mobile table card check failed: {tbl_check['badTables']}"
+        assert tbl_check["overflow"] <= 2, f"Mobile horizontal overflow: {tbl_check['overflow']}px"
+
+        # 12c. iOS Safari Body Scroll Lock on Molecule Bottom Sheet
+        mp.evaluate("window.scrollTo(0, 650)")
+        mp.wait_for_timeout(200)
+        scroll_before = mp.evaluate("window.scrollY")
+        mol_link = mp.locator('.abbas-prose [data-molecule-id]').first
+        mol_link.scroll_into_view_if_needed()
+        scroll_anchor = mp.evaluate("window.scrollY")
+        mol_link.click()
+        mp.wait_for_selector('[data-testid="bottom-sheet"]', timeout=5000)
+        lock_state = mp.evaluate(
+            """() => ({
+                lockedAttr: document.documentElement.getAttribute('data-scroll-locked'),
+                bodyPos: document.body.style.position,
+                bodyTop: document.body.style.top,
+                backdropTouch: getComputedStyle(document.querySelector('[data-testid="bottom-sheet"]')).touchAction,
+                bodyTouch: getComputedStyle(document.querySelector('[data-testid="bottom-sheet-body"]')).touchAction,
+            })"""
+        )
+        assert lock_state["lockedAttr"] == "true" and lock_state["bodyPos"] == "fixed", f"Scroll lock inactive: {lock_state}"
+        assert lock_state["backdropTouch"] == "none", f"Backdrop touch-action should be none: {lock_state}"
+        # Attempt wheel scroll on backdrop — body top must NOT move
+        mp.mouse.move(195, 40)
+        mp.mouse.wheel(0, 500)
+        mp.wait_for_timeout(150)
+        body_top_after = mp.evaluate("document.body.style.top")
+        assert body_top_after == lock_state["bodyTop"], "Background scrolled while BottomSheet open!"
+        mp.mouse.click(195, 40)
+        mp.wait_for_timeout(250)
+        scroll_restored = mp.evaluate("window.scrollY")
+        assert abs(scroll_restored - scroll_anchor) <= 25, (
+            f"Scroll position not restored after sheet close: before={scroll_anchor}, after={scroll_restored}"
+        )
+
+        # 12d. EVERY Clinical Case Accordion works on mobile (even after Expand All!)
+        mp.evaluate("window.scrollTo(0, 0)")
+        mp.wait_for_timeout(150)
+        mp.locator('[data-testid="toggle-all-cases-btn"]').click()
+        mp.wait_for_timeout(200)
+        ans_toggles = mp.locator('[data-testid^="case-answer-toggle-"]')
+        case_count = ans_toggles.count()
+        assert case_count >= 10, f"Expected >=10 cases in ch03, found {case_count}"
+        for idx in range(case_count):
+            btn = ans_toggles.nth(idx)
+            btn.scroll_into_view_if_needed()
+            assert btn.get_attribute("aria-expanded") == "true", f"Case #{idx+1} not expanded after Expand All"
+            btn.click()
+            assert btn.get_attribute("aria-expanded") == "false", f"Case #{idx+1} answer toggle FAILED to collapse!"
+            btn.click()
+            assert btn.get_attribute("aria-expanded") == "true", f"Case #{idx+1} answer toggle FAILED to re-expand!"
+        mp.locator('[data-testid="toggle-all-cases-btn"]').click()
+        mp.wait_for_timeout(150)
+        # Also verify clicking individual collapsed case toggle opens it
+        first_case_btn = mp.locator('[data-testid^="case-toggle-"]').nth(3)  # Case 4 / 2.2
+        first_case_btn.scroll_into_view_if_needed()
+        assert first_case_btn.get_attribute("aria-expanded") == "false"
+        first_case_btn.click()
+        assert first_case_btn.get_attribute("aria-expanded") == "true", "Case 4 failed to open individually on mobile"
+
+        # 12e. SVG Fit (100%) and gradual zoom (115% -> 130% -> Fit) without overflow
+        fig = mp.locator('[data-testid="interactive-svg-figure"]').first
+        fig.scroll_into_view_if_needed()
+        mp.wait_for_timeout(250)
+        svg_100 = fig.evaluate(
+            """el => {
+                const figR = el.getBoundingClientRect();
+                const wrap = el.querySelector('[data-testid="svg-scroll-wrapper"]');
+                const wrapR = wrap.getBoundingClientRect();
+                const svg = el.querySelector('.interactive-svg-stage svg');
+                const svgR = svg.getBoundingClientRect();
+                return { figW: figR.width, wrapW: wrapR.width, svgW: svgR.width, docOverflow: document.documentElement.scrollWidth - window.innerWidth };
+            }"""
+        )
+        assert svg_100["figW"] <= 390 and svg_100["svgW"] <= svg_100["wrapW"] + 2, f"SVG 100% Fit clipped: {svg_100}"
+        fig.locator('[data-testid="svg-zoom-in"]').click()
+        mp.wait_for_timeout(200)
+        assert fig.locator('[data-testid="svg-zoom-value"]').inner_text().strip() == "115%"
+        svg_115 = fig.evaluate(
+            """el => {
+                const figR = el.getBoundingClientRect();
+                const wrapR = el.querySelector('[data-testid="svg-scroll-wrapper"]').getBoundingClientRect();
+                const svg = el.querySelector('.interactive-svg-stage svg');
+                const svgR = svg.getBoundingClientRect();
+                return { figW: figR.width, wrapW: wrapR.width, svgW: svgR.width, docOverflow: document.documentElement.scrollWidth - window.innerWidth };
+            }"""
+        )
+        assert svg_115["figW"] <= 390 and svg_115["docOverflow"] <= 2, f"SVG 115% broke out of card/page: {svg_115}"
+        ratio_115 = svg_115["svgW"] / max(1, svg_100["svgW"])
+        assert 1.08 <= ratio_115 <= 1.25, f"SVG 115% jump was not gradual (ratio={ratio_115:.2f}, svgW={svg_115['svgW']})"
+        fig.locator('[data-testid="svg-zoom-reset"]').click()
+        mp.wait_for_timeout(150)
+        assert fig.locator('[data-testid="svg-zoom-value"]').inner_text().strip() == "100%"
+
+        # 12f. Bilingual typography checks: Heading 1 subtitle, nowrap on E-selectin / 12 μm/min, zero بکر
+        typo_check = mp.evaluate(
+            """() => {
+                const h1Sub = document.querySelector('#heading-1 .heading-en-sub');
+                const h1SubDir = h1Sub ? getComputedStyle(h1Sub).direction : '';
+                const bodyText = document.body.innerText;
+                const hasBekr = /(?:^|\\s)بکر(?:\\s|$)/.test(bodyText);
+                const hasZaya = bodyText.includes('مراکز زایا') || bodyText.includes('مرکز زایا');
+                const nowraps = Array.from(document.querySelectorAll('.abbas-prose .en-nowrap'));
+                const speedEl = nowraps.find(e => e.textContent && e.textContent.includes('12') && e.textContent.includes('m/min'));
+                const eselEl = nowraps.find(e => e.textContent && e.textContent.trim() === 'E-selectin');
+                const h2Wrap = getComputedStyle(document.querySelector('#heading-1')).textWrap || '';
+                return {
+                    h1SubText: h1Sub?.textContent?.trim() || '',
+                    h1SubDir,
+                    hasBekr,
+                    hasZaya,
+                    speedNowrap: speedEl ? getComputedStyle(speedEl).whiteSpace : '',
+                    eselNowrap: eselEl ? getComputedStyle(eselEl).whiteSpace : '',
+                    h2Wrap,
+                };
+            }"""
+        )
+        assert "Overview of Leukocyte Migration" in typo_check["h1SubText"] and typo_check["h1SubDir"] == "ltr", f"Bad Heading 1 subtitle: {typo_check}"
+        assert not typo_check["hasBekr"] and not typo_check["hasZaya"], f"Weird Persian terms still present: {typo_check}"
+        assert typo_check["speedNowrap"] == "nowrap" and typo_check["eselNowrap"] == "nowrap", f"Missing nowrap on E-selectin or 12 μm/min: {typo_check}"
+
+        mob_ctx.close()
+        results["12_mobile_fixes_all"] = (
+            True,
+            f"T-sheet contained, {tbl_check['count']} card tables, scroll lock, all {case_count} cases toggled, SVG 100%/115% gradual ({ratio_115:.2f}x), typography OK",
+        )
+    except Exception as e:
+        results["12_mobile_fixes_all"] = (False, str(e))
+
+    # -------------------------------------------------------------------------
+    # Gate 13: Desktop (1440x900) Intact Tables, Collapsible TOC, Outside-Click T,
+    #          Bookmarks + Dashboard Jump, Text-Selection Highlight + Drawer,
+    #          Custom Pomodoro, 4-Theme Personalization
+    # -------------------------------------------------------------------------
+    try:
+        page.goto(f"{base_url}#/study/ch03/full", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector(".abbas-prose table", timeout=20000)
+
+        # 13a. Desktop tables remain standard tables
+        dt_tbl = page.evaluate(
+            """() => {
+                const t = document.querySelector('.abbas-prose table');
+                const thead = t.querySelector('thead');
+                const td = t.querySelector('tbody td');
+                return {
+                    theadDisplay: getComputedStyle(thead).display,
+                    tdDisplay: getComputedStyle(td).display,
+                };
+            }"""
+        )
+        assert dt_tbl["theadDisplay"] == "table-header-group" and dt_tbl["tdDisplay"] == "table-cell", (
+            f"Desktop table broke: {dt_tbl}"
+        )
+
+        # 13b. Desktop T popover closes on outside click
+        page.locator('[data-testid="typo-trigger-btn"]').click()
+        page.wait_for_selector('[data-testid="typo-popover"]', timeout=4000)
+        page.locator("header h1").first.click()
+        page.wait_for_timeout(150)
+        assert page.locator('[data-testid="typo-popover"]').count() == 0, "Desktop T popover did not close on outside click"
+
+        # 13c. Collapsible Left TOC Panel (collapse -> persist across reload -> expand)
+        page.wait_for_selector('[data-testid="toc-collapse-btn"]', timeout=5000)
+        page.locator('[data-testid="toc-collapse-btn"]').click()
+        page.wait_for_selector('[data-testid="toc-expand-btn"]', timeout=4000)
+        page.reload(wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="toc-expand-btn"]', timeout=15000)
+        page.locator('[data-testid="toc-expand-btn"]').click()
+        page.wait_for_selector('[data-testid="toc-collapse-btn"]', timeout=4000)
+
+        # 13d. Desktop all clinical cases toggle cleanly even after Expand All
+        page.locator('[data-testid="toggle-all-cases-btn"]').click()
+        page.wait_for_timeout(150)
+        dt_cases = page.locator('[data-testid^="case-answer-toggle-"]')
+        dt_case_count = dt_cases.count()
+        for idx in range(dt_case_count):
+            b = dt_cases.nth(idx)
+            b.scroll_into_view_if_needed()
+            b.click()
+            assert b.get_attribute("aria-expanded") == "false", f"Desktop case #{idx+1} failed to collapse"
+            b.click()
+            assert b.get_attribute("aria-expanded") == "true", f"Desktop case #{idx+1} failed to re-expand"
+        page.locator('[data-testid="toggle-all-cases-btn"]').click()
+        page.wait_for_timeout(100)
+
+        # 13e. Smart Bookmarks: click heading bookmark -> reload -> jump from Dashboard
+        bm_btn = page.locator('[data-bookmark-heading="heading-19"]')
+        bm_btn.scroll_into_view_if_needed()
+        bm_btn.click()
+        page.wait_for_selector('[data-testid="jump-bookmark-btn"]', timeout=5000)
+        assert page.locator('#heading-19.heading-bookmarked').count() == 1, "Heading bookmark ribbon not applied"
+        page.goto(f"{base_url}#/dashboard", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="dashboard-jump-bm-heading-19"]', timeout=12000)
+        page.locator('[data-testid="dashboard-jump-bm-heading-19"]').click()
+        page.wait_for_selector('#heading-19.heading-bookmarked', timeout=15000)
+
+        # 13f. Text-Selection Floating Highlight Toolbar + Organized Drawer Jump
+        sel_ok = page.evaluate(
+            """() => {
+                const p = document.querySelector('.abbas-prose p[data-block-id]');
+                if (!p) return false;
+                const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+                let tn;
+                while ((tn = walker.nextNode())) {
+                    if (tn.nodeValue && tn.nodeValue.trim().length > 18) {
+                        const range = document.createRange();
+                        range.setStart(tn, 0);
+                        range.setEnd(tn, 14);
+                        const sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+                        return true;
+                    }
+                }
+                return false;
+            }"""
+        )
+        assert sel_ok, "Could not create text selection in prose"
+        page.wait_for_selector('[data-testid="selection-highlight-toolbar"]', timeout=5000)
+        page.locator('[data-testid="quick-hl-teal"]').click()
+        page.wait_for_selector('mark.inline-user-hl-teal', timeout=5000)
+        page.locator('[data-testid="open-annotations-drawer"]').click()
+        page.wait_for_selector('[data-testid="annotations-drawer"]', timeout=5000)
+        assert page.locator('[data-testid="drawer-annotation-item"]').count() >= 1
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(150)
+
+        # 13g. Manual Pomodoro Duration + Persistence
+        page.locator('[data-testid="pomodoro-config-btn"]').first.click()
+        page.wait_for_selector('[data-testid="pomodoro-popover"]', timeout=4000)
+        page.locator('[data-testid="pomodoro-preset-45"]').click()
+        page.wait_for_timeout(150)
+        assert page.locator('[data-testid="pomodoro-clock"]').first.inner_text().strip() == "۴۵:۰۰"
+        page.keyboard.press("Escape")
+        page.reload(wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="pomodoro-clock"]', timeout=15000)
+        assert page.locator('[data-testid="pomodoro-clock"]').first.inner_text().strip() == "۴۵:۰۰"
+
+        # 13h. 4-Theme Personalization (OLED -> Dark -> Warm)
+        page.goto(f"{base_url}#/settings", wait_until=goto_wait, timeout=goto_timeout)
+        page.wait_for_selector('[data-testid="personalization-section"]', timeout=12000)
+        page.locator('[data-testid="theme-option-oled"]').click()
+        page.wait_for_timeout(150)
+        assert page.evaluate("document.documentElement.getAttribute('data-theme') === 'oled' && document.documentElement.classList.contains('dark')")
+        page.locator('[data-testid="reset-prefs-btn"]').click()
+        page.wait_for_timeout(150)
+        assert page.evaluate("document.documentElement.getAttribute('data-theme') === 'warm' && !document.documentElement.classList.contains('dark')")
+
+        results["13_desktop_features_all"] = (
+            True,
+            f"Desktop tables intact, T outside-click, TOC collapse/reload, {dt_case_count} cases, bookmark+Dashboard jump, inline highlight+drawer, 45m Pomodoro, OLED/Warm reset OK",
+        )
+    except Exception as e:
+        results["13_desktop_features_all"] = (False, str(e))
 
     # -------------------------------------------------------------------------
     # Gate 1 & Gate 2: Console/Page Errors & Network 404/500 Audit
@@ -522,9 +847,50 @@ def capture_visual_qa_screenshots(browser: Browser, base_url: str) -> tuple[list
             page.screenshot(path=str(out))
             captured.append(out)
 
-            # 2. Study SVG clicked / Molecule Panel (desktop) or Bottom Sheet (mobile)
+            # 2. Targeted Mobile & Desktop Visual QA Shots (T-sheet, Mobile Cards, SVG 115%, Cases, Molecule Panel)
             if vp_name in ("1440x900", "390x844"):
                 if is_mob:
+                    # 2a. Mobile T-Sheet open inside 390px
+                    if theme == "light":
+                        page.evaluate("window.scrollTo(0, 0)")
+                        page.locator('[data-testid="typo-trigger-btn"]').click()
+                        page.wait_for_selector('[data-testid="typo-sheet"]', timeout=4000)
+                        page.wait_for_timeout(220)
+                        out = SCREENSHOT_DIR / f"{vp_name}_{theme}_02a_typo_sheet.png"
+                        page.screenshot(path=str(out))
+                        captured.append(out)
+                        page.mouse.click(195, 40)
+                        page.wait_for_timeout(200)
+
+                    # 2b. Mobile Stacked Card Table (Table 3.1 Selectins)
+                    tbl = page.locator('.abbas-prose table').nth(1)
+                    tbl.scroll_into_view_if_needed()
+                    page.wait_for_timeout(220)
+                    out = SCREENSHOT_DIR / f"{vp_name}_{theme}_02b_mobile_card_table.png"
+                    page.screenshot(path=str(out))
+                    captured.append(out)
+
+                    # 2c. Mobile SVG at 115% zoom + fixed commas caption
+                    if theme == "light":
+                        fig = page.locator('[data-testid="interactive-svg-figure"]').first
+                        fig.scroll_into_view_if_needed()
+                        fig.locator('[data-testid="svg-zoom-in"]').click()
+                        page.wait_for_timeout(250)
+                        out = SCREENSHOT_DIR / f"{vp_name}_{theme}_02c_svg_115pct.png"
+                        page.screenshot(path=str(out))
+                        captured.append(out)
+                        fig.locator('[data-testid="svg-zoom-reset"]').click()
+                        page.wait_for_timeout(150)
+
+                        # 2d. Mobile Heading 5.2 + 12 μm/min + Case 4
+                        h52 = page.locator('#heading-19')
+                        h52.scroll_into_view_if_needed()
+                        page.wait_for_timeout(200)
+                        out = SCREENSHOT_DIR / f"{vp_name}_{theme}_02d_heading_5_2.png"
+                        page.screenshot(path=str(out))
+                        captured.append(out)
+
+                    # 2e. Mobile Molecule Bottom Sheet
                     mol_el = page.locator('.abbas-prose [data-molecule-id]').first
                     mol_el.scroll_into_view_if_needed()
                     mol_el.click()

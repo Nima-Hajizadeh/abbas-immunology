@@ -1,0 +1,14 @@
+{
+  "ch02": {
+    "full": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-full.pdf",
+    "quick": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-quick.pdf",
+    "exam-sheet": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-exam-sheet.pdf",
+    "qbank": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch02-qbank.pdf"
+  },
+  "ch03": {
+    "full": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-full.pdf",
+    "quick": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-quick.pdf",
+    "exam-sheet": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-exam-sheet.pdf",
+    "qbank": "https://github.com/Nima-Hajizadeh/abbas-immunology/releases/download/pdfs-latest/Abbas-Ch03-qbank.pdf"
+  }
+}

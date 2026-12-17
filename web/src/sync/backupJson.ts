@@ -1,13 +1,16 @@
 import { appDb } from '../db/appDb';
 import type {
   AnnotationRecord,
+  BookmarkRecord,
   FsrsCardRecord,
   QBankAttemptRecord,
   StudyProgressRecord,
+  UserPrefsRecord,
 } from '../types';
+import { sanitizeUserPreferences, saveLocalUserPreferences } from '../utils/prefs';
 
 export interface AbbasBackupPayload {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   exportedAt: string;
   app: 'abbas-immunology-pwa';
   tables: {
@@ -15,19 +18,24 @@ export interface AbbasBackupPayload {
     fsrs_cards: FsrsCardRecord[];
     study_progress: StudyProgressRecord[];
     annotations: AnnotationRecord[];
+    bookmarks?: BookmarkRecord[];
+    user_prefs?: UserPrefsRecord[];
   };
 }
 
 export async function buildBackupPayload(): Promise<AbbasBackupPayload> {
-  const [qbank_attempts, fsrs_cards, study_progress, annotations] = await Promise.all([
-    appDb.qbank_attempts.toArray(),
-    appDb.fsrs_cards.toArray(),
-    appDb.study_progress.toArray(),
-    appDb.annotations.toArray(),
-  ]);
+  const [qbank_attempts, fsrs_cards, study_progress, annotations, bookmarks, user_prefs] =
+    await Promise.all([
+      appDb.qbank_attempts.toArray(),
+      appDb.fsrs_cards.toArray(),
+      appDb.study_progress.toArray(),
+      appDb.annotations.toArray(),
+      appDb.bookmarks.toArray(),
+      appDb.user_prefs.toArray(),
+    ]);
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     exportedAt: new Date().toISOString(),
     app: 'abbas-immunology-pwa',
     tables: {
@@ -35,6 +43,8 @@ export async function buildBackupPayload(): Promise<AbbasBackupPayload> {
       fsrs_cards,
       study_progress,
       annotations,
+      bookmarks,
+      user_prefs,
     },
   };
 }
@@ -44,6 +54,8 @@ export interface MergeSummary {
   fsrsMerged: number;
   progressMerged: number;
   annotationsMerged: number;
+  bookmarksMerged: number;
+  prefsMerged: number;
 }
 
 function isNewer(incomingIso?: string, existingIso?: string): boolean {
@@ -54,7 +66,7 @@ function isNewer(incomingIso?: string, existingIso?: string): boolean {
 
 /**
  * Smart Last-Write-Wins (updatedAt) merge into Dexie so restoring a backup or
- * syncing across devices never clobbers newer study progress.
+ * syncing across devices never clobbers newer study progress, bookmarks, or user settings.
  */
 export async function mergeBackupPayload(payload: AbbasBackupPayload): Promise<MergeSummary> {
   if (!payload || !payload.tables) {
@@ -65,13 +77,19 @@ export async function mergeBackupPayload(payload: AbbasBackupPayload): Promise<M
   let fsrsMerged = 0;
   let progressMerged = 0;
   let annotationsMerged = 0;
+  let bookmarksMerged = 0;
+  let prefsMerged = 0;
 
   await appDb.transaction(
     'rw',
-    appDb.qbank_attempts,
-    appDb.fsrs_cards,
-    appDb.study_progress,
-    appDb.annotations,
+    [
+      appDb.qbank_attempts,
+      appDb.fsrs_cards,
+      appDb.study_progress,
+      appDb.annotations,
+      appDb.bookmarks,
+      appDb.user_prefs,
+    ],
     async () => {
       for (const item of payload.tables.qbank_attempts || []) {
         if (!item?.questionId) continue;
@@ -108,10 +126,43 @@ export async function mergeBackupPayload(payload: AbbasBackupPayload): Promise<M
           annotationsMerged += 1;
         }
       }
+
+      for (const bm of payload.tables.bookmarks || []) {
+        if (!bm?.id) continue;
+        const local = await appDb.bookmarks.get(bm.id);
+        if (!local || isNewer(bm.updatedAt, local.updatedAt)) {
+          await appDb.bookmarks.put(bm);
+          bookmarksMerged += 1;
+        }
+      }
+
+      for (const prefRec of payload.tables.user_prefs || []) {
+        if (!prefRec?.key || !prefRec?.value) continue;
+        const local = await appDb.user_prefs.get(prefRec.key);
+        if (!local || isNewer(prefRec.updatedAt, local.updatedAt)) {
+          const clean = sanitizeUserPreferences({ ...prefRec.value, updatedAt: prefRec.updatedAt });
+          await appDb.user_prefs.put({
+            key: prefRec.key,
+            value: clean,
+            updatedAt: clean.updatedAt,
+          });
+          if (prefRec.key === 'app_settings') {
+            saveLocalUserPreferences(clean);
+          }
+          prefsMerged += 1;
+        }
+      }
     }
   );
 
-  return { qbankMerged, fsrsMerged, progressMerged, annotationsMerged };
+  return {
+    qbankMerged,
+    fsrsMerged,
+    progressMerged,
+    annotationsMerged,
+    bookmarksMerged,
+    prefsMerged,
+  };
 }
 
 export async function downloadJsonBackup(): Promise<void> {

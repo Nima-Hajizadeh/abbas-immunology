@@ -26,25 +26,34 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Any
 
-import pymupdf as fitz  # PyMuPDF (used for combining PDFs cleanly)
+import pymupdf as fitz  # PyMuPDF (used for combining & compressing PDFs cleanly)
 import yaml
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = ROOT / "templates"
 FONTS_DIR = ROOT / "assets" / "fonts"
 DIST_DIR = ROOT / "dist-pdf"
+
+# Optimal A4 print image target (~200 DPI across 170mm printable width)
+# Keeps all book figure text razor-sharp in full color while cutting PDF size ~85%
+PDF_IMAGE_MAX_WIDTH = 1350
+PDF_JPEG_QUALITY = 85
 
 PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
@@ -166,6 +175,83 @@ def resolve_asset_uri(src_rel: str) -> str:
     if p.exists():
         return p.resolve().as_uri()
     return src_rel
+
+
+def resolve_optimized_pdf_image_uri(src_rel: str, img_cache_dir: Path | None) -> str:
+    """
+    Convert heavy 300 DPI PNG figures into crisp ~200 DPI full-color JPEGs inside a
+    temporary build directory so Chromium embeds compact streams (original 300 DPI PNGs
+    in assets/book-figures/ are NEVER modified). SVGs remain untouched as vectors.
+    """
+    if img_cache_dir is None or src_rel.startswith(("http://", "https://", "data:", "file://")):
+        return resolve_asset_uri(src_rel)
+    p = Path(src_rel)
+    if not p.is_absolute():
+        p = ROOT / src_rel
+    if not p.exists() or p.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+        return resolve_asset_uri(src_rel)
+
+    digest = hashlib.sha1(str(p.resolve()).encode("utf-8")).hexdigest()[:12]
+    out_jpg = img_cache_dir / f"{p.stem}_{digest}.jpg"
+    if out_jpg.exists():
+        return out_jpg.resolve().as_uri()
+
+    try:
+        with Image.open(p) as im:
+            # Composite transparency cleanly onto pure white for print
+            if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+                rgba = im.convert("RGBA")
+                bg = Image.new("RGB", rgba.size, (255, 255, 255))
+                bg.paste(rgba, mask=rgba.split()[-1])
+                rgb = bg
+            elif im.mode != "RGB":
+                rgb = im.convert("RGB")
+            else:
+                rgb = im
+
+            w, h = rgb.size
+            if w > PDF_IMAGE_MAX_WIDTH:
+                new_h = max(1, round(h * (PDF_IMAGE_MAX_WIDTH / w)))
+                rgb = rgb.resize((PDF_IMAGE_MAX_WIDTH, new_h), Image.Resampling.LANCZOS)
+
+            rgb.save(
+                out_jpg,
+                format="JPEG",
+                quality=PDF_JPEG_QUALITY,
+                optimize=True,
+                progressive=False,
+                subsampling=1,
+            )
+        return out_jpg.resolve().as_uri()
+    except Exception as exc:
+        print(f"[WARN] Falling back to raw image for {p.name}: {exc}")
+        return p.resolve().as_uri()
+
+
+def optimize_pdf_file(pdf_path: Path) -> None:
+    """Losslessly compact PDF structure, object streams, and embedded streams with PyMuPDF."""
+    if not pdf_path.exists():
+        return
+    tmp_opt = pdf_path.with_suffix(".opt.pdf")
+    try:
+        with fitz.open(pdf_path) as doc:
+            doc.save(
+                str(tmp_opt),
+                garbage=4,
+                deflate=True,
+                clean=True,
+                deflate_images=True,
+                deflate_fonts=True,
+            )
+        if tmp_opt.exists() and tmp_opt.stat().st_size > 0:
+            if tmp_opt.stat().st_size < pdf_path.stat().st_size:
+                tmp_opt.replace(pdf_path)
+            else:
+                tmp_opt.unlink()
+    except Exception as exc:
+        print(f"[WARN] PyMuPDF compression skipped for {pdf_path.name}: {exc}")
+        if tmp_opt.exists():
+            tmp_opt.unlink()
 
 
 def preprocess_custom_blocks(md_text: str, md_renderer: MarkdownIt) -> tuple[str, list[dict[str, str]]]:
@@ -422,11 +508,11 @@ def auto_isolate_ltr_in_soup(soup: BeautifulSoup) -> None:
         text_node.replace_with(frag)
 
 
-def postprocess_html(raw_html: str) -> str:
+def postprocess_html(raw_html: str, img_cache_dir: Path | None = None) -> str:
     """
     Upgrade standalone <img> paragraphs into academic <figure> elements,
-    inline referenced SVG files for sharp vector printing, isolate LTR symbols,
-    and highlight any optional OCR flags.
+    inline referenced SVG files for sharp vector printing, optimize raster figures
+    for compact A4 PDFs, isolate LTR symbols, and highlight any optional OCR flags.
     """
     soup = BeautifulSoup(raw_html, "html.parser")
 
@@ -450,7 +536,7 @@ def postprocess_html(raw_html: str) -> str:
                 parent.replace_with(fig)
             continue
 
-        img["src"] = resolve_asset_uri(src)
+        img["src"] = resolve_optimized_pdf_image_uri(src, img_cache_dir)
         if parent and parent.name == "p" and len([c for c in parent.contents if str(c).strip()]) == 1:
             fig = soup.new_tag("figure", attrs={"class": "academic-figure"})
             img_copy = img.extract()
@@ -463,6 +549,12 @@ def postprocess_html(raw_html: str) -> str:
 
     auto_isolate_ltr_in_soup(soup)
     rendered = str(soup)
+    # Anchor Persian comma between adjacent LTR spans with RLM so print layout stays crisp
+    rendered = re.sub(
+        r'(</span>)\s*،\s*(<span\b[^>]*dir=["\']ltr["\'])',
+        lambda m: f"{m.group(1)}\u200f،\u200f {m.group(2)}",
+        rendered,
+    )
     # Style [نیاز به بررسی دست‌خط] tags clearly in monochrome (for optional inbox handwritten notes)
     rendered = rendered.replace(
         "[نیاز به بررسی دست‌خط]",
@@ -471,13 +563,19 @@ def postprocess_html(raw_html: str) -> str:
     return rendered
 
 
-def render_note_html(md_path: Path, chapter_num: int, layer: str, toc_entry: dict[str, Any] | None) -> tuple[str, str]:
+def render_note_html(
+    md_path: Path,
+    chapter_num: int,
+    layer: str,
+    toc_entry: dict[str, Any] | None,
+    img_cache_dir: Path | None = None,
+) -> tuple[str, str]:
     raw_md = md_path.read_text(encoding="utf-8")
     meta, body_md = parse_frontmatter(raw_md)
     md_renderer = create_markdown_renderer()
 
     processed_md, case_answers = preprocess_custom_blocks(body_md, md_renderer)
-    content_html = postprocess_html(md_renderer.render(processed_md))
+    content_html = postprocess_html(md_renderer.render(processed_md), img_cache_dir=img_cache_dir)
 
     # Build end-of-chapter clinical case answers section (for full.pdf)
     case_answers_html = ""
@@ -714,6 +812,7 @@ def html_to_pdf(html_content: str, out_pdf: Path, header_title: str, compact_mar
                     )
                 finally:
                     browser.close()
+            optimize_pdf_file(out_pdf)
             return engine_used
         except Exception as exc:
             last_error = exc
@@ -723,6 +822,7 @@ def html_to_pdf(html_content: str, out_pdf: Path, header_title: str, compact_mar
             import weasyprint  # type: ignore
 
             weasyprint.HTML(filename=str(tmp_html), base_url=str(ROOT)).write_pdf(str(out_pdf))
+            optimize_pdf_file(out_pdf)
             return "weasyprint-fallback"
         except Exception as wp_exc:
             raise RuntimeError(
@@ -758,16 +858,21 @@ def build_chapter(chapter_num: int, only: str | None = None) -> list[Path]:
 
     layers = [only] if only in ("full", "quick", "exam-sheet") else ([] if only == "qbank" else ["full", "quick", "exam-sheet"])
 
-    for layer in layers:
-        md_path = ch_dir / f"{layer}.md"
-        if not md_path.exists():
-            print(f"[SKIP] {md_path} does not exist.")
-            continue
-        html_str, doc_title = render_note_html(md_path, chapter_num, layer, toc_entry)
-        out_pdf = out_dir / f"{layer}.pdf"
-        engine = html_to_pdf(html_str, out_pdf, doc_title, compact_margins=(layer == "exam-sheet"))
-        print(f"[OK] {out_pdf.relative_to(ROOT)} (engine: {engine})")
-        built.append(out_pdf)
+    with tempfile.TemporaryDirectory(prefix=f"abbas_pdf_img_{code}_") as tmp_img_str:
+        tmp_img_dir = Path(tmp_img_str)
+        for layer in layers:
+            md_path = ch_dir / f"{layer}.md"
+            if not md_path.exists():
+                print(f"[SKIP] {md_path} does not exist.")
+                continue
+            html_str, doc_title = render_note_html(
+                md_path, chapter_num, layer, toc_entry, img_cache_dir=tmp_img_dir
+            )
+            out_pdf = out_dir / f"{layer}.pdf"
+            engine = html_to_pdf(html_str, out_pdf, doc_title, compact_margins=(layer == "exam-sheet"))
+            size_mb = out_pdf.stat().st_size / (1024 * 1024)
+            print(f"[OK] {out_pdf.relative_to(ROOT)} ({size_mb:.2f} MB | engine: {engine})")
+            built.append(out_pdf)
 
     if only in (None, "qbank"):
         qbank_path = ROOT / "data" / "qbank" / f"{code}.json"
@@ -775,7 +880,8 @@ def build_chapter(chapter_num: int, only: str | None = None) -> list[Path]:
             html_str, doc_title = render_qbank_html(qbank_path, chapter_num, toc_entry, chapter_meta)
             out_pdf = out_dir / "qbank.pdf"
             engine = html_to_pdf(html_str, out_pdf, doc_title, compact_margins=False)
-            print(f"[OK] {out_pdf.relative_to(ROOT)} (engine: {engine})")
+            size_mb = out_pdf.stat().st_size / (1024 * 1024)
+            print(f"[OK] {out_pdf.relative_to(ROOT)} ({size_mb:.2f} MB | engine: {engine})")
             built.append(out_pdf)
         else:
             print(f"[SKIP] {qbank_path} does not exist.")
@@ -799,7 +905,14 @@ def build_combined_pdfs() -> list[Path]:
             merged.insert_pdf(src_doc)
             src_doc.close()
         out_path = combined_dir / f"abbas-{artifact}-all.pdf"
-        merged.save(out_path)
+        merged.save(
+            str(out_path),
+            garbage=4,
+            deflate=True,
+            clean=True,
+            deflate_images=True,
+            deflate_fonts=True,
+        )
         merged.close()
         print(f"[OK] Combined ({len(parts)} chapters) -> {out_path.relative_to(ROOT)}")
         outputs.append(out_path)

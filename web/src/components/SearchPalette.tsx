@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BookOpen, ClipboardCheck, Dna, FileText, Loader2, Search, X } from 'lucide-react';
 import type { SearchResultItem } from '../types';
 import { useSearchWorker, type SearchFilterKind } from '../hooks/useSearchWorker';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { formatBidiPlainText, toFa } from '../utils/bidi';
 
 interface SearchPaletteProps {
@@ -23,6 +24,7 @@ export default function SearchPalette({ open, onClose, onSelectResult }: SearchP
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const { ensureWorker, isReady, docCount, results, searching, search } = useSearchWorker();
+  useScrollLock(open);
 
   useEffect(() => {
     if (open) {
@@ -76,6 +78,7 @@ export default function SearchPalette({ open, onClose, onSelectResult }: SearchP
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] sm:pt-[11vh] px-3 sm:px-4 bg-black/50 backdrop-blur-[2px] animate-fade-in"
+      style={{ touchAction: 'none', overscrollBehavior: 'none' }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -146,7 +149,11 @@ export default function SearchPalette({ open, onClose, onSelectResult }: SearchP
         </div>
 
         {/* Results List */}
-        <div className="overflow-y-auto flex-1 divide-y divide-[var(--border-subtle)]" data-testid="search-palette-results">
+        <div
+          className="overflow-y-auto overscroll-contain flex-1 divide-y divide-[var(--border-subtle)]"
+          style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}
+          data-testid="search-palette-results"
+        >
           {query.trim().length < 2 ? (
             <div className="py-12 px-6 text-center space-y-2">
               <p className="text-sm text-[var(--text-secondary)]">
