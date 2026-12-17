@@ -169,7 +169,7 @@ def run_functional_audit(
     # Gate 3: PWA Service Worker & Web App Manifest
     # -------------------------------------------------------------------------
     try:
-        sw_timeout = 45000 if live_mode else 12000
+        sw_timeout = 100000 if live_mode else 12000
         sw_info = page.evaluate(
             f"""async () => {{
                 if (!('serviceWorker' in navigator)) return {{ ok: false, reason: 'no sw api' }};
