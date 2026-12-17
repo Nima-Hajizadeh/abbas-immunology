@@ -56,7 +56,8 @@ def ref_exists(ref: str) -> bool:
 
 
 def main() -> int:
-    print("1. Building web/dist ...")
+    print("1. Type-checking (tsc --noEmit) & building web/dist ...")
+    subprocess.run(["npx", "tsc", "--noEmit"], cwd=str(WEB_DIR), env=make_env(), check=True)
     subprocess.run(["npm", "run", "build"], cwd=str(WEB_DIR), env=make_env(), check=True)
 
     with tempfile.TemporaryDirectory() as tmp:

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Local Vazirmatn & B Nazanin @font-face rules are injected in main.jsx via import.meta.env.BASE_URL */
+/* Local Vazirmatn & B Nazanin WOFF2 @font-face rules are injected in main.tsx via import.meta.env.BASE_URL */
 
 /* Eye-Comfort Editorial Color Tokens (Notion / Medium / Apple Books) */
 :root {
@@ -75,21 +75,42 @@
     max-width: 100%;
   }
 
+  /* Clean Borderless LTR Isolation — ZERO gray code pills */
   [dir='ltr'],
   .ltr,
-  .ltr-term {
+  .ltr-term,
+  .en-term {
     direction: ltr;
     unicode-bidi: isolate;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif;
     font-feature-settings: "ss01" 0;
+    background: transparent;
+    border: none;
+    padding: 0;
   }
+}
+
+/* =========================================================
+   Subtle Smart Cross-Linked Molecules Inside Chapter Text
+   ========================================================= */
+.mol-link {
+  cursor: pointer;
+  border-bottom: 1px dotted color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.mol-link:hover,
+.mol-link:focus-visible {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+  outline: none;
 }
 
 /* =========================================================
    Calm Editorial Reading Prose (Apple Books / Medium Style)
    ========================================================= */
 .abbas-prose {
-  font-size: var(--reader-font-size, 1.03rem);
+  font-size: var(--reader-font-size, 1.04rem);
   line-height: var(--reader-line-height, 2.0);
   color: var(--text-primary);
   min-width: 0;
@@ -188,7 +209,7 @@
   color: var(--text-secondary);
 }
 
-/* ZERO gray pills around English terms — clean natural inline Latin text */
+/* ZERO gray pills around inline code/English terms */
 .abbas-prose code {
   direction: ltr;
   unicode-bidi: isolate;
@@ -199,7 +220,6 @@
   background: transparent;
   border: none;
   padding: 0;
-  font-feature-settings: "ss01" 0;
 }
 
 .abbas-prose pre {
@@ -220,7 +240,45 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Booktabs Minimal Academic Tables (No vertical grid clutter + mobile scroll wrapper) */
+/* User Highlights & Annotation Mode */
+.annotation-mode-active [data-block-id] {
+  cursor: pointer;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  transition: background-color 140ms ease;
+}
+
+.annotation-mode-active [data-block-id]:hover {
+  background-color: var(--bg-subtle);
+}
+
+.abbas-prose .user-highlight {
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+.abbas-prose .user-highlight-amber {
+  background-color: rgba(217, 173, 76, 0.16);
+  border-right: 3px solid var(--trap-bar);
+}
+
+.abbas-prose .user-highlight-teal {
+  background-color: rgba(59, 122, 117, 0.14);
+  border-right: 3px solid var(--pearl-bar);
+}
+
+.abbas-prose .user-highlight-rose {
+  background-color: rgba(181, 71, 71, 0.13);
+  border-right: 3px solid var(--danger);
+}
+
+.abbas-prose .user-highlight-slate {
+  background-color: rgba(59, 82, 107, 0.12);
+  border-right: 3px solid var(--accent);
+}
+
+/* Booktabs Minimal Academic Tables */
 .abbas-prose .table-scroll {
   width: 100%;
   max-width: 100%;
@@ -284,7 +342,7 @@
   opacity: 0.95;
 }
 
-/* Wide-Screen Side-by-Side Book Figure Card (stacks cleanly on narrow screens) */
+/* Wide-Screen Side-by-Side Book Figure Card */
 .abbas-prose .book-figure-card {
   margin: 1.75rem 0;
   border-radius: 0.85rem;
@@ -353,6 +411,13 @@
   border-radius: 3px;
 }
 
+.srs-cloze-reveal {
+  color: var(--accent-text);
+  background-color: var(--accent-soft);
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
 .ocr-review-chip {
   display: inline-flex;
   align-items: center;
@@ -402,6 +467,21 @@
   }
 }
 
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-fade-in {
-  animation: fadeSlideUp 200ms ease-out;
+  animation: fadeSlideUp 180ms ease-out;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
