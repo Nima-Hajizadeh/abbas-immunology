@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جزوه ایمونولوژی — نسخه وب تعاملی</title>
+  <meta name="description" content="نسخه دیجیتال ساختاریافته برگرفته از جزوه دست‌نویس (منبع واحد حقیقت)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23162454'/%3E%3Cpath d='M32 34v18M32 34L17 16M32 34l15-18' stroke='%23F062A2' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="btn btn-menu" id="btn-menu" aria-label="فهرست مطالب">☰ فهرست</button>
+      <div class="brand-wrap">
+        <a class="brand-title" href="#top">جزوه ایمونولوژی</a>
+        <span class="brand-sub">صفحات ۱ تا ۱۶</span>
+        <a class="btn" href="../" title="بازگشت به وب‌اپ ایمونولوژی ابولعباس">🏠 ابولعباس</a>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="search-input" class="search-input" placeholder="جستجوی فارسی یا انگلیسی..." autocomplete="off" aria-label="جستجو در جزوه">
+        <span class="search-kbd">/</span>
+        <div class="search-results" id="search-results" role="listbox"></div>
+      </div>
+
+      <div class="controls">
+        <select id="page-jump" class="page-select" aria-label="پرش به صفحه دست‌نویس">
+          <option value="">برو به صفحه دست‌نویس...</option><option value="1">ص ۱ — Immune cells</option><option value="2">ص ۲ — Neutrophils and Macrophages</option><option value="3">ص ۳ — ادامه نوتروفیل‌ها (گرانول‌های Azurop</option><option value="4">ص ۴ — ماکروفاژها (منشأ، ماکروفاژهای تخصصی،</option><option value="5">ص ۵ — فاگوسیتوز توسط ماکروفاژها، عملکردهای</option><option value="6">ص ۶ — ادامه عملکرد ماکروفاژ (رگ‌زایی/بازسا</option><option value="7">ص ۷ — فعال‌سازی کلاسیک و آلترناتیو ماکروفا</option><option value="8">ص ۸ — Basophils و Eosinophils</option><option value="9">ص ۹ — Dendritic cells (DCs) و زیرگروه‌های </option><option value="10">ص ۱۰ — pDCs، Monocyte-Derived DCs، Langerha</option><option value="11">ص ۱۱ — زیرگروه‌های B-Lymphocytes، Notch Sig</option><option value="12">ص ۱۲ — ادامه T-Cells (Treg، αβ-TCRs)، نسبت </option><option value="13">ص ۱۳ — تمایز لنفوسیت‌های B و T، متابولیسم N</option><option value="14">ص ۱۴ — ادامه Plasma cells، ایزوتایپ‌ها، CD2</option><option value="15">ص ۱۵ — ادامه ILC1/ILC2/ILC3، LTi cells، تحم</option><option value="16">ص ۱۶ — ادامه خون‌سازی در بزرگسالی، مارکرهای</option>
+        </select>
+        <button type="button" class="btn" id="btn-hide-helpers" aria-pressed="false" title="مخفی یا نمایش ۴ نوع باکس تکمیلی">📚 جزوه + تکمیلی</button>
+        <button type="button" class="btn" id="btn-quick-review" aria-pressed="false" title="فقط تیترها، جمع‌بندی‌ها، جداول و سرنخ‌های حافظه">⚡ مرور شب امتحان</button>
+        <button type="button" class="btn" id="btn-glossary" title="مرور الفبایی اصطلاحات انگلیسی">📖 واژه‌نامه</button>
+        <a class="btn btn-dl" href="./downloads/immunology_notes.pdf" download>⬇ PDF</a>
+        <a class="btn btn-dl" href="./downloads/immunology_notes.docx" download>⬇ Word</a>
+        <button type="button" class="btn" id="btn-theme" aria-pressed="false" title="تغییر حالت روز و شب">🌙 شب</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="فهرست مطالب">
+      <div class="toc-header">
+        <span class="toc-title">فهرست مطالب</span>
+        <button type="button" class="btn toc-close" id="btn-toc-close" aria-label="بستن فهرست">✕</button>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link lvl-1" href="#sec-0001">۱. سلول‌های ایمنی (Immune cells)</a></li>
+<li><a class="toc-link lvl-1" href="#sec-0009">۲. نوتروفیل‌ها و ماکروفاژها (Neutrophils and Macrophages)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0018">نوتروفیل‌ها (Neutrophils) (طول عمر نهایتاً ۵ روز)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0028">مونوسیت‌ها (1–7 days) (پیش‌ساز ماکروفاژها) (10–15 μm)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0032">ماکروفاژها (طول عمر نسبتاً زیاد)</a></li>
+<li><a class="toc-link lvl-1" href="#sec-0057">۳. ماست‌سل‌ها، بازوفیل‌ها و ائوزینوفیل‌ها (Mast cells, Basophils, Eosinophils)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0058">ماست‌سل‌ها (Mast cells) (bone marrow-derived)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0064">بازوفیل‌ها (Basophils)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0068">ائوزینوفیل‌ها (Eosinophils)</a></li>
+<li><a class="toc-link lvl-1" href="#sec-0080">۴. سلول‌های دندریتیک (Dendritic cells — DCs)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0087">سلول‌های دندریتیک کلاسیک (cDCs)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0093">سلول‌های دندریتیک پلاسماسیتوئید (pDCs)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0096">سلول‌های دندریتیک مشتق از مونوسیت (Monocyte-Derived DCs)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0099">سلول‌های لانگرهانس (Langerhans cells) و FDCs</a></li>
+<li><a class="toc-link lvl-1" href="#sec-0106">۵. لنفوسیت‌ها (Lymphocytes) (Part of adaptive immunity)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0109">لنفوسیت‌های B (B-Lymphocytes)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0117">لنفوسیت‌های T (T-Cells)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0132">تمایز، متابولیسم و بقای لنفوسیت‌ها</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0139">پلاسمابلاست‌ها (Plasmablast) و پلاسماسل‌ها (Plasma cells)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0149">فاکتورهای رونویسی زیرگروه‌های T-Helper (Th)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0156">سلول‌های NK و ILC (NK cells &amp; ILC cells)</a></li>
+<li><a class="toc-link lvl-1" href="#sec-0165">۶. تحمل مرکزی، مغز استخوان و خون‌سازی (Hematopoiesis)</a></li>
+<li><a class="toc-link lvl-2" href="#sub-0167">واژگان کلیدی ساختار مغز استخوان و خون‌سازی</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-card">
+      <section class="hero-banner">
+        <h1>جزوه ایمونولوژی</h1>
+        <p>نسخه دیجیتال ساختاریافته برگرفته از جزوه دست‌نویس (منبع واحد حقیقت)</p>
+        <div class="hero-meta">
+          <span>پوشش دست‌نویس: <strong>صفحات ۱ تا ۱۶</strong></span>
+          <span>•</span>
+          <span>خروجی همگام <bdi class="en" dir="ltr">LaTeX / PDF / Word / Web</bdi></span>
+          <span>•</span>
+          <span>۷ نمودار برداری تعاملی</span>
+        </div>
+      </section>
+
+      <div class="mode-banner qr-banner">
+        <span>⚡ <strong>حالت مرور سریع شب امتحان فعال است:</strong> فقط سرفصل‌ها، جدول‌های مقایسه، جمع‌بندی‌ها و سرنخ‌های حافظه نمایش داده می‌شوند.</span>
+        <button type="button" class="btn" id="btn-exit-qr">بازگشت به متن کامل</button>
+      </div>
+      <div class="mode-banner hh-banner">
+        <span>📝 <strong>نمایش فقط متن جزوه دست‌نویس:</strong> ۴ نوع باکس کمکی (تکمیلی، جدول مقایسه، جمع‌بندی و سرنخ حافظه) مخفی شده‌اند.</span>
+        <button type="button" class="btn" id="btn-exit-hh">نمایش باکس‌های تکمیلی</button>
+      </div>
+
+      <div class="hw-marker" id="hw-page-1"><span class="hw-badge" title="صفحه ۱ جزوه دست‌نویس">ص ۱</span></div>
+<h2 class="sec-h1" id="sec-0001"><span class="sec-num">۱.</span> <strong>سلول‌های ایمنی (</strong><bdi class="en" dir="ltr"><strong>Immune cells</strong></bdi><strong>)</strong></h2>
+<ul class="note-ul"><li id="li-0002"><bdi class="en" dir="ltr">HSCs</bdi> <span class="arr-m">⇐</span> <bdi class="en" dir="ltr">Hematopoietic cells</bdi> <span class="arr-m">←</span> <span class="c-magenta">سلول‌های بنیادی درون مغز استخوان</span></li></ul>
+<figure class="diagram-card" id="fig-0003" data-caption="شکل ۱: شاخه‌بندی سلول‌های بنیادی خون‌ساز (HSCs) به دو رده میلوئیدی و لنفوئیدی" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="415" viewBox="0 0 760 415">
+  <rect x="0" y="0" width="760" height="415" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f1_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f1_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f1_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f1_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="175" width="115" height="50" rx="10" fill="#FDF2F7" stroke="#B01C64" stroke-width="2"/>
+  <text x="81.5" y="205" text-anchor="middle" class="en badge-m" style="font-size:16px">HSCs</text>
+  <path d="M 139 192 L 175 192 L 175 130 L 214 130" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f1_arr-m)"/>
+  <path d="M 139 208 L 175 208 L 175 340 L 214 340" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f1_arr-m)"/>
+  <rect x="220" y="106" width="165" height="48" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="302.5" y="135" text-anchor="middle" class="en title" style="font-size:15px">Myeloid Lineage</text>
+  <rect x="220" y="316" width="165" height="48" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="302.5" y="345" text-anchor="middle" class="en title" style="font-size:15px">Lymphoid Lineage</text>
+  <line x1="385" y1="130" x2="420" y2="130" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="38" x2="420" y2="266" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="38" x2="462" y2="38" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="22" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="43" text-anchor="middle" class="fa sub">نوتروفیل‌ها (Neutrophils)</text>
+  <line x1="420" y1="76" x2="462" y2="76" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="60" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="81" text-anchor="middle" class="fa sub">مونوسیت‌ها (Monocytes)</text>
+  <line x1="420" y1="114" x2="462" y2="114" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="98" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="119" text-anchor="middle" class="fa sub">ماکروفاژها (Macrophages)</text>
+  <line x1="420" y1="152" x2="462" y2="152" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="136" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="157" text-anchor="middle" class="en sub">Mast cells</text>
+  <line x1="420" y1="190" x2="462" y2="190" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="174" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="195" text-anchor="middle" class="en sub">Basophils</text>
+  <line x1="420" y1="228" x2="462" y2="228" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="212" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="233" text-anchor="middle" class="en sub">Eosinophils</text>
+  <line x1="420" y1="266" x2="462" y2="266" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="250" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="271" text-anchor="middle" class="en sub">Dendritic cells</text>
+  <line x1="385" y1="340" x2="420" y2="340" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="310" x2="420" y2="386" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="310" x2="462" y2="310" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="294" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="315" text-anchor="middle" class="en sub">B Lymphocytes</text>
+  <line x1="420" y1="348" x2="462" y2="348" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="332" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="353" text-anchor="middle" class="en sub">T Lymphocytes</text>
+  <line x1="420" y1="386" x2="462" y2="386" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f1_arr-m)"/>
+  <rect x="468" y="370" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="391" text-anchor="middle" class="en sub">NK Cells</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۱:</strong> شاخه‌بندی سلول‌های بنیادی خون‌ساز (HSCs) به دو رده میلوئیدی و لنفوئیدی <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0004"><bdi class="en" dir="ltr">T-Lymphocytes</bdi> <span class="arr-m">⇐</span> <bdi class="en" dir="ltr">CD8</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">Co-Receptor</bdi><span class="c-magenta">)</span></li><li id="li-0005"><bdi class="en" dir="ltr">T-Helper</bdi> <span class="arr-m">⇐</span> <bdi class="en" dir="ltr">CD4</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">Co-Receptor</bdi><span class="c-magenta">)</span></li></ul>
+<section class="callout box-review" id="box-0006"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0007">در تقسیم‌بندی استاندارد ایمونولوژی، کل <bdi class="en" dir="ltr">T-Lymphocytes</bdi> شامل هر دو زیرگروه <bdi class="en" dir="ltr">CD4<sup>+</sup></bdi> (کمکی و تنظیمی) و <bdi class="en" dir="ltr">CD8<sup>+</sup></bdi> (سایتوتوکسیک / <bdi class="en" dir="ltr">CTL</bdi>) است؛ <bdi class="en" dir="ltr">CD8</bdi> به‌طور اختصاصی کمک‌گیرنده (<bdi class="en" dir="ltr">Co-Receptor</bdi>) سلول‌های <bdi class="en" dir="ltr">T</bdi> کشنده (<bdi class="en" dir="ltr">CTL</bdi>) محسوب می‌شود.</p></section>
+<ul class="note-ul"><li id="li-0008"><bdi class="en" dir="ltr">CD</bdi> <span class="arr-m">⇐</span> <bdi class="en" dir="ltr">Cluster of Differentiation</bdi><ul class="note-sub-ul"><li>روش نام‌گذاری برای اسم‌گذاری پروتئین‌های سطح سلول با آنتی‌بادی مونوکلونال و شماره‌گذاری <span class="arr-m">⇐</span> دارای اهداف درمانی در سرطان و التهاب.</li></ul></li></ul>
+<div class="hw-marker" id="hw-page-2"><span class="hw-badge" title="صفحه ۲ جزوه دست‌نویس">ص ۲</span></div>
+<h2 class="sec-h1" id="sec-0009"><span class="sec-num">۲.</span> <strong>نوتروفیل‌ها و ماکروفاژها (</strong><bdi class="en" dir="ltr"><strong>Neutrophils and Macrophages</strong></bdi><strong>)</strong></h2>
+<ol class="note-ol"><li id="li-0010">جذب شدن در محل عفونت</li><li id="li-0011">شناسایی و فعال شدن</li><li id="li-0012">بلعیدن و نابود کردن میکروب‌ها</li><li id="li-0013">ترشح <bdi class="en" dir="ltr">Cytokine</bdi> برای ارتباط با سایر سلول‌ها و تنظیم پاسخ ایمنی</li></ol>
+<ul class="note-ul"><li id="li-0014">نوتروفیل‌ها و مونوسیت‌ها <span class="c-magenta">(و در کل اکثر فاگوسیت‌ها / ماکروفاژها)</span> در مغز استخوان تولید می‌شوند و در خون می‌گردند.</li><li id="li-0015">مونوسیت <span class="c-magenta"><span class="arr-m">←</span> وارد بافت <span class="arr-m">←</span></span> ماکروفاژ</li><li id="li-0016">نوتروفیل‌ها معمولاً سریع عمل می‌کنند (پرتعداد و نقش مهم در التهاب‌های شدید).</li><li id="li-0017">ماکروفاژها بیشتر در بافت می‌مانند.</li></ul>
+<h3 class="sec-h2" id="sub-0018"><strong>نوتروفیل‌ها (</strong><bdi class="en" dir="ltr"><strong>Neutrophils</strong></bdi><strong>) </strong><span class="c-magenta"><strong>(طول عمر نهایتاً ۵ روز)</strong></span></h3>
+<ul class="note-ul"><li id="li-0019"><span class="c-orange"><span class="arr-o">★</span></span> دارای هسته چندبخشی <span class="c-magenta">(چندلوبه)</span></li><li id="li-0020">دارای گرانول‌های اختصاصی پر از آنزیم <span class="c-orange">(مثل لیزوزیم، کلاژناز و الاستاز)</span><ul class="note-sub-ul"><li><span class="c-orange"><span class="arr-m">←</span></span> با رنگ‌های معمولی آزمایشگاهی خنثی می‌مانند.</li></ul></li><li id="li-0021">گرانول‌های <bdi class="en" dir="ltr">Azurophilic</bdi> با رنگ‌های <bdi class="en" dir="ltr">Azure</bdi> رنگ‌آمیزی می‌شوند و این گرانول‌ها حاوی مقادیر زیادی مواد میکروب‌کش مثل میلوپراکسیداز (<bdi class="en" dir="ltr">MPO</bdi>)، دیفنسین (<bdi class="en" dir="ltr">Defensin</bdi>) یا کاتلیسیدین (<bdi class="en" dir="ltr">Cathelicidin</bdi>) هستند.</li><li id="li-0022"><span class="c-magenta"><span class="arr-o">★</span></span> دارای پیش‌سازهای مشترک با مونوسیت‌ها <span class="c-magenta">(در مغز استخوان)</span></li><li id="li-0023">تحت تأثیر فاکتورهای رشد <bdi class="en c-magenta" dir="ltr">GM-CSF</bdi> و <bdi class="en c-magenta" dir="ltr">G-CSF</bdi></li><li id="li-0024"><strong>عملکردهای نوتروفیل:</strong><ul class="note-sub-ul"><li><span class="c-orange"><span class="arr-m">←</span></span> فاگوسیتوز میکروب</li><li><span class="c-orange"><span class="arr-m">←</span></span> از بین بردن بقایای سلولی</li></ul></li><li id="li-0025"><span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">NETs</bdi><span class="c-magenta">)</span> <span class="arr-m">⇐</span> جالبه!</li></ul>
+<div class="hw-marker" id="hw-page-3"><span class="hw-badge" title="صفحه ۳ جزوه دست‌نویس">ص ۳</span></div>
+<section class="callout box-supplementary helper-box" id="box-0026"><div class="callout-title"><strong>تکمیلی — NETs (Neutrophil Extracellular Traps)</strong></div><p class="note-p" id="p-0027"><bdi class="en" dir="ltr">NETs</bdi> (تله‌های خارج‌سلولی نوتروفیل) شبکه‌های تارمانند متشکل از کروماتین (<bdi class="en" dir="ltr">DNA</bdi> و هیستون) و آنزیم‌های ضدمیکروبی گرانول‌ها (مثل <bdi class="en" dir="ltr">MPO</bdi> و الاستاز) هستند که نوتروفیل‌های فعال‌شده برای به دام انداختن و مهار میکروب‌های خارج‌سلولی آزاد می‌کنند (در فرآیندی به نام <bdi class="en" dir="ltr">NETosis</bdi>).</p></section>
+<h3 class="sec-h2" id="sub-0028"><strong>مونوسیت‌ها </strong><span class="c-magenta"><strong>(</strong></span><bdi class="en c-magenta" dir="ltr"><strong>1–7 days</strong></bdi><span class="c-magenta"><strong>)</strong></span><strong> </strong><span class="c-orange"><strong>(پیش‌ساز ماکروفاژها)</strong></span><strong> </strong><span class="c-magenta"><strong>(</strong></span><bdi class="en c-magenta" dir="ltr"><strong>10–15 μm</strong></bdi><span class="c-magenta"><strong>)</strong></span></h3>
+<ul class="note-ul"><li id="li-0029">تحت تأثیر فاکتور رشد <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">M-CSF</bdi><span class="c-magenta">)</span></li><li id="li-0030">هسته لوبیایی‌شکل و سیتوپلاسم حاوی لیزوزوم، واکوئل فاگوسیتیک و رشته‌های اسکلت سلولی</li><li id="li-0031">دارای زیرگروه‌های مختلف <span class="c-orange">(تشخیص با مارکرهای مختلف)</span></li></ul>
+<div class="hw-marker" id="hw-page-4"><span class="hw-badge" title="صفحه ۴ جزوه دست‌نویس">ص ۴</span></div>
+<h3 class="sec-h2" id="sub-0032"><strong>ماکروفاژها </strong><span class="c-magenta"><strong>(طول عمر نسبتاً زیاد)</strong></span></h3>
+<ul class="note-ul"><li id="li-0033">معمولاً در کیسه زرده و کبد <em>(جنینی)</em> به وجود می‌آیند<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> قابلیت بازسازی خودشان را دارند.</li></ul></li><li id="li-0034"><span class="c-orange">چند نمونه ماکروفاژهای تخصصی:</span><ul class="note-sub-ul"><li><bdi class="en c-magenta" dir="ltr">Microglial</bdi> <em>(سیستم عصبی مرکزی)</em></li><li><bdi class="en c-magenta" dir="ltr">Kupffer</bdi> <em>(کبد)</em></li><li><bdi class="en c-magenta" dir="ltr">Alveolar</bdi> <em>(ریه)</em></li></ul></li><li id="li-0035"><strong>سینوزوئیدها</strong> <span class="c-magenta"><span class="arr-m">⇐</span></span> مویرگ‌های گشاد و با دیواره ناپیوسته.</li></ul>
+<h4 class="sec-h3" id="sub3-0036"><strong>زیرگروه‌های مونوسیت‌ها</strong></h4>
+<figure class="diagram-card" id="fig-0037" data-caption="شکل ۲: تقسیم‌بندی زیرگروه‌های مونوسیت‌ها به کلاسیک و غیرکلاسیک و نقش هرکدام" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="235" viewBox="0 0 760 235">
+  <rect x="0" y="0" width="760" height="235" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f2_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f2_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f2_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f2_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="595" y="75" width="140" height="50" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="665" y="106" text-anchor="middle" class="fa title">مونوسیت‌ها</text>
+  <path d="M 595 92 L 560 92 L 560 48 L 520 48" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f2_arr-m)"/>
+  <path d="M 595 108 L 560 108 L 560 140 L 520 140" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f2_arr-m)"/>
+  <rect x="310" y="22" width="204" height="50" rx="8" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.6"/>
+  <text x="412" y="45" text-anchor="middle" class="fa title" style="font-size:14px">کلاسیک (Classical)</text>
+  <text x="412" y="64" text-anchor="middle" class="en badge-m">90–95%</text>
+  <line x1="310" y1="47" x2="262" y2="47" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f2_arr-m)"/>
+  <rect x="24" y="24" width="232" height="46" rx="8" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="140" y="52" text-anchor="middle" class="fa sub">در محل التهاب</text>
+  <rect x="310" y="114" width="204" height="50" rx="8" fill="#FDF5F0" stroke="#B84617" stroke-width="1.6"/>
+  <text x="412" y="137" text-anchor="middle" class="fa title" style="font-size:14px">غیرکلاسیک (Non-classical)</text>
+  <text x="412" y="156" text-anchor="middle" class="en badge-o">5–10%</text>
+  <line x1="310" y1="139" x2="262" y2="139" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f2_arr-m)"/>
+  <rect x="24" y="116" width="232" height="46" rx="8" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="140" y="144" text-anchor="middle" class="fa sub">در محل‌های آسیب‌دیده و دارای عفونت</text>
+  <path d="M 412 164 L 412 195 L 365 195" fill="none" stroke="#B84617" stroke-width="1.8" marker-end="url(#f2_arr-o)"/>
+  <rect x="24" y="176" width="335" height="42" rx="8" fill="#FDF5F0" stroke="#B84617" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="191.5" y="202" text-anchor="middle" class="fa badge-o" style="font-size:12.5px">بررسی فعالانه دیواره مویرگ‌ها ← بیشتر نقش ترمیمی دارند</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۲:</strong> تقسیم‌بندی زیرگروه‌های مونوسیت‌ها به کلاسیک و غیرکلاسیک و نقش هرکدام <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0038"><strong>کلاسیک</strong> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">90–95%</bdi><span class="c-magenta">)</span> <span class="arr-m">←</span> در محل التهاب</li><li id="li-0039"><strong>غیرکلاسیک</strong> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">5–10%</bdi><span class="c-magenta">)</span> <span class="arr-m">←</span> در محل‌های آسیب‌دیده و دارای عفونت<ul class="note-sub-ul"><li><span class="c-orange"><span class="arr-o">↓</span></span> فعالانه دیواره مویرگ‌ها را چک می‌کنند و اگر آسیب دیده باشند به ترمیمشان کمک می‌کنند <span class="c-orange"><span class="arr-m">←</span></span> <span class="c-magenta">بیشتر نقش ترمیمی دارند</span>.</li></ul></li></ul>
+<div class="hw-marker" id="hw-page-5"><span class="hw-badge" title="صفحه ۵ جزوه دست‌نویس">ص ۵</span></div>
+<h4 class="sec-h3" id="sub3-0040"><strong>فاگوسیتوز توسط </strong><span class="c-magenta"><strong>ماکروفاژها</strong></span></h4>
+<ol class="note-ol"><li id="li-0041">وارد شدن میکروب‌ها به درون سلول با اندوسیتوز و تشکیل کیسه غشایی <em>(فاگوزوم)</em></li><li id="li-0042">ترکیب کیسه غشایی با لیزوزوم‌ها <em>(فاگولیزوزوم)</em></li><li id="li-0043">فعال شدن آنزیم‌ها و <em>(نابودی)</em> میکروب توسط گونه‌های فعال اکسیژن (<bdi class="en" dir="ltr">ROS</bdi>) و آنزیم‌های تجزیه‌کننده</li></ol>
+<ul class="note-ul"><li id="li-0044"><strong>عملکردهای کلیدی ماکروفاژ:</strong><ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> ترشح سیتوکین و فراخوانی گلبول‌های سفید</li><li><span class="c-magenta"><span class="arr-m">←</span></span> فاگوسیتوز</li><li><span class="c-magenta"><span class="arr-m">←</span></span> ترشح سیتوکین و بازتر کردن منافذ مویرگی</li></ul></li><li id="li-0045"><bdi class="en" dir="ltr">Pyroptosis</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> مرگ التهابی سلول<ul class="note-sub-ul"><li><span class="c-orange"><span class="arr-o">↓</span></span> فعال شدن <bdi class="en" dir="ltr">Inflammasome</bdi> و متلاشی شدن سلول توسط باکتری.</li></ul></li><li id="li-0046"><bdi class="en" dir="ltr">Efferocytosis</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> فرآیند پاکسازی سلول‌های مرده توسط ماکروفاژها.</li><li id="li-0047"><span class="c-orange"><span class="arr-o">★</span></span> ماکروفاژها آنتی‌ژن‌های میکروب‌های فاگوسیت‌شده را در سطح خودشان ظاهر می‌کنند تا به لنفوسیت‌های <bdi class="en" dir="ltr">T</bdi> ارائه (<bdi class="en" dir="ltr">Present</bdi>) کنند.</li><li id="li-0048"><span class="c-orange"><span class="arr-o">★</span></span> و تحریک رگ‌زایی و ساخت ماتریس کلاژنی برای بازسازی بافت با ترشح سیتوکین.</li><li id="li-0049">فعال‌سازی ماکروفاژها از طریق اتصال به گیرنده‌هایی مثل <bdi class="en" dir="ltr">Toll-like Receptors</bdi> (<bdi class="en" dir="ltr">TLRs</bdi>) صورت می‌گیرد<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span> هم در مولکول‌های خودی و هم غیرخودی.</span></li></ul></li><li id="li-0050"><bdi class="en" dir="ltr">Opsonins</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> هر مولکول، چه آنتی‌بادی <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">IgG</bdi><span class="c-magenta">)</span> و چه پروتئین‌های عادی مثل <bdi class="en c-magenta" dir="ltr">Complement Fragments</bdi>، که به سطح میکروب می‌چسبند و بلعیده شدن توسط ماکروفاژ را ساده‌تر می‌کنند.</li><li id="li-0051"><bdi class="en" dir="ltr">CD47</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <bdi class="en" dir="ltr">binds to</bdi> <bdi class="en" dir="ltr">SIRPα</bdi> (<bdi class="en" dir="ltr">Receptor on Macrophages</bdi>)<ul class="note-sub-ul"><li>زیر <bdi class="en" dir="ltr">CD47</bdi>: <bdi class="en c-magenta" dir="ltr">Don&#x27;t eat me</bdi> <span class="c-magenta"><span class="arr-o">↓</span></span> صرفاً یک پیام کلی برای ماکروفاژها <em>(جهت جلوگیری از بلعیدن سلول‌های سالم خودی)</em>.</li></ul></li></ul>
+<div class="hw-marker" id="hw-page-6"><span class="hw-badge" title="صفحه ۶ جزوه دست‌نویس">ص ۶</span></div>
+<section class="callout box-comparison helper-box" id="box-0052"><div class="callout-title"><strong>جدول مقایسه سریع — فاگوسیت‌های اصلی (نوتروفیل، مونوسیت، ماکروفاژ)</strong></div><div class="table-scroll"><table class="comp-table"><thead><tr><th><strong>ویژگی</strong></th><th><strong>نوتروفیل (</strong><bdi class="en" dir="ltr"><strong>Neutrophil</strong></bdi><strong>)</strong></th><th><strong>مونوسیت (</strong><bdi class="en" dir="ltr"><strong>Monocyte</strong></bdi><strong>)</strong></th><th><strong>ماکروفاژ (</strong><bdi class="en" dir="ltr"><strong>Macrophage</strong></bdi><strong>)</strong></th></tr></thead><tbody><tr><td>طول عمر</td><td>کوتاه (نهایتاً ۵ روز)</td><td>۱ تا ۷ روز در خون</td><td>طولانی (با قابلیت خودنوسازی در بافت)</td></tr><tr><td>هسته و ظاهر</td><td>هسته چندبخشی + گرانول اختصاصی و <bdi class="en" dir="ltr">Azurophilic</bdi></td><td>هسته لوبیایی‌شکل (<bdi class="en" dir="ltr">10–15 μm</bdi>)</td><td>بزرگ و مقیم بافت‌ها (میکروگلیا، کوپفر، آلوئولار)</td></tr><tr><td>فاکتور رشد اصلی</td><td><bdi class="en" dir="ltr">G-CSF</bdi> و <bdi class="en" dir="ltr">GM-CSF</bdi></td><td><bdi class="en" dir="ltr">M-CSF</bdi></td><td><bdi class="en" dir="ltr">M-CSF</bdi> / منشأ جنینی (کیسه زرده و کبد)</td></tr><tr><td>نقش محوری</td><td>پاسخ بسیار سریع در التهاب شدید، فاگوسیتوز، <bdi class="en" dir="ltr">NETs</bdi></td><td>گردش در خون، پیش‌ساز ماکروفاژ، ترمیم عروقی (غیرکلاسیک)</td><td>فاگوسیتوز، ارائه آنتی‌ژن به <bdi class="en" dir="ltr">T</bdi>، <bdi class="en" dir="ltr">Efferocytosis</bdi>، بازسازی بافت</td></tr></tbody></table></div></section>
+<div class="hw-marker" id="hw-page-7"><span class="hw-badge" title="صفحه ۷ جزوه دست‌نویس">ص ۷</span></div>
+<h4 class="sec-h3" id="sub3-0053"><strong>فعال‌سازی کلاسیک و آلترناتیو ماکروفاژها (</strong><bdi class="en" dir="ltr"><strong>M1</strong></bdi><strong> و </strong><bdi class="en" dir="ltr"><strong>M2</strong></bdi><strong>)</strong></h4>
+<figure class="diagram-card" id="fig-0054" data-caption="شکل ۳: مسیرهای فعال‌سازی کلاسیک (M1) و آلترناتیو (M2) ماکروفاژها در حضور سیتوکین‌ها" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200">
+  <rect x="0" y="0" width="760" height="200" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f3_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f3_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f3_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f3_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="22" y="72" width="215" height="56" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="129.5" y="105" text-anchor="middle" class="en title">Macrophages + Cytokines</text>
+  <path d="M 237 92 L 275 92 L 275 50 L 444 50" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f3_arr-m)"/>
+  <path d="M 237 108 L 275 108 L 275 150 L 444 150" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f3_arr-m)"/>
+  <rect x="288" y="24" width="142" height="24" rx="6" fill="#EFF8F5" stroke="#147462" stroke-width="1.2"/>
+  <text x="359" y="40" text-anchor="middle" class="en badge-g" style="font-size:12px">Classical activation</text>
+  <rect x="284" y="156" width="150" height="24" rx="6" fill="#EFF8F5" stroke="#147462" stroke-width="1.2"/>
+  <text x="359" y="172" text-anchor="middle" class="en badge-g" style="font-size:12px">Alternative activation</text>
+  <rect x="450" y="22" width="286" height="58" rx="9" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.8"/>
+  <text x="593" y="46" text-anchor="middle" class="en title">M1 Macrophages</text>
+  <text x="593" y="67" text-anchor="middle" class="fa badge-m">کشتن میکروب‌ها (Kills Microbes)</text>
+  <rect x="450" y="120" width="286" height="58" rx="9" fill="#EFF8F5" stroke="#147462" stroke-width="1.8"/>
+  <text x="593" y="144" text-anchor="middle" class="en title">M2 Macrophages</text>
+  <text x="593" y="165" text-anchor="middle" class="fa badge-g">ترمیم و بازسازی (Repair &amp; Remodeling)</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۳:</strong> مسیرهای فعال‌سازی کلاسیک (M1) و آلترناتیو (M2) ماکروفاژها در حضور سیتوکین‌ها <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0055">ماکروفاژها + سیتوکین‌ها (<bdi class="en" dir="ltr">Macrophages + Cytokines</bdi>):<ul class="note-sub-ul"><li><bdi class="en c-teal" dir="ltr">Classical activation</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">M1 Macrophages</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">Kills Microbes</bdi><span class="c-magenta">)</span></li><li><bdi class="en c-teal" dir="ltr">Alternative activation</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">M2 Macrophages</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">Repair and Remodeling</bdi><span class="c-magenta">)</span></li></ul></li><li id="li-0056">ماکروفاژهای فعال می‌توانند به هم متصل شوند.</li></ul>
+<hr class="teal-hr">
+<h2 class="sec-h1" id="sec-0057"><span class="sec-num">۳.</span> <strong>ماست‌سل‌ها، بازوفیل‌ها و ائوزینوفیل‌ها (</strong><bdi class="en" dir="ltr"><strong>Mast cells, Basophils, Eosinophils</strong></bdi><strong>)</strong></h2>
+<h3 class="sec-h2" id="sub-0058"><strong>ماست‌سل‌ها (</strong><bdi class="en" dir="ltr"><strong>Mast cells</strong></bdi><strong>) </strong><span class="c-magenta"><strong>(</strong></span><bdi class="en c-magenta" dir="ltr"><strong>bone marrow-derived</strong></bdi><span class="c-magenta"><strong>)</strong></span></h3>
+<ul class="note-ul"><li id="li-0059"><span class="c-magenta"><span class="arr-m">←</span> نیازمند به </span><bdi class="en c-magenta" dir="ltr">Stem Cell Factor</bdi><span class="c-magenta"> (</span><bdi class="en c-magenta" dir="ltr">SCF</bdi><span class="c-magenta">)</span></li><li id="li-0060">اغلب در پوست و بافت‌های مخاطی مستقر هستند.</li><li id="li-0061">با فعال شدن، واسطه‌های التهابی و ضدمیکروبی آزاد می‌کنند<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> هم می‌تواند ضدانگلی باشد و هم عامل آلرژی <span class="c-magenta">(حاوی هیستامین)</span>.</li></ul></li><li id="li-0062"><span class="c-magenta"><span class="arr-o">★</span></span> پر از دانه‌های <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">Granules</bdi><span class="c-magenta">)</span> حاوی واسطه‌های التهابی پیش‌ساخته مثل هیستامین یا اسیدیک پروتئوگلیکان‌ها (<bdi class="en" dir="ltr">Acidic proteoglycans</bdi>).</li><li id="li-0063"><bdi class="en" dir="ltr">Mast cell</bdi>ها دارای <bdi class="en" dir="ltr">IgE Receptor</bdi> هستند <span class="c-magenta"><span class="arr-m">←</span></span> البته یک‌سری گیرنده‌هایی برای تشخیص مستقیم میکروب‌ها نیز دارند.</li></ul>
+<div class="hw-marker" id="hw-page-8"><span class="hw-badge" title="صفحه ۸ جزوه دست‌نویس">ص ۸</span></div>
+<h3 class="sec-h2" id="sub-0064"><strong>بازوفیل‌ها (</strong><bdi class="en" dir="ltr"><strong>Basophils</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0065"><span class="c-magenta"><span class="arr-o">★</span></span> در بافت‌ها نیستند و فقط در خون جریان دارند.</li><li id="li-0066"><span class="c-magenta"><span class="arr-o">★</span></span> دارای رسپتورهای <bdi class="en" dir="ltr">IgE</bdi> هستند و با اتصال آنتی‌ژن فعال می‌شوند.</li><li id="li-0067">محتویات گرانول شبیه ماست‌سل است.</li></ul>
+<h3 class="sec-h2" id="sub-0068"><strong>ائوزینوفیل‌ها (</strong><bdi class="en" dir="ltr"><strong>Eosinophils</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0069">از سلول‌های <bdi class="en" dir="ltr">HSC</bdi> مشتق می‌شوند.</li><li id="li-0070">گرانول‌های حاوی آنزیم آن به کوتیکول انگل‌ها آسیب می‌رساند.</li><li id="li-0071">برای بالغ شدن به <bdi class="en c-magenta" dir="ltr">GM-CSF</bdi>، <bdi class="en c-magenta" dir="ltr">IL-3</bdi> و <bdi class="en c-magenta" dir="ltr">IL-5</bdi> نیاز دارند.</li><li id="li-0072">دارای رسپتور برای <bdi class="en" dir="ltr">IgA</bdi>، <bdi class="en" dir="ltr">IgG</bdi>، <bdi class="en" dir="ltr">TLRs</bdi> و <bdi class="en" dir="ltr">IL-5</bdi>.</li><li id="li-0073"><span class="c-magenta">ممکن است به بافت‌های خودی نیز آسیب برسانند.</span></li></ul>
+<section class="callout box-comparison helper-box" id="box-0074"><div class="callout-title"><strong>جدول مقایسه سریع — ماست‌سل، بازوفیل و ائوزینوفیل</strong></div><div class="table-scroll"><table class="comp-table"><thead><tr><th><strong>ویژگی</strong></th><th><strong>ماست‌سل (</strong><bdi class="en" dir="ltr"><strong>Mast cell</strong></bdi><strong>)</strong></th><th><strong>بازوفیل (</strong><bdi class="en" dir="ltr"><strong>Basophil</strong></bdi><strong>)</strong></th><th><strong>ائوزینوفیل (</strong><bdi class="en" dir="ltr"><strong>Eosinophil</strong></bdi><strong>)</strong></th></tr></thead><tbody><tr><td>محل اصلی</td><td>پوست و بافت‌های مخاطی</td><td>فقط در جریان خون (در حالت طبیعی)</td><td>خون و بافت‌های مخاطی درگیر</td></tr><tr><td>فاکتور رشد / بلوغ</td><td><bdi class="en" dir="ltr">Stem Cell Factor (SCF)</bdi></td><td>پیش‌سازهای میلوئیدی (<bdi class="en" dir="ltr">IL-3</bdi>)</td><td><bdi class="en" dir="ltr">GM-CSF</bdi>، <bdi class="en" dir="ltr">IL-3</bdi>، <bdi class="en" dir="ltr">IL-5</bdi></td></tr><tr><td>گیرنده‌های مهم</td><td>گیرنده <bdi class="en" dir="ltr">IgE</bdi> + گیرنده‌های تشخیص مستقیم میکروب</td><td>گیرنده <bdi class="en" dir="ltr">IgE</bdi></td><td><bdi class="en" dir="ltr">IgA</bdi>، <bdi class="en" dir="ltr">IgG</bdi>، <bdi class="en" dir="ltr">TLRs</bdi>، <bdi class="en" dir="ltr">IL-5</bdi></td></tr><tr><td>محتویات و نقش</td><td>هیستامین و اسیدیک پروتئوگلیکان؛ ضدانگلی و آلرژی</td><td>گرانول شبیه ماست‌سل؛ واکنش‌های آلرژیک</td><td>آنزیم‌های تخریب کوتیکول انگل؛ امکان آسیب به بافت خودی</td></tr></tbody></table></div></section>
+<section class="callout box-summary helper-box" id="box-0075"><div class="callout-title"><strong>جمع‌بندی — سلول‌های میلوئیدی ایمنی ذاتی (ص ۲ تا ۸)</strong></div><ul class="note-ul"><li id="li-0076">نوتروفیل‌ها (عمر کوتاه، هسته چندلوبه، <bdi class="en" dir="ltr">G-CSF/GM-CSF</bdi>، <bdi class="en" dir="ltr">NETs</bdi>) خط اول سریع التهاب حاد هستند.</li><li id="li-0077">مونوسیت‌ها (<bdi class="en" dir="ltr">M-CSF</bdi>) در خون گردش می‌کنند (کلاسیک <bdi class="en" dir="ltr">90–95%</bdi> التهابی؛ غیرکلاسیک <bdi class="en" dir="ltr">5–10%</bdi> ترمیم عروق) و در بافت به ماکروفاژ تبدیل می‌شوند.</li><li id="li-0078">ماکروفاژها (عمر طولانی، خودنوساز، <bdi class="en" dir="ltr">M1</bdi> میکروب‌کش در برابر <bdi class="en" dir="ltr">M2</bdi> ترمیمی) علاوه بر فاگوسیتوز و <bdi class="en" dir="ltr">Efferocytosis</bdi>، آنتی‌ژن را به <bdi class="en" dir="ltr">T</bdi> ارائه داده و با محور <bdi class="en" dir="ltr">CD47–SIRPα</bdi> از بلعیدن سلول خودی پرهیز می‌کنند.</li><li id="li-0079">ماست‌سل‌ها (<bdi class="en" dir="ltr">SCF</bdi>، بافتی)، بازوفیل‌ها (خونی) و ائوزینوفیل‌ها (<bdi class="en" dir="ltr">IL-5/IL-3/GM-CSF</bdi>) محور اصلی دفاع ضدانگلی و واکنش‌های آلرژیک هستند.</li></ul></section>
+<div class="hw-marker" id="hw-page-9"><span class="hw-badge" title="صفحه ۹ جزوه دست‌نویس">ص ۹</span></div>
+<h2 class="sec-h1" id="sec-0080"><span class="sec-num">۴.</span> <strong>سلول‌های دندریتیک (</strong><bdi class="en" dir="ltr"><strong>Dendritic cells — DCs</strong></bdi><strong>)</strong></h2>
+<ul class="note-ul"><li id="li-0081">واسطه میان میکروب‌ها و <bdi class="en" dir="ltr">T</bdi> لنفوسیت‌ها<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> ظاهر کردن قطعات <em>(آنتی‌ژنی)</em> بر روی خود.</li></ul></li><li id="li-0082">معمولاً در مکان‌هایی که با محیط تماس مستقیم دارند <em>(پوست و مخاطات)</em>.</li><li id="li-0083">وابسته به فاکتور <bdi class="en" dir="ltr">FLT3L</bdi> برای بالغ شدن.</li><li id="li-0084">همه زیرمجموعه‌ها دارای <bdi class="en" dir="ltr">CD11c</bdi> هستند.</li></ul>
+<section class="callout box-review" id="box-0085"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0086">در انسان، سلول‌های دندریتیک کلاسیک (<bdi class="en" dir="ltr">cDCs</bdi>) بیان بالای <bdi class="en" dir="ltr">CD11c</bdi> دارند، اما <bdi class="en" dir="ltr">pDC</bdi>ها معمولاً فاقد <bdi class="en" dir="ltr">CD11c</bdi> (یا با بیان بسیار پایین) بوده و عمدتاً با مارکر <bdi class="en" dir="ltr">CD123</bdi> (<bdi class="en" dir="ltr">IL-3Rα</bdi>) شناسایی می‌شوند.</p></section>
+<h3 class="sec-h2" id="sub-0087"><strong>سلول‌های دندریتیک کلاسیک (</strong><bdi class="en" dir="ltr"><strong>cDCs</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0088">گرفتن پروتئین‌های میکروبی در مخاط و پوست و ارائه آن‌ها به لنفوسیت‌های <bdi class="en" dir="ltr">T</bdi> <span class="c-magenta">(با نمونه‌برداری مداوم از محیط)</span>.</li><li id="li-0089">تولید <bdi class="en" dir="ltr">Pre-cDCs</bdi> در مغز استخوان و بالغ شدن در بافت‌های دیگر.</li></ul>
+<figure class="diagram-card" id="fig-0090" data-caption="شکل ۴: تقسیم‌بندی زیرگروه‌های cDC1 و cDC2 و مسیر ارائه آنتی‌ژن به لنفوسیت‌های T" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210">
+  <rect x="0" y="0" width="760" height="210" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f4_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f4_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f4_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f4_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="76" width="115" height="52" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="81.5" y="108" text-anchor="middle" class="en title" style="font-size:16px">cDCs</text>
+  <path d="M 139 94 L 180 94 L 180 52 L 222 52" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f4_arr-m)"/>
+  <path d="M 139 110 L 180 110 L 180 152 L 222 152" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f4_arr-m)"/>
+  <rect x="228" y="26" width="145" height="52" rx="9" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.7"/>
+  <text x="300.5" y="57" text-anchor="middle" class="en title" style="font-size:15px">cDC1</text>
+  <line x1="373" y1="52" x2="424" y2="52" stroke="#B01C64" stroke-width="2" marker-end="url(#f4_arr-m)"/>
+  <rect x="430" y="26" width="305" height="52" rx="9" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.5"/>
+  <text x="582.5" y="57" text-anchor="middle" class="fa sub">ارائه آنتی‌ژن به لنفوسیت‌های <tspan class="en badge-m">CD8⁺ T</tspan></text>
+  <rect x="228" y="126" width="145" height="52" rx="9" fill="#FDF5F0" stroke="#B84617" stroke-width="1.7"/>
+  <text x="300.5" y="149" text-anchor="middle" class="en title" style="font-size:15px">cDC2</text>
+  <text x="300.5" y="168" text-anchor="middle" class="fa badge-o" style="font-size:12px">(فراوان‌تر)</text>
+  <line x1="373" y1="152" x2="424" y2="152" stroke="#B01C64" stroke-width="2" marker-end="url(#f4_arr-m)"/>
+  <rect x="430" y="122" width="305" height="60" rx="9" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.5"/>
+  <text x="582.5" y="147" text-anchor="middle" class="fa sub">ارائه آنتی‌ژن‌های خارجی به سلول‌های <tspan class="en badge-o">CD4⁺ T</tspan></text>
+  <text x="582.5" y="170" text-anchor="middle" class="en badge-m" style="font-size:12.5px">T-Helpers (CD4⁺)</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۴:</strong> تقسیم‌بندی زیرگروه‌های cDC1 و cDC2 و مسیر ارائه آنتی‌ژن به لنفوسیت‌های T <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0091"><bdi class="en" dir="ltr">cDC1</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> ارائه به سلول‌های لنفوسیت <bdi class="en" dir="ltr">T</bdi> <bdi class="en" dir="ltr">CD8<sup>+</sup></bdi></li><li id="li-0092"><bdi class="en" dir="ltr">cDC2</bdi> <span class="c-magenta">(فراوان‌تر)</span> <span class="arr-m">←</span> آنتی‌ژن‌های خارجی را به <bdi class="en" dir="ltr">CD4<sup>+</sup></bdi> <bdi class="en" dir="ltr">T</bdi> سل‌ها ارائه می‌کند<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> در <bdi class="en c-magenta" dir="ltr">T-Helpers</bdi></li><li><em>نکته نمادگذاری:</em> <bdi class="en c-magenta" dir="ltr">CD4<sup>+</sup></bdi> به معنای وجود مولکول <bdi class="en" dir="ltr">CD4</bdi> در سطح سلول است.</li></ul></li></ul>
+<div class="hw-marker" id="hw-page-10"><span class="hw-badge" title="صفحه ۱۰ جزوه دست‌نویس">ص ۱۰</span></div>
+<h3 class="sec-h2" id="sub-0093"><strong>سلول‌های دندریتیک پلاسماسیتوئید (</strong><bdi class="en" dir="ltr"><strong>pDCs</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0094">ترشح اینترفرون نوع <bdi class="en" dir="ltr">I</bdi> (<bdi class="en" dir="ltr">Type I IFN</bdi>) <span class="c-magenta"><span class="arr-m">←</span></span> کاربرد ضدویروسی.</li><li id="li-0095">جذب میکروب‌های جریان خون و ارائه آنتی‌ژن‌ها در طحال به سلول‌های لنفوسیت <bdi class="en" dir="ltr">T</bdi>.</li></ul>
+<h3 class="sec-h2" id="sub-0096"><strong>سلول‌های دندریتیک مشتق از مونوسیت (</strong><bdi class="en" dir="ltr"><strong>Monocyte-Derived DCs</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0097"><span class="c-magenta">مونوسیت <span class="arr-m">←</span> وارد بافت <span class="arr-m">←</span> تبدیل شدن به </span><bdi class="en c-magenta" dir="ltr">DCs</bdi><span class="c-magenta"> (به‌جای ماکروفاژ)</span></li><li id="li-0098">هم دارای مارکرهای مونوسیت‌ها و هم دارای مارکرهای <bdi class="en" dir="ltr">DCs</bdi>.</li></ul>
+<h3 class="sec-h2" id="sub-0099"><strong>سلول‌های لانگرهانس (</strong><bdi class="en" dir="ltr"><strong>Langerhans cells</strong></bdi><strong>) و </strong><bdi class="en" dir="ltr"><strong>FDCs</strong></bdi></h3>
+<ul class="note-ul"><li id="li-0100"><bdi class="en" dir="ltr">Langerhans cells</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">DCs</bdi><span class="c-magenta">)</span></li><li id="li-0101"><bdi class="en" dir="ltr">FDCs</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <em>(درخواست توضیح تکمیلی توسط نویسنده در جزوه)</em></li></ul>
+<section class="callout box-supplementary helper-box" id="box-0102"><div class="callout-title"><strong>تکمیلی — تفاوت کلیدی </strong><bdi class="en" dir="ltr"><strong>Langerhans cells</strong></bdi><strong> و </strong><bdi class="en" dir="ltr"><strong>FDCs</strong></bdi></div><ul class="note-ul"><li id="li-0103"><strong>سلول‌های لانگرهانس (</strong><bdi class="en" dir="ltr"><strong>Langerhans cells</strong></bdi><strong>):</strong> <bdi class="en" dir="ltr">DC</bdi>های مقیم لایه اپیدرم پوست (مشتق از پیش‌سازهای جنینی/میلوئیدی، دارای گرانول‌های اختصاصی <bdi class="en" dir="ltr">Birbeck</bdi> و مارکر <bdi class="en" dir="ltr">Langerin / CD207</bdi>) هستند که آنتی‌ژن‌های پوستی را جذب کرده و برای ارائه به سلول‌های <bdi class="en" dir="ltr">T</bdi> به گره‌های لنفاوی مهاجرت می‌کنند.</li><li id="li-0104"><strong>سلول‌های دندریتیک فولیکولار (</strong><bdi class="en" dir="ltr"><strong>Follicular Dendritic Cells — FDCs</strong></bdi><strong>):</strong> برخلاف سایر <bdi class="en" dir="ltr">DC</bdi>ها، منشأ <strong>خون‌ساز (</strong><bdi class="en" dir="ltr"><strong>HSC</strong></bdi><strong>) ندارند</strong>؛ بلکه سلول‌های استرومال (مزانشیمی) مستقر در فولیکول‌های لنفاوی و مراکز زایشی (<bdi class="en" dir="ltr">Germinal Centers</bdi>) هستند. <bdi class="en" dir="ltr">FDC</bdi>ها <bdi class="en" dir="ltr">MHC-II</bdi> بیان نمی‌کنند و به سلول <bdi class="en" dir="ltr">T</bdi> آنتی‌ژن نمی‌دهند؛ بلکه آنتی‌ژن‌های دست‌نخورده را به‌صورت کمپلکس ایمنی روی گیرنده‌های <bdi class="en" dir="ltr">Fc</bdi> و کمپلمان (<bdi class="en" dir="ltr">CR1/CR2</bdi>) نگه می‌دارند و به سلول‌های <bdi class="en" dir="ltr">B</bdi> نمایش می‌دهند تا بلوغ میل ترکیبی (<bdi class="en" dir="ltr">Affinity maturation</bdi>) و انتخاب سلول‌های <bdi class="en" dir="ltr">B</bdi> خاطره انجام شود.</li></ul></section>
+<section class="callout box-comparison helper-box" id="box-0105"><div class="callout-title"><strong>جدول مقایسه سریع — زیرگروه‌های سلول‌های دندریتیک</strong></div><div class="table-scroll"><table class="comp-table"><thead><tr><th><strong>زیرگروه</strong></th><th><strong>منشأ</strong></th><th><strong>محل اصلی</strong></th><th><strong>عملکرد کلیدی</strong></th></tr></thead><tbody><tr><td><bdi class="en" dir="ltr">cDC1</bdi></td><td><bdi class="en" dir="ltr">Pre-cDC</bdi> (مغز استخوان)</td><td>بافت‌ها و اندام‌های لنفاوی</td><td>ارائه آنتی‌ژن به سلول‌های <bdi class="en" dir="ltr">CD8<sup>+</sup> T</bdi> (از جمله <bdi class="en" dir="ltr">Cross-presentation</bdi>)</td></tr><tr><td><bdi class="en" dir="ltr">cDC2</bdi> (فراوان‌تر)</td><td><bdi class="en" dir="ltr">Pre-cDC</bdi> (مغز استخوان)</td><td>بافت‌ها و اندام‌های لنفاوی</td><td>ارائه آنتی‌ژن‌های خارجی به <bdi class="en" dir="ltr">CD4<sup>+</sup></bdi> (<bdi class="en" dir="ltr">T-Helper</bdi>)</td></tr><tr><td><bdi class="en" dir="ltr">pDC</bdi></td><td>مغز استخوان (<bdi class="en" dir="ltr">FLT3L</bdi>)</td><td>خون و طحال</td><td>تولید انبوه اینترفرون نوع <bdi class="en" dir="ltr">I</bdi> (دفاع ضدویروسی)</td></tr><tr><td><bdi class="en" dir="ltr">Mo-DC</bdi></td><td>مونوسیت (در بافت ملتهب)</td><td>بافت‌های درگیر التهاب</td><td>بیان هم‌زمان مارکرهای مونوسیت و <bdi class="en" dir="ltr">DC</bdi>؛ تقویت پاسخ التهابی</td></tr><tr><td><bdi class="en" dir="ltr">Langerhans cell</bdi></td><td>پیش‌ساز جنینی/میلوئیدی</td><td>اپیدرم پوست</td><td>جذب آنتی‌ژن پوستی و مهاجرت به گره لنفاوی</td></tr><tr><td><bdi class="en" dir="ltr">FDC</bdi></td><td><strong>استرومال (غیرخون‌ساز)</strong></td><td>فولیکول لنفاوی / <bdi class="en" dir="ltr">Germinal Center</bdi></td><td>نمایش آنتی‌ژن دست‌نخورده به سلول‌های <bdi class="en" dir="ltr">B</bdi> (بدون <bdi class="en" dir="ltr">MHC-II</bdi>)</td></tr></tbody></table></div></section>
+<hr class="teal-hr">
+<h2 class="sec-h1" id="sec-0106"><span class="sec-num">۵.</span> <strong>لنفوسیت‌ها (</strong><bdi class="en" dir="ltr"><strong>Lymphocytes</strong></bdi><strong>) </strong><span class="c-magenta"><strong>(</strong></span><bdi class="en c-magenta" dir="ltr"><strong>Part of adaptive immunity</strong></bdi><span class="c-magenta"><strong>)</strong></span></h2>
+<ul class="note-ul"><li id="li-0107">لنفوسیت‌ها دارای میلیون‌ها کلون با رسپتورهای یکتا هستند.</li><li id="li-0108">تنها سلول‌هایی که گیرنده‌های اختصاصی و متنوعی تولید می‌کنند<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> به کمک استفاده از قطعات مختلف ژنی و یک‌سری فرآیندها در مسیر بلوغ <em>(نوترکیبی </em><bdi class="en" dir="ltr"><em>V(D)J</em></bdi><em>)</em>.</li></ul></li></ul>
+<div class="hw-marker" id="hw-page-11"><span class="hw-badge" title="صفحه ۱۱ جزوه دست‌نویس">ص ۱۱</span></div>
+<h3 class="sec-h2" id="sub-0109"><strong>لنفوسیت‌های </strong><bdi class="en" dir="ltr"><strong>B</strong></bdi><strong> (</strong><bdi class="en" dir="ltr"><strong>B-Lymphocytes</strong></bdi><strong>)</strong></h3>
+<figure class="diagram-card" id="fig-0110" data-caption="شکل ۵: زیرگروه‌های لنفوسیت‌های B و تمایز عملکردی آن‌ها" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="235" viewBox="0 0 760 235">
+  <rect x="0" y="0" width="760" height="235" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f5_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f5_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f5_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f5_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="92" width="150" height="52" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="95" y="123" text-anchor="middle" class="en title">B-Lymphocytes</text>
+  <path d="M 170 108 L 204 108 L 204 44 L 238 44" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f5_arr-m)"/>
+  <line x1="170" y1="118" x2="238" y2="118" stroke="#B01C64" stroke-width="2" marker-end="url(#f5_arr-m)"/>
+  <path d="M 170 128 L 204 128 L 204 190 L 238 190" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f5_arr-m)"/>
+  <rect x="244" y="18" width="215" height="52" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.6"/>
+  <text x="351.5" y="40" text-anchor="middle" class="en title" style="font-size:14px">Follicular B-Cells</text>
+  <text x="351.5" y="60" text-anchor="middle" class="fa badge-m" style="font-size:12px">(بیشترین تعداد)</text>
+  <line x1="459" y1="44" x2="504" y2="44" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f5_arr-m)"/>
+  <rect x="510" y="14" width="228" height="60" rx="9" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="624" y="39" text-anchor="middle" class="fa sub">آنتی‌بادی‌های باکیفیت بالا</text>
+  <text x="624" y="61" text-anchor="middle" class="fa sub">+ سلول‌های خاطره (Memory)</text>
+  <rect x="244" y="94" width="215" height="46" rx="9" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.5"/>
+  <text x="351.5" y="122" text-anchor="middle" class="en sub" style="font-weight:700">B-1 Cells</text>
+  <rect x="244" y="166" width="215" height="46" rx="9" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.5"/>
+  <text x="351.5" y="194" text-anchor="middle" class="en sub" style="font-weight:700">Marginal Zone B-Cells</text>
+  <path d="M 465 117 L 482 117 L 482 189 L 465 189" fill="none" stroke="#B01C64" stroke-width="2"/>
+  <line x1="482" y1="153" x2="504" y2="153" stroke="#B01C64" stroke-width="2" marker-end="url(#f5_arr-m)"/>
+  <rect x="510" y="118" width="228" height="70" rx="9" fill="#FDF5F0" stroke="#B84617" stroke-width="1.5"/>
+  <text x="624" y="146" text-anchor="middle" class="fa badge-o">تنوع پایین‌تر</text>
+  <text x="624" y="172" text-anchor="middle" class="fa sub">مسئول ایمنی سریع</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۵:</strong> زیرگروه‌های لنفوسیت‌های B و تمایز عملکردی آن‌ها <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0111"><strong>زیرگروه‌های </strong><bdi class="en" dir="ltr"><strong>B-Lymphocytes</strong></bdi><strong>:</strong><ul class="note-sub-ul"><li><bdi class="en" dir="ltr">Follicular B-Cells</bdi> <span class="c-magenta">(بیشترین تعداد)</span> <span class="arr-m">←</span> تولید آنتی‌بادی‌های باکیفیت بالا و سلول‌های خاطره (<bdi class="en" dir="ltr">Memory cells</bdi>).</li><li><bdi class="en" dir="ltr">B-1 Cells</bdi> و <bdi class="en" dir="ltr">Marginal Zone B-Cells</bdi> <span class="c-magenta">(تنوع پایین‌تر)</span> <span class="arr-m">←</span> مسئول ایمنی سریع.</li></ul></li><li id="li-0112">لنفوسیت‌های <bdi class="en" dir="ltr">B</bdi> دارای گیرنده‌های سطحی هستند که پس از فعال شدن آنتی‌بادی ترشح می‌کنند.</li><li id="li-0113"><bdi class="en" dir="ltr">B-Lymphocytes</bdi> بعد از فعال شدن به <bdi class="en" dir="ltr">Plasma cells</bdi> تبدیل می‌شوند.</li><li id="li-0114"><strong>سیگنالینگ ناچ (</strong><bdi class="en" dir="ltr"><strong>Notch Signaling</strong></bdi><strong>)</strong></li></ul>
+<section class="callout box-supplementary helper-box" id="box-0115"><div class="callout-title"><strong>تکمیلی — نقش مسیر Notch Signaling</strong></div><p class="note-p" id="p-0116">مسیر سیگنالینگ <bdi class="en" dir="ltr">Notch</bdi> یک تعیین‌کننده کلیدی سرنوشت رده لنفوئیدی است: فعال‌شدن <bdi class="en" dir="ltr">Notch1</bdi> در تیموس پیش‌ساز لنفوئیدی را به مسیر تمایز <bdi class="en" dir="ltr"><strong>T-cell</strong></bdi> هدایت می‌کند (در نبود آن به سمت <bdi class="en" dir="ltr">B-cell</bdi> می‌رود)، و سیگنالینگ <bdi class="en" dir="ltr">Notch2</bdi> در طحال برای تمایز سلول‌های <bdi class="en" dir="ltr">B</bdi> ناحیه حاشیه‌ای (<bdi class="en" dir="ltr">Marginal Zone B-Cells</bdi>) در برابر <bdi class="en" dir="ltr">Follicular B-Cells</bdi> ضروری است.</p></section>
+<h3 class="sec-h2" id="sub-0117"><strong>لنفوسیت‌های </strong><bdi class="en" dir="ltr"><strong>T</strong></bdi><strong> (</strong><bdi class="en" dir="ltr"><strong>T-Cells</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0118"><bdi class="en" dir="ltr">T-helper</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">CD4</bdi><span class="c-magenta">)</span> <span class="c-magenta"><span class="arr-m">←</span></span> با ترشح <bdi class="en" dir="ltr">Cytokines</bdi> به عملکرد بهتر <bdi class="en" dir="ltr">B-Cells</bdi> و ماکروفاژها کمک می‌کنند.</li><li id="li-0119"><bdi class="en" dir="ltr">NKT-Cells</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> دارای <bdi class="en" dir="ltr">CD4<sup>+</sup></bdi> و مارکرهای <bdi class="en" dir="ltr">NK</bdi> و شناسایی آنتی‌ژن‌های لیپیدی.</li><li id="li-0120"><bdi class="en" dir="ltr">MAIT cells</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">CD8</bdi><span class="c-magenta">)</span> <span class="c-magenta"><span class="arr-m">←</span></span> شناسایی سریع متابولیت‌های باکتری‌ها.</li><li id="li-0121"><bdi class="en" dir="ltr">Killer T-cells</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">CD8</bdi><span class="c-magenta">)</span> <span class="c-magenta"><span class="arr-m">←</span></span> از بین بردن سلول‌های ویروسی‌شده و سرطانی.</li><li id="li-0122"><bdi class="en" dir="ltr">γδ T-Cells</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> پل بین <bdi class="en" dir="ltr">Innate</bdi> و <bdi class="en" dir="ltr">Adaptive</bdi>.</li><li id="li-0123"><bdi class="en" dir="ltr">Regulatory T-cells</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">CD4</bdi><span class="c-magenta"> و </span><bdi class="en c-magenta" dir="ltr">CD25</bdi><span class="c-magenta">)</span> <span class="c-magenta"><span class="arr-m">←</span></span> سرکوب پاسخ‌های ایمنی و جلوگیری از واکنش‌های <bdi class="en" dir="ltr">Autoimmune</bdi>.</li><li id="li-0124"><bdi class="en" dir="ltr">αβ-TCRs</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> گیرنده سلول‌های <bdi class="en" dir="ltr">T</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> شناسایی دقیق آنتی‌ژن:<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> روی سطح سلول‌های <bdi class="en" dir="ltr">T</bdi> هستند و آنتی‌ژن‌های مختلف را شناسایی می‌کنند.</li><li><span class="c-magenta"><span class="arr-m">←</span></span> از انواع <bdi class="en" dir="ltr">CD</bdi>ها برای شناسایی دقیق‌تر کمک می‌گیرند.</li></ul></li></ul>
+<div class="hw-marker" id="hw-page-12"><span class="hw-badge" title="صفحه ۱۲ جزوه دست‌نویس">ص ۱۲</span></div>
+<div class="math-card" id="math-0125"><span class="frac"><span class="frac-top">CD4<sup>+</sup></span><span class="frac-bot">CD8<sup>+</sup></span></span> Ratio = <span class="frac"><span class="frac-top">2</span><span class="frac-bot">1</span></span></div>
+<ul class="note-ul"><li id="li-0126">لنفوسیت‌های <bdi class="en" dir="ltr">B</bdi> در مغز استخوان تولید و در همان‌جا بالغ می‌شوند.</li><li id="li-0127">لنفوسیت‌های <bdi class="en" dir="ltr">T</bdi> در مغز استخوان تولید و در تیموس به بلوغ می‌رسند.</li><li id="li-0128">تکثیر سریع لنفوسیت‌ها بعد از فعال شدن <span class="c-magenta"><span class="arr-m">⇐</span></span> <bdi class="en" dir="ltr">Clonal expansion</bdi>.</li><li id="li-0129">چون <bdi class="en" dir="ltr">T</bdi> سل‌هایمان از <bdi class="en" dir="ltr">B-cells</bdi> بیشتر است، تقسیم <bdi class="en" dir="ltr">T-Cell</bdi> مقیاس بزرگ‌تری دارد.</li></ul>
+<section class="callout box-review" id="box-0130"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0131">درست است که نسبت پایه لنفوسیت‌های <bdi class="en" dir="ltr">T</bdi> در خون (حدود ۶۰ تا ۷۰٪) از <bdi class="en" dir="ltr">B</bdi> بیشتر است، اما دلیل اصلی مقیاس بسیار بزرگ‌تر <bdi class="en" dir="ltr">Clonal expansion</bdi> در سلول‌های <bdi class="en" dir="ltr">T</bdi> (به‌ویژه <bdi class="en" dir="ltr">CD8<sup>+</sup></bdi> تا ۵۰٬۰۰۰ برابر در برابر ۱۰۰ تا ۱٬۰۰۰ برابر در <bdi class="en" dir="ltr">CD4<sup>+</sup></bdi>)، سرعت بالاتر چرخه تقسیم سلولی و سیگنالینگ تکثیری قوی‌تر پس از فعال‌سازی است.</p></section>
+<div class="hw-marker" id="hw-page-13"><span class="hw-badge" title="صفحه ۱۳ جزوه دست‌نویس">ص ۱۳</span></div>
+<h3 class="sec-h2" id="sub-0132"><strong>تمایز، متابولیسم و بقای لنفوسیت‌ها</strong></h3>
+<figure class="diagram-card" id="fig-0133" data-caption="شکل ۶: تمایز لنفوسیت‌های B و T پس از برخورد با آنتی‌ژن به سلول‌های افکتور و خاطره" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290">
+  <rect x="0" y="0" width="760" height="290" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f6_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f6_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f6_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f6_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="38" width="150" height="48" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="95" y="67" text-anchor="middle" class="en title">B-Lymphocyte</text>
+  <line x1="170" y1="62" x2="262" y2="62" stroke="#B01C64" stroke-width="2"/>
+  <text x="216" y="54" text-anchor="middle" class="en badge-m" style="font-size:12px">Antigen</text>
+  <path d="M 262 62 L 296 34 L 328 34" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f6_arr-m)"/>
+  <path d="M 262 62 L 296 90 L 328 90" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f6_arr-m)"/>
+  <rect x="334" y="14" width="215" height="40" rx="8" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.6"/>
+  <text x="441.5" y="39" text-anchor="middle" class="en sub" style="font-weight:700">Plasma cells (most of them)</text>
+  <line x1="549" y1="34" x2="594" y2="34" stroke="#B01C64" stroke-width="1.8" marker-end="url(#f6_arr-m)"/>
+  <rect x="600" y="15" width="136" height="38" rx="8" fill="#F2F4FA" stroke="#162454" stroke-width="1.5"/>
+  <text x="668" y="39" text-anchor="middle" class="en badge-m">Effector cell</text>
+  <rect x="334" y="70" width="215" height="40" rx="8" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.5"/>
+  <text x="441.5" y="95" text-anchor="middle" class="en sub" style="font-weight:600">Memory cells</text>
+  <line x1="20" y1="128" x2="736" y2="128" stroke="#D0D7E5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="20" y="186" width="150" height="48" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="95" y="215" text-anchor="middle" class="en title">T-Lymphocytes</text>
+  <line x1="170" y1="210" x2="262" y2="210" stroke="#B01C64" stroke-width="2"/>
+  <text x="216" y="202" text-anchor="middle" class="en badge-m" style="font-size:12px">Antigen</text>
+  <path d="M 262 210 L 296 160 L 328 160" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f6_arr-m)"/>
+  <line x1="262" y1="210" x2="328" y2="210" stroke="#B01C64" stroke-width="2" marker-end="url(#f6_arr-m)"/>
+  <path d="M 262 210 L 296 260 L 328 260" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f6_arr-m)"/>
+  <rect x="334" y="142" width="215" height="36" rx="8" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.5"/>
+  <text x="441.5" y="165" text-anchor="middle" class="en sub" style="font-weight:700">T-Helper</text>
+  <rect x="334" y="192" width="215" height="36" rx="8" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.5"/>
+  <text x="441.5" y="215" text-anchor="middle" class="en sub" style="font-weight:700">CTL (Cytotoxic)</text>
+  <rect x="334" y="242" width="215" height="36" rx="8" fill="#FDF2F7" stroke="#B01C64" stroke-width="1.5"/>
+  <text x="441.5" y="265" text-anchor="middle" class="en sub" style="font-weight:700">Regulatory T-Cells</text>
+  <path d="M 555 160 L 574 160 L 574 260 L 555 260" fill="none" stroke="#B01C64" stroke-width="2"/>
+  <line x1="574" y1="210" x2="594" y2="210" stroke="#B01C64" stroke-width="2" marker-end="url(#f6_arr-m)"/>
+  <rect x="600" y="191" width="136" height="38" rx="8" fill="#F2F4FA" stroke="#162454" stroke-width="1.5"/>
+  <text x="668" y="215" text-anchor="middle" class="en badge-m">Effector cells</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۶:</strong> تمایز لنفوسیت‌های B و T پس از برخورد با آنتی‌ژن به سلول‌های افکتور و خاطره <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0134"><bdi class="en" dir="ltr">Resting state</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <bdi class="en" dir="ltr">Naive Lymphocytes</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <bdi class="en c-magenta" dir="ltr">Stay in G<sub>0</sub></bdi></li><li id="li-0135"><bdi class="en" dir="ltr">Naive Lymphocytes</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> حفظ و تأمین انرژی از طریق <bdi class="en" dir="ltr">Fatty acid oxidation</bdi> و <bdi class="en" dir="ltr">Oxidative phosphorylation</bdi>.<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> هنگام تکثیر، انرژی خودشان را بیشتر از مسیرهای هوازی به دست می‌آورند.</li></ul></li></ul>
+<section class="callout box-review" id="box-0136"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0137">لنفوسیت‌های در حال تکثیر پس از فعال‌سازی، متابولیسم خود را به <strong>گلیکولیز هوازی (</strong><bdi class="en" dir="ltr"><strong>Aerobic glycolysis</strong></bdi><strong> / اثر واربرگ)</strong> تغییر می‌دهند (مصرف سریع گلوکز و تبدیل آن به لاکتات حتی در حضور اکسیژن برای تأمین پیش‌سازهای بیوسنتزی)، درحالی‌که لنفوسیت‌های خام به فسفریلاسیون اکسیداتیو و اکسیداسیون اسیدهای چرب وابسته‌اند.</p></section>
+<ul class="note-ul"><li id="li-0138"><strong>فاکتورهای بقا (</strong><bdi class="en" dir="ltr"><strong>Survival Factors</strong></bdi><strong>):</strong><ul class="note-sub-ul"><li><bdi class="en" dir="ltr">IL-7</bdi> <span class="c-magenta"><span class="arr-m">⇐</span> </span><bdi class="en c-magenta" dir="ltr">T-cells</bdi></li><li><bdi class="en" dir="ltr">BAFF</bdi> <span class="c-magenta"><span class="arr-m">⇐</span> </span><bdi class="en c-magenta" dir="ltr">B-Cells</bdi></li></ul></li></ul>
+<h3 class="sec-h2" id="sub-0139"><strong>پلاسمابلاست‌ها (</strong><bdi class="en" dir="ltr"><strong>Plasmablast</strong></bdi><strong>) و پلاسماسل‌ها (</strong><bdi class="en" dir="ltr"><strong>Plasma cells</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0140"><bdi class="en" dir="ltr">Plasmablast</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> برخلاف <bdi class="en" dir="ltr">Plasma cells</bdi> می‌توانند تقسیم شوند، اما همچنان نمی‌توانند به آنتی‌ژن متصل شوند:<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> مارکرهای <bdi class="en c-magenta" dir="ltr">CD19</bdi><span class="c-magenta"> / </span><bdi class="en c-magenta" dir="ltr">CD20</bdi> دارند.</li><li><span class="c-magenta"><span class="arr-m">←</span></span> ترشح <bdi class="en" dir="ltr">IgA</bdi>، <bdi class="en" dir="ltr">IgG</bdi> و <bdi class="en" dir="ltr">IgM</bdi>.</li></ul></li></ul>
+<section class="callout box-review" id="box-0141"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0142">در جریان تمایز سلول <bdi class="en" dir="ltr">B</bdi> فعال به <bdi class="en" dir="ltr">Plasmablast</bdi>، بیان <bdi class="en" dir="ltr">CD20</bdi> به‌تدریج کاهش یافته و از دست می‌رود (درحالی‌که <bdi class="en" dir="ltr">CD19</bdi> معمولاً حفظ می‌شود) و <bdi class="en" dir="ltr">Plasma cells</bdi> بالغ عمدتاً <bdi class="en" dir="ltr">CD20<sup>−</sup></bdi> و <bdi class="en" dir="ltr">CD138<sup>+</sup></bdi> هستند.</p></section>
+<div class="hw-marker" id="hw-page-14"><span class="hw-badge" title="صفحه ۱۴ جزوه دست‌نویس">ص ۱۴</span></div>
+<ul class="note-ul"><li id="li-0143"><bdi class="en" dir="ltr">Plasma cells</bdi> در خون دیده نمی‌شوند، <span class="c-magenta">برخلاف </span><bdi class="en c-magenta" dir="ltr">Plasmablasts</bdi><ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> در بافت‌های مخاطی و مغز استخوان مستقر هستند.</li></ul></li><li id="li-0144">لنفوسیت‌های <bdi class="en" dir="ltr">B</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">IgM</bdi> و <bdi class="en" dir="ltr">IgD</bdi></li><li id="li-0145">سلول‌های خاطره (<bdi class="en" dir="ltr">Memory cells</bdi>) <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">IgA</bdi>، <bdi class="en" dir="ltr">IgG</bdi>، <bdi class="en" dir="ltr">IgE</bdi></li><li id="li-0146"><bdi class="en" dir="ltr">CD27</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> مارکر اصلی <bdi class="en" dir="ltr">B Lymphocytes</bdi></li></ul>
+<section class="callout box-review" id="box-0147"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0148"><bdi class="en" dir="ltr">CD27</bdi> مارکر شاخص <strong>سلول‌های </strong><bdi class="en" dir="ltr"><strong>B</strong></bdi><strong> خاطره (</strong><bdi class="en" dir="ltr"><strong>Memory B cells</strong></bdi><strong>)</strong> است، نه همه لنفوسیت‌های <bdi class="en" dir="ltr">B</bdi> (لنفوسیت‌های <bdi class="en" dir="ltr">B</bdi> خام فاقد <bdi class="en" dir="ltr">CD27</bdi> هستند و مارکرهای عمومی رده <bdi class="en" dir="ltr">B</bdi> شامل <bdi class="en" dir="ltr">CD19</bdi> و <bdi class="en" dir="ltr">CD20</bdi> است).</p></section>
+<h3 class="sec-h2" id="sub-0149"><strong>فاکتورهای رونویسی زیرگروه‌های </strong><bdi class="en" dir="ltr"><strong>T-Helper</strong></bdi><strong> (</strong><bdi class="en" dir="ltr"><strong>Th</strong></bdi><strong>)</strong></h3>
+<p class="note-p" id="p-0150"><em>(نکته: </em><bdi class="en" dir="ltr"><em>Th</em></bdi><em> مخفف </em><bdi class="en" dir="ltr"><em>T helper</em></bdi><em> است.)</em></p>
+<figure class="diagram-card" id="fig-0151" data-caption="شکل ۷: تمایز سلول `T` خام به زیرگروه‌های `Th1`، `Th2` و `Th17` و نقش `KLF2` در بقای سلول `T` خام" tabindex="0" title="برای بزرگ‌نمایی کلیک کنید"><svg class="diagram-svg" role="img" xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240">
+  <rect x="0" y="0" width="760" height="240" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="f7_arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="f7_arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="f7_arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="f7_arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="72" width="155" height="52" rx="10" fill="#F2F4FA" stroke="#162454" stroke-width="2"/>
+  <text x="101.5" y="95" text-anchor="middle" class="fa title" style="font-size:14.5px">سلول T خام</text>
+  <text x="101.5" y="114" text-anchor="middle" class="en small">(Naive T cell)</text>
+  <line x1="101.5" y1="124" x2="101.5" y2="162" stroke="#B84617" stroke-width="2" marker-end="url(#f7_arr-o)"/>
+  <rect x="24" y="168" width="155" height="52" rx="9" fill="#FDF5F0" stroke="#B84617" stroke-width="1.6"/>
+  <text x="101.5" y="190" text-anchor="middle" class="en badge-o" style="font-size:14px">★ KLF2</text>
+  <text x="101.5" y="210" text-anchor="middle" class="fa sub" style="font-size:12px">نیازمند برای بقا</text>
+  <path d="M 179 90 L 220 90 L 220 42 L 266 42" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f7_arr-m)"/>
+  <line x1="179" y1="98" x2="266" y2="98" stroke="#B01C64" stroke-width="2" marker-end="url(#f7_arr-m)"/>
+  <path d="M 179 106 L 220 106 L 220 156 L 266 156" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#f7_arr-m)"/>
+  <rect x="272" y="20" width="235" height="44" rx="8" fill="#FDF5F0" stroke="#B84617" stroke-width="1.6"/>
+  <text x="389.5" y="47" text-anchor="middle" class="fa sub">فاکتور رونویسی <tspan class="en badge-o" style="font-size:14px">T-bet</tspan></text>
+  <line x1="507" y1="42" x2="564" y2="42" stroke="#B01C64" stroke-width="2" marker-end="url(#f7_arr-m)"/>
+  <rect x="570" y="20" width="160" height="44" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="650" y="48" text-anchor="middle" class="en title" style="font-size:16px">Th1</text>
+  <rect x="272" y="76" width="235" height="44" rx="8" fill="#FDF5F0" stroke="#B84617" stroke-width="1.6"/>
+  <text x="389.5" y="103" text-anchor="middle" class="fa sub">فاکتور رونویسی <tspan class="en badge-o" style="font-size:14px">GATA3</tspan></text>
+  <line x1="507" y1="98" x2="564" y2="98" stroke="#B01C64" stroke-width="2" marker-end="url(#f7_arr-m)"/>
+  <rect x="570" y="76" width="160" height="44" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="650" y="104" text-anchor="middle" class="en title" style="font-size:16px">Th2</text>
+  <rect x="272" y="134" width="235" height="44" rx="8" fill="#FDF5F0" stroke="#B84617" stroke-width="1.6"/>
+  <text x="389.5" y="161" text-anchor="middle" class="fa sub">فاکتور رونویسی <tspan class="en badge-o" style="font-size:14px">RORγT</tspan></text>
+  <line x1="507" y1="156" x2="564" y2="156" stroke="#B01C64" stroke-width="2" marker-end="url(#f7_arr-m)"/>
+  <rect x="570" y="134" width="160" height="44" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="650" y="162" text-anchor="middle" class="en title" style="font-size:16px">Th17</text>
+</svg><figcaption class="diagram-caption"><strong>شکل ۷:</strong> تمایز سلول <bdi class="en" dir="ltr">T</bdi> خام به زیرگروه‌های <bdi class="en" dir="ltr">Th1</bdi>، <bdi class="en" dir="ltr">Th2</bdi> و <bdi class="en" dir="ltr">Th17</bdi> و نقش <bdi class="en" dir="ltr">KLF2</bdi> در بقای سلول <bdi class="en" dir="ltr">T</bdi> خام <span class="zoom-pill">🔍 بزرگ‌نمایی</span></figcaption></figure>
+<ul class="note-ul"><li id="li-0152">سلول <bdi class="en" dir="ltr">T</bdi> خام:<ul class="note-sub-ul"><li><span class="c-orange"><span class="arr-o">★</span> نیازمند </span><bdi class="en c-orange" dir="ltr">KLF2</bdi><span class="c-orange"> برای بقا.</span></li><li>فاکتور رونویسی <bdi class="en c-orange" dir="ltr">T-bet</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">Th1</bdi></li><li>فاکتور رونویسی <bdi class="en c-orange" dir="ltr">GATA3</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">Th2</bdi></li><li>فاکتور رونویسی <bdi class="en c-orange" dir="ltr">RORγT</bdi> <span class="c-magenta"><span class="arr-m">←</span></span> <bdi class="en" dir="ltr">Th17</bdi></li></ul></li></ul>
+<section class="callout box-mnemonic helper-box" id="box-0153"><div class="callout-title"><strong>سرنخ حافظه — فاکتورهای رونویسی </strong><bdi class="en" dir="ltr"><strong>Th</strong></bdi><strong> و فاکتورهای بقا</strong></div><ul class="note-ul"><li id="li-0154"><strong>توالی ۱-۲-۱۷ (</strong><bdi class="en" dir="ltr"><strong>T-G-R</strong></bdi><strong>):</strong> عدد <strong>۱</strong> <span class="arr-m">←</span> <bdi class="en" dir="ltr"><strong>T-bet</strong></bdi> (حرف اول <bdi class="en" dir="ltr">Th1</bdi>)؛ عدد <strong>۲</strong> <span class="arr-m">←</span> <bdi class="en" dir="ltr"><strong>GATA3</strong></bdi>؛ عدد <strong>۱۷</strong> <span class="arr-m">←</span> <bdi class="en" dir="ltr"><strong>RORγT</strong></bdi> (با گاما <bdi class="en" dir="ltr">γ</bdi> و <bdi class="en" dir="ltr">T</bdi>!).</li><li id="li-0155"><strong>فاکتورهای بقای لنفوسیت خام:</strong> <bdi class="en" dir="ltr"><strong>IL-7</strong></bdi> برای <bdi class="en" dir="ltr"><strong>T</strong></bdi> (شکل عدد <bdi class="en" dir="ltr">7</bdi> شبیه حرف <bdi class="en" dir="ltr">T</bdi> است!) و <bdi class="en" dir="ltr"><strong>BAFF</strong></bdi> با <bdi class="en" dir="ltr"><strong>B</strong></bdi> شروع می‌شود برای <bdi class="en" dir="ltr"><strong>B-Cells</strong></bdi>.</li></ul></section>
+<h3 class="sec-h2" id="sub-0156"><strong>سلول‌های </strong><bdi class="en" dir="ltr"><strong>NK</strong></bdi><strong> و </strong><bdi class="en" dir="ltr"><strong>ILC</strong></bdi><strong> (</strong><bdi class="en" dir="ltr"><strong>NK cells &amp; ILC cells</strong></bdi><strong>)</strong></h3>
+<ul class="note-ul"><li id="li-0157"><bdi class="en" dir="ltr">NK cells</bdi> و <bdi class="en" dir="ltr">ILC cells</bdi> آنتی‌ژن‌های <bdi class="en" dir="ltr">T-cell</bdi> را ندارند اما عملکرد مشابه <bdi class="en" dir="ltr">T-cell</bdi>ها دارند:<ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> عملکرد خیلی سریع‌تر از <bdi class="en" dir="ltr">T-cells</bdi>.</li><li><span class="c-magenta"><span class="arr-m">←</span></span> خیلی سریع و به‌محض برخورد با آنتی‌ژن تغییریافته سلول‌های خودی، سایتوکاین ترشح می‌کنند (مثل <bdi class="en" dir="ltr">Interferon-γ</bdi>).</li></ul></li></ul>
+<section class="callout box-review" id="box-0158"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0159">در جمله بالا، منظور دقیق‌تر نداشتن <strong>گیرنده‌های آنتی‌ژنی اختصاصی سلول </strong><bdi class="en" dir="ltr"><strong>T</strong></bdi><strong> (</strong><bdi class="en" dir="ltr"><strong>TCR</strong></bdi><strong>)</strong> است (در دست‌خط صفحه ۱۴ نیز <bdi class="en" dir="ltr">ILC</bdi> به‌صورت <bdi class="en" dir="ltr">ICL</bdi> ثبت شده بود که مطابق صفحه ۱۵ به <bdi class="en" dir="ltr">ILC</bdi> یکدست شد).</p></section>
+<div class="hw-marker" id="hw-page-15"><span class="hw-badge" title="صفحه ۱۵ جزوه دست‌نویس">ص ۱۵</span></div>
+<ul class="note-ul"><li id="li-0160"><bdi class="en" dir="ltr">ILC</bdi>ها بیشتر در بافت‌های مخاطی به‌جای خون مستقر هستند و بیشتر شبیه <bdi class="en" dir="ltr">T-helper</bdi>ها عمل می‌کنند:<ul class="note-sub-ul"><li><bdi class="en c-magenta" dir="ltr">ILC1</bdi> <em>(معادل </em><bdi class="en" dir="ltr"><em>Th1</em></bdi><em>)</em> <span class="arr-m">←</span> تولید <bdi class="en" dir="ltr">IFN-γ</bdi> علیه پاتوژن‌های درون‌سلولی.</li><li><bdi class="en c-magenta" dir="ltr">ILC2</bdi> <em>(معادل </em><bdi class="en" dir="ltr"><em>Th2</em></bdi><em>)</em> <span class="arr-m">←</span> تولید <bdi class="en" dir="ltr">IL-5</bdi> و <bdi class="en" dir="ltr">IL-3</bdi> برای انگل‌ها.</li><li><bdi class="en c-magenta" dir="ltr">ILC3</bdi> <em>(معادل </em><bdi class="en" dir="ltr"><em>Th17</em></bdi><em>)</em> <span class="arr-m">←</span> تولید <bdi class="en" dir="ltr">IL-17</bdi> و <bdi class="en" dir="ltr">IL-22</bdi> برای سد مخاطی.</li></ul></li></ul>
+<section class="callout box-review" id="box-0161"><div class="callout-title"><strong>یادداشت بازبینی علمی</strong></div><p class="note-p" id="p-0162">در خط مربوط به <bdi class="en" dir="ltr">ILC2</bdi>، در دست‌خط <bdi class="en" dir="ltr">IL-3</bdi> نوشته شده است؛ سیتوکین اصلی دیگر تولیدشده توسط <bdi class="en" dir="ltr">ILC2</bdi> در کنار <bdi class="en" dir="ltr">IL-5</bdi>، <bdi class="en" dir="ltr"><strong>IL-13</strong></bdi> (و <bdi class="en" dir="ltr">IL-4</bdi>) است نه <bdi class="en" dir="ltr">IL-3</bdi>.</p></section>
+<section class="callout box-comparison helper-box" id="box-0163"><div class="callout-title"><strong>جدول مقایسه سریع — تناظر </strong><bdi class="en" dir="ltr"><strong>ILC</strong></bdi><strong>ها با زیرگروه‌های </strong><bdi class="en" dir="ltr"><strong>Th</strong></bdi></div><div class="table-scroll"><table class="comp-table"><thead><tr><th><strong>سلول لنفوئیدی ذاتی (</strong><bdi class="en" dir="ltr"><strong>ILC</strong></bdi><strong>)</strong></th><th><strong>همتای ایمنی اکتسابی (</strong><bdi class="en" dir="ltr"><strong>Th</strong></bdi><strong>)</strong></th><th><strong>سیتوکین‌های کلیدی</strong></th><th><strong>هدف دفاعی اصلی</strong></th></tr></thead><tbody><tr><td><bdi class="en" dir="ltr">ILC1</bdi></td><td><bdi class="en" dir="ltr">Th1</bdi></td><td><bdi class="en" dir="ltr">IFN-γ</bdi></td><td>پاتوژن‌های درون‌سلولی (ویروس‌ها و باکتری‌های داخل‌سلولی)</td></tr><tr><td><bdi class="en" dir="ltr">ILC2</bdi></td><td><bdi class="en" dir="ltr">Th2</bdi></td><td><bdi class="en" dir="ltr">IL-5</bdi> و <bdi class="en" dir="ltr">IL-13</bdi> <em>(در جزوه: </em><bdi class="en" dir="ltr"><em>IL-3</em></bdi><em>)</em></td><td>انگل‌های پرسلولی (کرم‌ها) و دفاع مخاطی</td></tr><tr><td><bdi class="en" dir="ltr">ILC3</bdi></td><td><bdi class="en" dir="ltr">Th17</bdi></td><td><bdi class="en" dir="ltr">IL-17</bdi> و <bdi class="en" dir="ltr">IL-22</bdi></td><td>حفظ یکپارچگی سد مخاطی و دفاع ضدباکتری/قارچ خارج‌سلولی</td></tr></tbody></table></div></section>
+<ul class="note-ul"><li id="li-0164"><bdi class="en" dir="ltr">LTi cells</bdi> <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">Lymphoid Tissue Inducer</bdi><span class="c-magenta">)</span><ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> ترشح فاکتور برای شکل‌گیری اندام‌های لنفاوی.</li></ul></li></ul>
+<hr class="teal-hr">
+<h2 class="sec-h1" id="sec-0165"><span class="sec-num">۶.</span> <strong>تحمل مرکزی، مغز استخوان و خون‌سازی (</strong><bdi class="en" dir="ltr"><strong>Hematopoiesis</strong></bdi><strong>)</strong></h2>
+<ul class="note-ul"><li id="li-0166"><span class="c-magenta"><span class="arr-o">★</span></span> در مغز استخوان <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">B-Cell</bdi><span class="c-magenta">)</span> و تیموس <span class="c-magenta">(</span><bdi class="en c-magenta" dir="ltr">T-Cell</bdi><span class="c-magenta">)</span> آنتی‌ژن‌های خودی را به لنفوسیت‌ها ارائه می‌کنند که اگر لنفوسیت‌ها به سلول‌های خودی حمله کردند، وارد مسیر آپوپتوز می‌شوند.</li></ul>
+<h3 class="sec-h2" id="sub-0167"><strong>واژگان کلیدی ساختار مغز استخوان و خون‌سازی</strong></h3>
+<ul class="note-ul"><li id="li-0168"><bdi class="en" dir="ltr">Reticular Framework</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <span class="c-magenta">شبکه توری و مشبک مغز استخوان</span></li><li id="li-0169"><bdi class="en" dir="ltr">Hematopoiesis</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <span class="c-magenta">خون‌سازی</span></li><li id="li-0170"><bdi class="en" dir="ltr">Trabecular</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <span class="c-magenta">تیغه‌های استخوانی و بافت سخت استخوان</span></li><li id="li-0171"><bdi class="en" dir="ltr">Extramedullary</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <span class="c-magenta">خارج مغز استخوان</span></li><li id="li-0172"><bdi class="en" dir="ltr">Sternum</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <span class="c-magenta">جناغ</span></li><li id="li-0173"><bdi class="en" dir="ltr">Iliac Bones</bdi> <span class="c-magenta"><span class="arr-m">⇐</span></span> <span class="c-magenta">بخش‌های پهن لگن</span></li><li id="li-0174">در بزرگسالی استخوان‌های پهن بیشتر نقش خون‌سازی دارند.</li><li id="li-0175"><bdi class="en" dir="ltr">HSC</bdi> <span class="c-magenta">(حاوی مارکرهای </span><bdi class="en c-magenta" dir="ltr">c-Kit</bdi><span class="c-magenta"> و </span><bdi class="en c-magenta" dir="ltr">CD34</bdi><span class="c-magenta">)</span><ul class="note-sub-ul"><li><span class="c-magenta"><span class="arr-m">←</span></span> تقسیم نابرابر (<bdi class="en" dir="ltr">Asymmetric division</bdi>) و تبدیل شدن یکی از سلول‌های دختری به سلول بنیادی <bdi class="en" dir="ltr">HSC</bdi>.</li></ul></li><li id="li-0176">سیتوکین‌ها هم در حالت عادی و هم در عفونت، تعداد گلبول‌های سفید را کنترل می‌کنند.</li></ul>
+<div class="hw-marker" id="hw-page-16"><span class="hw-badge" title="صفحه ۱۶ جزوه دست‌نویس">ص ۱۶</span></div>
+<section class="callout box-summary helper-box" id="box-0177"><div class="callout-title"><strong>جمع‌بندی — لنفوسیت‌ها، </strong><bdi class="en" dir="ltr"><strong>ILC</strong></bdi><strong>ها و خون‌سازی (ص ۱۰ تا ۱۶)</strong></div><ul class="note-ul"><li id="li-0178">لنفوسیت‌های <bdi class="en" dir="ltr">B</bdi> (بلوغ در مغز استخوان؛ زیرگروه‌های <bdi class="en" dir="ltr">Follicular</bdi>، <bdi class="en" dir="ltr">B-1</bdi> و <bdi class="en" dir="ltr">Marginal Zone</bdi>؛ بقا با <bdi class="en" dir="ltr">BAFF</bdi>) و <bdi class="en" dir="ltr">T</bdi> (بلوغ در تیموس؛ <bdi class="en" dir="ltr">CD4<sup>+</sup>/CD8<sup>+</sup> = 2/1</bdi>؛ بقا با <bdi class="en" dir="ltr">IL-7</bdi> و <bdi class="en" dir="ltr">KLF2</bdi>) محور ایمنی اکتسابی با تنوع گیرنده‌ای بالا هستند.</li><li id="li-0179"><bdi class="en" dir="ltr">Plasmablast</bdi>ها در خون دیده می‌شوند و توان تقسیم دارند، ولی <bdi class="en" dir="ltr">Plasma cells</bdi> در مغز استخوان و مخاطات مستقرند؛ لنفوسیت‌های خام در فاز <bdi class="en" dir="ltr">G<sub>0</sub></bdi> هستند و هنگام فعال‌سازی دچار <bdi class="en" dir="ltr">Clonal expansion</bdi> می‌شوند.</li><li id="li-0180"><bdi class="en" dir="ltr">NK cells</bdi> و <bdi class="en" dir="ltr">ILC1/2/3</bdi> فاقد <bdi class="en" dir="ltr">TCR</bdi> هستند ولی بسیار سریع‌تر و مشابه <bdi class="en" dir="ltr">CTL</bdi> و <bdi class="en" dir="ltr">Th1/2/17</bdi> عمل می‌کنند؛ <bdi class="en" dir="ltr">LTi</bdi>ها شکل‌گیری اندام‌های لنفاوی را القا می‌کنند.</li><li id="li-0181">در بزرگسالی خون‌سازی عمدتاً در استخوان‌های پهن (جناغ و لگن) توسط <bdi class="en" dir="ltr">HSC</bdi>های <bdi class="en" dir="ltr">CD34<sup>+</sup> c-Kit<sup>+</sup></bdi> با تقسیم نابرابر و تحت کنترل سیتوکین‌ها انجام می‌شود.</li></ul></section>
+    </main>
+  </div>
+
+  <!-- Interactive SVG Zoom Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title" id="lightbox-title">نمودار</span>
+        <div class="modal-tools">
+          <button type="button" class="btn" id="lb-zoom-out">− کوچک‌نمایی</button>
+          <button type="button" class="btn" id="lb-zoom-reset">100%</button>
+          <button type="button" class="btn" id="lb-zoom-in">+ بزرگ‌نمایی</button>
+          <button type="button" class="btn" id="lb-close">✕ بستن</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <div class="lightbox-stage" id="lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alphabetical Glossary Modal -->
+  <div class="modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="gl-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title" id="gl-title">📖 واژه‌نامه الفبایی اصطلاحات ایمونولوژی (۳۹ اصطلاح)</span>
+        <button type="button" class="btn" id="gl-close">✕ بستن</button>
+      </div>
+      <div class="glossary-body">
+        <input type="search" id="glossary-filter" class="glossary-filter" placeholder="فیلتر سریع اصطلاحات (فارسی یا انگلیسی)...">
+        <div class="glossary-grid">
+          <div class="gl-row" data-hay="Azurophilic granules گرانول‌های آزوروفیلیک (Azurophilic) حاوی MPO، دیفنسین و کاتلیسیدین"><div><div class="gl-en" dir="ltr">Azurophilic granules</div><div class="gl-fa">گرانول‌های آزوروفیلیک (Azurophilic)</div><div class="gl-note">حاوی MPO، دیفنسین و کاتلیسیدین</div></div></div><div class="gl-row" data-hay="Basophils بازوفیل‌ها (Basophils) دارای گیرنده IgE (اصلاح IGE)"><div><div class="gl-en" dir="ltr">Basophils</div><div class="gl-fa">بازوفیل‌ها (Basophils)</div><div class="gl-note">دارای گیرنده IgE (اصلاح IGE)</div></div><button type="button" class="btn gl-jump" data-target="sec-0057">ص ۷ ←</button></div><div class="gl-row" data-hay="CD (Cluster of Differentiation) خوشه تمایز (CD) اصلاح املای دست‌نویس diffrentiation ← Differentiation"><div><div class="gl-en" dir="ltr">CD (Cluster of Differentiation)</div><div class="gl-fa">خوشه تمایز (CD)</div><div class="gl-note">اصلاح املای دست‌نویس diffrentiation ← Differentiation</div></div><button type="button" class="btn gl-jump" data-target="li-0004">ص ۱ ←</button></div><div class="gl-row" data-hay="CD47 / SIRPα محور CD47–SIRPα پیام Don&#x27;t eat me با حرف یونانی α"><div><div class="gl-en" dir="ltr">CD47 / SIRPα</div><div class="gl-fa">محور CD47–SIRPα</div><div class="gl-note">پیام Don&#x27;t eat me با حرف یونانی α</div></div><button type="button" class="btn gl-jump" data-target="li-0051">ص ۵ ←</button></div><div class="gl-row" data-hay="cDCs (cDC1, cDC2) سلول‌های دندریتیک کلاسیک "><div><div class="gl-en" dir="ltr">cDCs (cDC1, cDC2)</div><div class="gl-fa">سلول‌های دندریتیک کلاسیک</div></div><button type="button" class="btn gl-jump" data-target="p-0086">ص ۹ ←</button></div><div class="gl-row" data-hay="Clonal expansion تکثیر کلونال "><div><div class="gl-en" dir="ltr">Clonal expansion</div><div class="gl-fa">تکثیر کلونال</div></div><button type="button" class="btn gl-jump" data-target="li-0128">ص ۱۲ ←</button></div><div class="gl-row" data-hay="Co-Receptor کمک‌گیرنده CD4⁺ و CD8⁺ با بالانویس استاندارد"><div><div class="gl-en" dir="ltr">Co-Receptor</div><div class="gl-fa">کمک‌گیرنده</div><div class="gl-note">CD4⁺ و CD8⁺ با بالانویس استاندارد</div></div><button type="button" class="btn gl-jump" data-target="li-0004">ص ۱ ←</button></div><div class="gl-row" data-hay="Cytokine سیتوکین / سایتوکاین اصلاح املای دست‌نویس Cytocine ← Cytokine؛ در فارسی یکدست: «سیتوکین»"><div><div class="gl-en" dir="ltr">Cytokine</div><div class="gl-fa">سیتوکین / سایتوکاین</div><div class="gl-note">اصلاح املای دست‌نویس Cytocine ← Cytokine؛ در فارسی یکدست: «سیتوکین»</div></div><button type="button" class="btn gl-jump" data-target="li-0013">ص ۲ ←</button></div><div class="gl-row" data-hay="Dendritic cells (DCs) سلول‌های دندریتیک (DCs) وابسته به FLT3L"><div><div class="gl-en" dir="ltr">Dendritic cells (DCs)</div><div class="gl-fa">سلول‌های دندریتیک (DCs)</div><div class="gl-note">وابسته به FLT3L</div></div><button type="button" class="btn gl-jump" data-target="sec-0080">ص ۹ ←</button></div><div class="gl-row" data-hay="Efferocytosis افروسیتوز (Efferocytosis) پاکسازی سلول‌های مرده"><div><div class="gl-en" dir="ltr">Efferocytosis</div><div class="gl-fa">افروسیتوز (Efferocytosis)</div><div class="gl-note">پاکسازی سلول‌های مرده</div></div><button type="button" class="btn gl-jump" data-target="li-0046">ص ۵ ←</button></div><div class="gl-row" data-hay="Eosinophils ائوزینوفیل‌ها (Eosinophils) اصلاح املای دست‌نویس Eosiophils ← Eosinophils"><div><div class="gl-en" dir="ltr">Eosinophils</div><div class="gl-fa">ائوزینوفیل‌ها (Eosinophils)</div><div class="gl-note">اصلاح املای دست‌نویس Eosiophils ← Eosinophils</div></div><button type="button" class="btn gl-jump" data-target="sec-0057">ص ۷ ←</button></div><div class="gl-row" data-hay="FDCs (Follicular Dendritic Cells) سلول‌های دندریتیک فولیکولار منشأ استرومال (غیرخون‌ساز)"><div><div class="gl-en" dir="ltr">FDCs (Follicular Dendritic Cells)</div><div class="gl-fa">سلول‌های دندریتیک فولیکولار</div><div class="gl-note">منشأ استرومال (غیرخون‌ساز)</div></div><button type="button" class="btn gl-jump" data-target="sub-0099">ص ۱۰ ←</button></div><div class="gl-row" data-hay="Follicular / B-1 / Marginal Zone B-Cells سلول‌های B فولیکولی / B-1 / ناحیه حاشیه‌ای "><div><div class="gl-en" dir="ltr">Follicular / B-1 / Marginal Zone B-Cells</div><div class="gl-fa">سلول‌های B فولیکولی / B-1 / ناحیه حاشیه‌ای</div></div><button type="button" class="btn gl-jump" data-target="box-0102">ص ۱۰ ←</button></div><div class="gl-row" data-hay="GM-CSF, G-CSF, M-CSF فاکتورهای رشد میلوئیدی "><div><div class="gl-en" dir="ltr">GM-CSF, G-CSF, M-CSF</div><div class="gl-fa">فاکتورهای رشد میلوئیدی</div></div><button type="button" class="btn gl-jump" data-target="li-0023">ص ۲ ←</button></div><div class="gl-row" data-hay="HSCs (Hematopoietic Stem Cells) سلول‌های بنیادی خون‌ساز در ص ۱ به‌صورت Hematopoietic cells آمده؛ فرم دقیق Hematopoietic Stem Cells"><div><div class="gl-en" dir="ltr">HSCs (Hematopoietic Stem Cells)</div><div class="gl-fa">سلول‌های بنیادی خون‌ساز</div><div class="gl-note">در ص ۱ به‌صورت Hematopoietic cells آمده؛ فرم دقیق Hematopoietic Stem Cells</div></div><button type="button" class="btn gl-jump" data-target="li-0002">ص ۱ ←</button></div><div class="gl-row" data-hay="IFN-γ (Interferon-γ) اینترفرون گاما (IFN-γ) اصلاح Interfron-γ ← Interferon-γ"><div><div class="gl-en" dir="ltr">IFN-γ (Interferon-γ)</div><div class="gl-fa">اینترفرون گاما (IFN-γ)</div><div class="gl-note">اصلاح Interfron-γ ← Interferon-γ</div></div><button type="button" class="btn gl-jump" data-target="li-0160">ص ۱۵ ←</button></div><div class="gl-row" data-hay="Langerhans cells سلول‌های لانگرهانس اصلاح Langerhan ← Langerhans"><div><div class="gl-en" dir="ltr">Langerhans cells</div><div class="gl-fa">سلول‌های لانگرهانس</div><div class="gl-note">اصلاح Langerhan ← Langerhans</div></div><button type="button" class="btn gl-jump" data-target="sub-0099">ص ۱۰ ←</button></div><div class="gl-row" data-hay="LTi cells (Lymphoid Tissue Inducer) سلول‌های القاگر بافت لنفاوی (LTi) اصلاح lymphocytes tissue inducer ← Lymphoid tissue inducer"><div><div class="gl-en" dir="ltr">LTi cells (Lymphoid Tissue Inducer)</div><div class="gl-fa">سلول‌های القاگر بافت لنفاوی (LTi)</div><div class="gl-note">اصلاح lymphocytes tissue inducer ← Lymphoid tissue inducer</div></div><button type="button" class="btn gl-jump" data-target="li-0164">ص ۱۵ ←</button></div><div class="gl-row" data-hay="Macrophages ماکروفاژها M1 (کلاسیک) و M2 (آلترناتیو)"><div><div class="gl-en" dir="ltr">Macrophages</div><div class="gl-fa">ماکروفاژها</div><div class="gl-note">M1 (کلاسیک) و M2 (آلترناتیو)</div></div><button type="button" class="btn gl-jump" data-target="sec-0009">ص ۲ ←</button></div><div class="gl-row" data-hay="Mast cells ماست‌سل‌ها (Mast cells) وابسته به Stem Cell Factor (SCF) (اصلاح factol)"><div><div class="gl-en" dir="ltr">Mast cells</div><div class="gl-fa">ماست‌سل‌ها (Mast cells)</div><div class="gl-note">وابسته به Stem Cell Factor (SCF) (اصلاح factol)</div></div><button type="button" class="btn gl-jump" data-target="sec-0057">ص ۷ ←</button></div><div class="gl-row" data-hay="Microglial, Kupffer, Alveolar میکروگلیا، کوپفر، آلوئولار ماکروفاژهای تخصصی بافتی"><div><div class="gl-en" dir="ltr">Microglial, Kupffer, Alveolar</div><div class="gl-fa">میکروگلیا، کوپفر، آلوئولار</div><div class="gl-note">ماکروفاژهای تخصصی بافتی</div></div><button type="button" class="btn gl-jump" data-target="li-0034">ص ۴ ←</button></div><div class="gl-row" data-hay="Monocyte-Derived DCs (Mo-DCs) DCهای مشتق از مونوسیت "><div><div class="gl-en" dir="ltr">Monocyte-Derived DCs (Mo-DCs)</div><div class="gl-fa">DCهای مشتق از مونوسیت</div></div><button type="button" class="btn gl-jump" data-target="sub-0096">ص ۱۰ ←</button></div><div class="gl-row" data-hay="Monocytes مونوسیت‌ها زیرگروه‌های کلاسیک و غیرکلاسیک"><div><div class="gl-en" dir="ltr">Monocytes</div><div class="gl-fa">مونوسیت‌ها</div><div class="gl-note">زیرگروه‌های کلاسیک و غیرکلاسیک</div></div></div><div class="gl-row" data-hay="Myeloid / Lymphoid Lineage رده میلوئیدی / رده لنفوئیدی "><div><div class="gl-en" dir="ltr">Myeloid / Lymphoid Lineage</div><div class="gl-fa">رده میلوئیدی / رده لنفوئیدی</div></div></div><div class="gl-row" data-hay="Naive Lymphocytes لنفوسیت‌های خام (Naive) در فاز G₀؛ بقای وابسته به IL-7 و BAFF"><div><div class="gl-en" dir="ltr">Naive Lymphocytes</div><div class="gl-fa">لنفوسیت‌های خام (Naive)</div><div class="gl-note">در فاز G₀؛ بقای وابسته به IL-7 و BAFF</div></div><button type="button" class="btn gl-jump" data-target="li-0134">ص ۱۳ ←</button></div><div class="gl-row" data-hay="NETs (Neutrophil Extracellular Traps) تله‌های خارج‌سلولی نوتروفیل (NETs) "><div><div class="gl-en" dir="ltr">NETs (Neutrophil Extracellular Traps)</div><div class="gl-fa">تله‌های خارج‌سلولی نوتروفیل (NETs)</div></div><button type="button" class="btn gl-jump" data-target="li-0025">ص ۲ ←</button></div><div class="gl-row" data-hay="Neutrophils نوتروفیل‌ها "><div><div class="gl-en" dir="ltr">Neutrophils</div><div class="gl-fa">نوتروفیل‌ها</div></div><button type="button" class="btn gl-jump" data-target="sec-0009">ص ۲ ←</button></div><div class="gl-row" data-hay="NK cells / ILCs (ILC1/2/3) سلول‌های NK و لنفوئیدی ذاتی (ILCs) اصلاح ICL Cells در ص ۱۴ ← ILC cells"><div><div class="gl-en" dir="ltr">NK cells / ILCs (ILC1/2/3)</div><div class="gl-fa">سلول‌های NK و لنفوئیدی ذاتی (ILCs)</div><div class="gl-note">اصلاح ICL Cells در ص ۱۴ ← ILC cells</div></div><button type="button" class="btn gl-jump" data-target="sub-0156">ص ۱۴ ←</button></div><div class="gl-row" data-hay="NKT cells, MAIT cells, γδ T-Cells سلول‌های NKT، MAIT و γδ T با حروف یونانی γδ و αβ"><div><div class="gl-en" dir="ltr">NKT cells, MAIT cells, γδ T-Cells</div><div class="gl-fa">سلول‌های NKT، MAIT و γδ T</div><div class="gl-note">با حروف یونانی γδ و αβ</div></div></div><div class="gl-row" data-hay="Notch Signaling سیگنالینگ Notch اصلاح Singnaling ← Signaling"><div><div class="gl-en" dir="ltr">Notch Signaling</div><div class="gl-fa">سیگنالینگ Notch</div><div class="gl-note">اصلاح Singnaling ← Signaling</div></div><button type="button" class="btn gl-jump" data-target="li-0114">ص ۱۱ ←</button></div><div class="gl-row" data-hay="Opsonins اپسونین‌ها (Opsonins) IgG و قطعات کمپلمان (Complement Fragments)"><div><div class="gl-en" dir="ltr">Opsonins</div><div class="gl-fa">اپسونین‌ها (Opsonins)</div><div class="gl-note">IgG و قطعات کمپلمان (Complement Fragments)</div></div><button type="button" class="btn gl-jump" data-target="li-0050">ص ۵ ←</button></div><div class="gl-row" data-hay="Oxidative phosphorylation فسفریلاسیون اکسیداتیو اصلاح phosphorilation ← phosphorylation"><div><div class="gl-en" dir="ltr">Oxidative phosphorylation</div><div class="gl-fa">فسفریلاسیون اکسیداتیو</div><div class="gl-note">اصلاح phosphorilation ← phosphorylation</div></div><button type="button" class="btn gl-jump" data-target="li-0135">ص ۱۳ ←</button></div><div class="gl-row" data-hay="pDCs سلول‌های دندریتیک پلاسماسیتوئید تولیدکننده اینترفرون نوع I"><div><div class="gl-en" dir="ltr">pDCs</div><div class="gl-fa">سلول‌های دندریتیک پلاسماسیتوئید</div><div class="gl-note">تولیدکننده اینترفرون نوع I</div></div><button type="button" class="btn gl-jump" data-target="sub-0093">ص ۱۰ ←</button></div><div class="gl-row" data-hay="Plasmablast / Plasma cells پلاسمابلاست / پلاسماسل "><div><div class="gl-en" dir="ltr">Plasmablast / Plasma cells</div><div class="gl-fa">پلاسمابلاست / پلاسماسل</div></div><button type="button" class="btn gl-jump" data-target="sub-0139">ص ۱۳ ←</button></div><div class="gl-row" data-hay="Pyroptosis پایروپتوز (Pyroptosis) مرگ التهابی وابسته به Inflammasome (اصلاح inflamesome)"><div><div class="gl-en" dir="ltr">Pyroptosis</div><div class="gl-fa">پایروپتوز (Pyroptosis)</div><div class="gl-note">مرگ التهابی وابسته به Inflammasome (اصلاح inflamesome)</div></div><button type="button" class="btn gl-jump" data-target="li-0045">ص ۵ ←</button></div><div class="gl-row" data-hay="Regulatory T-cells (Treg) سلول‌های T تنظیمی (CD4⁺ CD25⁺) "><div><div class="gl-en" dir="ltr">Regulatory T-cells (Treg)</div><div class="gl-fa">سلول‌های T تنظیمی (CD4⁺ CD25⁺)</div></div><button type="button" class="btn gl-jump" data-target="li-0123">ص ۱۱ ←</button></div><div class="gl-row" data-hay="Reticular Framework, Trabecular, Extramedullary داربست مشبک، ترابکولار، خارج مغز استخوان واژگان مغز استخوان و خون‌سازی (Hematopoiesis)"><div><div class="gl-en" dir="ltr">Reticular Framework, Trabecular, Extramedullary</div><div class="gl-fa">داربست مشبک، ترابکولار، خارج مغز استخوان</div><div class="gl-note">واژگان مغز استخوان و خون‌سازی (Hematopoiesis)</div></div><button type="button" class="btn gl-jump" data-target="li-0168">ص ۱۵ ←</button></div><div class="gl-row" data-hay="T-bet, GATA3, RORγT, KLF2 فاکتورهای رونویسی کلیدی سلول T با حرف یونانی γ در RORγT"><div><div class="gl-en" dir="ltr">T-bet, GATA3, RORγT, KLF2</div><div class="gl-fa">فاکتورهای رونویسی کلیدی سلول T</div><div class="gl-note">با حرف یونانی γ در RORγT</div></div><button type="button" class="btn gl-jump" data-target="li-0152">ص ۱۴ ←</button></div><div class="gl-row" data-hay="Toll-like Receptors (TLRs) گیرنده‌های شبه‌تول (TLRs) "><div><div class="gl-en" dir="ltr">Toll-like Receptors (TLRs)</div><div class="gl-fa">گیرنده‌های شبه‌تول (TLRs)</div></div><button type="button" class="btn gl-jump" data-target="li-0049">ص ۵ ←</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/search_data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
