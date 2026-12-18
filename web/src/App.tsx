@@ -10,6 +10,7 @@ import {
   Loader2,
   Moon,
   MoreHorizontal,
+  PenTool,
   Search,
   Settings,
   Sun,
@@ -279,6 +280,15 @@ export default function App() {
                   </button>
                 );
               })}
+              <a
+                href={`${import.meta.env.BASE_URL}handwritten/`}
+                data-testid="handwritten-notes-link"
+                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors text-[var(--accent-text)] bg-[var(--accent-soft)]/70 hover:bg-[var(--accent-soft)] border border-[var(--border-subtle)]"
+                title="نسخه دیجیتال و تعاملی جزوه دست‌نویس (ص ۱ تا ۱۶)"
+              >
+                <PenTool className="w-3.5 h-3.5 shrink-0" />
+                <span>جزوه دست‌نویس</span>
+              </a>
             </nav>
 
             {/* Right Controls: Cmd+K Search + Pomodoro + Theme */}
@@ -462,6 +472,22 @@ export default function App() {
             </div>
           )}
           <div className="grid grid-cols-1 gap-2">
+            <a
+              href={`${import.meta.env.BASE_URL}handwritten/`}
+              className="w-full text-right p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-soft)]/40 hover:bg-[var(--accent-soft)]/70 flex items-center gap-3"
+            >
+              <span className="p-2 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                <PenTool className="w-4 h-4" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-[var(--text-primary)]">
+                  جزوه دست‌نویس ایمونولوژی
+                </div>
+                <div className="text-xs text-[var(--text-muted)]">
+                  نسخه تعاملی، نمودارها، مرور شب امتحان، PDF و Word (ص ۱ تا ۱۶)
+                </div>
+              </div>
+            </a>
             {[
               { id: 'molecules' as const, label: 'دیتابیس مولکول‌ها', desc: `${toFa(molecules.length)} مولکول و سایتوکاین`, icon: Dna },
               { id: 'dashboard' as const, label: 'داشبورد، بوکمارک‌ها و نقشه حرارتی', desc: 'آمار دقت، بوکمارک‌ها، نقاط ضعف و نقشه ۲۱ فصل', icon: LayoutDashboard },

@@ -1,0 +1,112 @@
+{
+  "project_title_fa": "جزوه ایمونولوژی",
+  "project_subtitle_fa": "نسخه دیجیتال ساختاریافته برگرفته از جزوه دست‌نویس (منبع واحد حقیقت)",
+  "fonts": {
+    "persian_primary": "Vazirmatn",
+    "persian_fallback": "B Nazanin",
+    "latin_primary": "Helvetica Neue",
+    "latin_fallback": "Arial",
+    "mono": "Menlo"
+  },
+  "palette": {
+    "heading_main": {
+      "hex": "#162454",
+      "original_handwritten_hex": "#1F2A56",
+      "role": "تیترهای اصلی فصول و مباحث (خودکار سرمه‌ای تیره جزوه)",
+      "adjusted": true,
+      "adjustment_reason": "تیره‌سازی بسیار خفیف برای ایجاد سلسله‌مراتب بصری واضح‌تر بین تیتر و متن اصلی"
+    },
+    "body_text": {
+      "hex": "#1A2240",
+      "original_handwritten_hex": "#1F2A56",
+      "role": "متن اصلی و زیرتیترها (خودکار آبی-سرمه‌ای تیره جزوه)",
+      "adjusted": false,
+      "adjustment_reason": "کنتراست عالی روی کاغذ سفید (>13:1)، کاملاً وفادار به جوهر سرمه‌ای جزوه"
+    },
+    "accent_magenta": {
+      "hex": "#B01C64",
+      "original_handwritten_hex": "#D83A8A",
+      "role": "فلش‌ها، شماره‌گذاری مراحل، پرانتزهای تاکیدی، فاکتورهای رشد، سایتوکاین‌ها و مارکرهای کلیدی (خودکار صورتی/سرخابی جزوه)",
+      "adjusted": true,
+      "adjustment_reason": "تیره‌سازی ملایم از صورتی روشن به سرخابی عمیق برای خوانایی بهتر و جلوگیری از زنندگی در چاپ و نمایشگر"
+    },
+    "accent_orange": {
+      "hex": "#B84617",
+      "original_handwritten_hex": "#D9622B",
+      "role": "آکولادها، مثال‌ها، فاکتورهای رونویسی (T-bet, GATA3, RORγT, KLF2) و نکات ستاره‌دار (خودکار نارنجی-آجری جزوه)",
+      "adjusted": true,
+      "adjustment_reason": "افزایش کنتراست از نارنجی روشن به آجری تیره برای خوانایی واضح روی پس‌زمینه سفید"
+    },
+    "accent_teal": {
+      "hex": "#147462",
+      "original_handwritten_hex": "#2A927E",
+      "role": "برچسب مسیرهای فعال‌سازی (Classical / Alternative) و خط جداکننده مباحث (خودکار سبز-فیروزه‌ای صفحه ۷)",
+      "adjusted": true,
+      "adjustment_reason": "کمی تیره‌تر برای کنتراست بهتر در چاپ و نمودارهای برداری"
+    },
+    "muted_text": {
+      "hex": "#5B647A",
+      "original_handwritten_hex": "#666666",
+      "role": "هدر، فوتر، کپشن شکل‌ها و نشانگر نامحسوس شماره صفحه دست‌نویس",
+      "adjusted": false,
+      "adjustment_reason": "رنگ خنثی استاندارد برای متادیتا"
+    },
+    "border_light": {
+      "hex": "#D0D7E5",
+      "original_handwritten_hex": "#A8C0DC",
+      "role": "خطوط جدول‌ها و کادرهای ظریف (الهام‌گرفته از خطوط کمرنگ دفترچه)",
+      "adjusted": false,
+      "adjustment_reason": "هماهنگ با تم سرمه‌ای جزوه"
+    }
+  },
+  "boxes": {
+    "supplementary": {
+      "label": "تکمیلی",
+      "border": "#1F2A56",
+      "bg": "#F3F5FB",
+      "title_color": "#162454"
+    },
+    "comparison": {
+      "label": "جدول مقایسه سریع",
+      "border": "#1F2A56",
+      "header_bg": "#1F2A56",
+      "header_text": "#FFFFFF",
+      "row_alt_bg": "#F6F8FC",
+      "bg": "#F8F9FD",
+      "title_color": "#162454"
+    },
+    "summary": {
+      "label": "جمع‌بندی",
+      "border": "#147462",
+      "bg": "#EFF8F5",
+      "title_color": "#0F5C4D"
+    },
+    "mnemonic": {
+      "label": "سرنخ حافظه",
+      "border": "#B84617",
+      "bg": "#FDF5F0",
+      "title_color": "#9A3810"
+    },
+    "review": {
+      "label": "یادداشت بازبینی علمی",
+      "border": "#B01C64",
+      "bg": "#FDF2F7",
+      "title_color": "#921451"
+    },
+    "missing": {
+      "label": "جای خالی صفحه دست‌نویس",
+      "border": "#8A94A6",
+      "bg": "#F4F5F7",
+      "title_color": "#4A5568"
+    }
+  },
+  "layout": {
+    "paper": "a4",
+    "margin_top_mm": 22,
+    "margin_bottom_mm": 22,
+    "margin_left_mm": 20,
+    "margin_right_mm": 20,
+    "body_font_size_pt": 11,
+    "line_stretch": 1.45
+  }
+}

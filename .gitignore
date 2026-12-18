@@ -20,3 +20,6 @@ web/.vite/
 *.tmp
 *.bak
 scratch/
+
+# Large raw handwritten camera photos (keep local only; source_pages/ is SSOT)
+inputs/raw/

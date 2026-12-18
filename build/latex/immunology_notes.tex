@@ -1,0 +1,229 @@
+% !TEX TS-program = xelatex
+% Master LaTeX Source — Generated automatically from source_pages/ by scripts/build_all.py
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[
+  top=22mm,
+  bottom=22mm,
+  left=20mm,
+  right=20mm,
+  headheight=16pt
+]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true, linkcolor=HeadingMain, urlcolor=AccentTeal, pdfborder={0 0 0}]{hyperref}
+
+% === Notebook Color Palette (synced with project_state/style_config.json) ===
+\definecolor{HeadingMain}{HTML}{162454}
+\definecolor{BodyText}{HTML}{1A2240}
+\definecolor{AccentMagenta}{HTML}{B01C64}
+\definecolor{AccentOrange}{HTML}{B84617}
+\definecolor{AccentTeal}{HTML}{147462}
+\definecolor{MutedText}{HTML}{5B647A}
+\definecolor{BorderLight}{HTML}{D0D7E5}
+\definecolor{TableRowAlt}{HTML}{F6F8FC}
+
+% === Custom Permitted Boxes ===
+\definecolor{BoxSupplementaryBorder}{HTML}{1F2A56}
+\definecolor{BoxSupplementaryBg}{HTML}{F3F5FB}
+\definecolor{BoxSupplementaryTitle}{HTML}{162454}
+\newtcolorbox{supplementarybox}[1]{
+  enhanced, breakable,
+  colback=BoxSupplementaryBg,
+  colframe=BorderLight,
+  boxrule=0.4pt,
+  borderline east={3pt}{0pt}{BoxSupplementaryBorder},
+  arc=3pt,
+  left=10pt, right=12pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt,
+  title={#1},
+  coltitle=BoxSupplementaryTitle,
+  colbacktitle=BoxSupplementaryBg,
+  fonttitle=\bfseries\small,
+  attach title to upper={\par\vspace{3pt}},
+}
+\definecolor{BoxComparisonBorder}{HTML}{1F2A56}
+\definecolor{BoxComparisonBg}{HTML}{F8F9FD}
+\definecolor{BoxComparisonTitle}{HTML}{162454}
+\newtcolorbox{comparisonbox}[1]{
+  enhanced,
+  colback=BoxComparisonBg,
+  colframe=BorderLight,
+  boxrule=0.4pt,
+  borderline east={3pt}{0pt}{BoxComparisonBorder},
+  arc=3pt,
+  left=10pt, right=12pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt,
+  title={#1},
+  coltitle=BoxComparisonTitle,
+  colbacktitle=BoxComparisonBg,
+  fonttitle=\bfseries\small,
+  attach title to upper={\par\vspace{3pt}},
+}
+\definecolor{BoxSummaryBorder}{HTML}{147462}
+\definecolor{BoxSummaryBg}{HTML}{EFF8F5}
+\definecolor{BoxSummaryTitle}{HTML}{0F5C4D}
+\newtcolorbox{summarybox}[1]{
+  enhanced, breakable,
+  colback=BoxSummaryBg,
+  colframe=BorderLight,
+  boxrule=0.4pt,
+  borderline east={3pt}{0pt}{BoxSummaryBorder},
+  arc=3pt,
+  left=10pt, right=12pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt,
+  title={#1},
+  coltitle=BoxSummaryTitle,
+  colbacktitle=BoxSummaryBg,
+  fonttitle=\bfseries\small,
+  attach title to upper={\par\vspace{3pt}},
+}
+\definecolor{BoxMnemonicBorder}{HTML}{B84617}
+\definecolor{BoxMnemonicBg}{HTML}{FDF5F0}
+\definecolor{BoxMnemonicTitle}{HTML}{9A3810}
+\newtcolorbox{mnemonicbox}[1]{
+  enhanced, breakable,
+  colback=BoxMnemonicBg,
+  colframe=BorderLight,
+  boxrule=0.4pt,
+  borderline east={3pt}{0pt}{BoxMnemonicBorder},
+  arc=3pt,
+  left=10pt, right=12pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt,
+  title={#1},
+  coltitle=BoxMnemonicTitle,
+  colbacktitle=BoxMnemonicBg,
+  fonttitle=\bfseries\small,
+  attach title to upper={\par\vspace{3pt}},
+}
+\definecolor{BoxReviewBorder}{HTML}{B01C64}
+\definecolor{BoxReviewBg}{HTML}{FDF2F7}
+\definecolor{BoxReviewTitle}{HTML}{921451}
+\newtcolorbox{reviewbox}[1]{
+  enhanced, breakable,
+  colback=BoxReviewBg,
+  colframe=BorderLight,
+  boxrule=0.4pt,
+  borderline east={3pt}{0pt}{BoxReviewBorder},
+  arc=3pt,
+  left=10pt, right=12pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt,
+  title={#1},
+  coltitle=BoxReviewTitle,
+  colbacktitle=BoxReviewBg,
+  fonttitle=\bfseries\small,
+  attach title to upper={\par\vspace{3pt}},
+}
+\definecolor{BoxMissingBorder}{HTML}{8A94A6}
+\definecolor{BoxMissingBg}{HTML}{F4F5F7}
+\definecolor{BoxMissingTitle}{HTML}{4A5568}
+\newtcolorbox{missingbox}[1]{
+  enhanced, breakable,
+  colback=BoxMissingBg,
+  colframe=BorderLight,
+  boxrule=0.4pt,
+  borderline east={3pt}{0pt}{BoxMissingBorder},
+  arc=3pt,
+  left=10pt, right=12pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt,
+  title={#1},
+  coltitle=BoxMissingTitle,
+  colbacktitle=BoxMissingBg,
+  fonttitle=\bfseries\small,
+  attach title to upper={\par\vspace{3pt}},
+}
+
+% === Section Styling ===
+\titleformat{\section}
+  {\Large\bfseries\color{HeadingMain}}
+  {\color{AccentMagenta}\thesection.}
+  {0.6em}
+  {}
+  [\vspace{2pt}{\color{BorderLight}\titlerule[0.8pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{HeadingMain}}
+  {\color{AccentMagenta}\thesubsection}
+  {0.5em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{AccentMagenta}}
+  {}
+  {0pt}
+  {}
+
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+
+% === Header & Footer ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\color{MutedText}جزوه ایمونولوژی}
+\fancyhead[L]{\footnotesize\color{MutedText}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\color{MutedText}صفحه \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderLight}\leaders\hrule height \headrulewidth\hfill}}
+
+% Subtle handwritten page tracker (non-intrusive right-aligned pill)
+\newcommand{\hwpage}[1]{\par\vspace{-2pt}\hfill{\scriptsize\color{MutedText}[صفحه دست‌نویس #1]}\par\vspace{-2pt}}
+
+% === XePersian MUST be loaded last ===
+\usepackage{xepersian}
+\settextfont[
+  Path=/Users/nimadexrog/abbas-immunology/assets/fonts/,
+  Extension=.ttf,
+  UprightFont=Vazirmatn-Regular,
+  BoldFont=Vazirmatn-Bold,
+  ItalicFont=Vazirmatn-Light,
+  BoldItalicFont=Vazirmatn-SemiBold,
+  Scale=0.96
+]{Vazirmatn}
+\setlatintextfont[Scale=0.94]{Helvetica Neue}
+
+\linespread{1.45}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+\color{BodyText}
+
+% === Clean Academic Cover Header ===
+\begin{tcolorbox}[
+  enhanced,
+  colback=BoxSupplementaryBg,
+  colframe=HeadingMain,
+  boxrule=0.8pt,
+  borderline east={4pt}{0pt}{AccentMagenta},
+  arc=4pt,
+  left=14pt, right=16pt, top=14pt, bottom=14pt
+]
+  {\LARGE\bfseries\color{HeadingMain} جزوه ایمونولوژی}\\[5pt]
+  {\normalsize\color{BodyText} نسخه دیجیتال ساختاریافته برگرفته از جزوه دست‌نویس (منبع واحد حقیقت)}\\[6pt]
+  {\small\color{MutedText} پوشش دست‌نویس: \textbf{صفحات 1 تا 16} \quad|\quad خروجی همگام \lr{LaTeX / PDF / Word}}
+\end{tcolorbox}
+
+\vspace{4pt}
+\setcounter{tocdepth}{2}
+{\setlength{\parskip}{1.5pt}\tableofcontents}
+\newpage
+
+\input{sections/sec_01.tex}
+\input{sections/sec_02.tex}
+\input{sections/sec_03.tex}
+\input{sections/sec_04.tex}
+\input{sections/sec_05.tex}
+\input{sections/sec_06.tex}
+\input{sections/sec_07.tex}
+
+\end{document}

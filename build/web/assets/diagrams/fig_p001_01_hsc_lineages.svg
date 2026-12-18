@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="415" viewBox="0 0 760 415">
+  <rect x="0" y="0" width="760" height="415" fill="#FFFFFF" rx="10"/>
+  
+  <style>
+    .fa { font-family: 'Vazirmatn', 'Tahoma', sans-serif; direction: rtl; unicode-bidi: isolate; }
+    .en { font-family: 'Helvetica Neue', 'Arial', 'Vazirmatn', sans-serif; direction: ltr; unicode-bidi: isolate; }
+    .title { font-weight: 700; font-size: 15px; fill: #162454; }
+    .sub { font-weight: 500; font-size: 13px; fill: #1A2240; }
+    .small { font-weight: 500; font-size: 12px; fill: #5B647A; }
+    .badge-m { font-weight: 700; font-size: 13px; fill: #B01C64; }
+    .badge-o { font-weight: 700; font-size: 13px; fill: #B84617; }
+    .badge-g { font-weight: 700; font-size: 13px; fill: #147462; }
+  </style>
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B01C64"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B84617"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#147462"/>
+    </marker>
+    <marker id="arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162454"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="175" width="115" height="50" rx="10" fill="#FDF2F7" stroke="#B01C64" stroke-width="2"/>
+  <text x="81.5" y="205" text-anchor="middle" class="en badge-m" style="font-size:16px">HSCs</text>
+  <path d="M 139 192 L 175 192 L 175 130 L 214 130" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#arr-m)"/>
+  <path d="M 139 208 L 175 208 L 175 340 L 214 340" fill="none" stroke="#B01C64" stroke-width="2" marker-end="url(#arr-m)"/>
+  <rect x="220" y="106" width="165" height="48" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="302.5" y="135" text-anchor="middle" class="en title" style="font-size:15px">Myeloid Lineage</text>
+  <rect x="220" y="316" width="165" height="48" rx="9" fill="#F2F4FA" stroke="#162454" stroke-width="1.8"/>
+  <text x="302.5" y="345" text-anchor="middle" class="en title" style="font-size:15px">Lymphoid Lineage</text>
+  <line x1="385" y1="130" x2="420" y2="130" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="38" x2="420" y2="266" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="38" x2="462" y2="38" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="22" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="43" text-anchor="middle" class="fa sub">نوتروفیل‌ها (Neutrophils)</text>
+  <line x1="420" y1="76" x2="462" y2="76" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="60" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="81" text-anchor="middle" class="fa sub">مونوسیت‌ها (Monocytes)</text>
+  <line x1="420" y1="114" x2="462" y2="114" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="98" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="119" text-anchor="middle" class="fa sub">ماکروفاژها (Macrophages)</text>
+  <line x1="420" y1="152" x2="462" y2="152" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="136" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="157" text-anchor="middle" class="en sub">Mast cells</text>
+  <line x1="420" y1="190" x2="462" y2="190" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="174" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="195" text-anchor="middle" class="en sub">Basophils</text>
+  <line x1="420" y1="228" x2="462" y2="228" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="212" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="233" text-anchor="middle" class="en sub">Eosinophils</text>
+  <line x1="420" y1="266" x2="462" y2="266" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="250" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="271" text-anchor="middle" class="en sub">Dendritic cells</text>
+  <line x1="385" y1="340" x2="420" y2="340" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="310" x2="420" y2="386" stroke="#B01C64" stroke-width="2"/>
+  <line x1="420" y1="310" x2="462" y2="310" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="294" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="315" text-anchor="middle" class="en sub">B Lymphocytes</text>
+  <line x1="420" y1="348" x2="462" y2="348" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="332" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="353" text-anchor="middle" class="en sub">T Lymphocytes</text>
+  <line x1="420" y1="386" x2="462" y2="386" stroke="#B01C64" stroke-width="1.8" marker-end="url(#arr-m)"/>
+  <rect x="468" y="370" width="265" height="32" rx="7" fill="#FFFFFF" stroke="#D0D7E5" stroke-width="1.4"/>
+  <text x="600.5" y="391" text-anchor="middle" class="en sub">NK Cells</text>
+</svg>

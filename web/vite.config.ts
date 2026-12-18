@@ -67,13 +67,16 @@ export default defineConfig({
         globIgnores: ['**/synced-data/pdfs/**', '**/synced-data/assets/book-figures/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: `${BASE_PATH}index.html`,
-        navigateFallbackDenylist: [/\/pdfs\//i, /\.pdf(\?.*)?$/i],
+        navigateFallbackDenylist: [/\/pdfs\//i, /\/handwritten(\/|$)/i, /\.pdf(\?.*)?$/i, /\.docx(\?.*)?$/i],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            // Never intercept or buffer PDF streaming downloads inside Service Worker
+            // Never intercept or buffer PDF/DOCX downloads or the standalone handwritten notes microsite
             urlPattern: ({ url }) =>
-              url.pathname.includes('/pdfs/') || url.pathname.toLowerCase().endsWith('.pdf'),
+              url.pathname.includes('/pdfs/') ||
+              url.pathname.includes('/handwritten/') ||
+              url.pathname.toLowerCase().endsWith('.pdf') ||
+              url.pathname.toLowerCase().endsWith('.docx'),
             handler: 'NetworkOnly',
           },
           {

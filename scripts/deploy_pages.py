@@ -70,6 +70,10 @@ def main() -> int:
                 shutil.copytree(item, dest)
             else:
                 shutil.copy2(item, dest)
+        handwritten_src = ROOT / "build" / "web"
+        if handwritten_src.exists():
+            shutil.copytree(handwritten_src, stage_dir / "handwritten", dirs_exist_ok=True)
+            print("   Included build/web -> /handwritten/")
         (stage_dir / ".nojekyll").write_text("", encoding="utf-8")
 
         tmp_index = str(tmp_path / "gh_pages.index")
